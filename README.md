@@ -19,8 +19,11 @@ ULTRA POTATO mode for Victory on older PC hardware · Rust
 ## Terminal
 ---
 
-```text
-agustin@lanza17:~$ neofetch --ai-native
+<details>
+  <summary>Explore the terminal</summary>
+  
+  ```text
+  agustin@lanza17:~$ neofetch --ai-native
 
        /\          USER      : Agustín Lanza (@Lanza17)
       /  \         ROLE      : AI-Native Developer & IT Technician
@@ -89,6 +92,8 @@ agustin@lanza17:~$ cat ./manifesto.txt
 
 agustin@lanza17:~$ _
 ```
+
+</details>
 
 <div align="center">
   <code>[ <a href="https://github.com/Lanza17">GITHUB://LANZA17</a> ]</code> &nbsp;·&nbsp;
