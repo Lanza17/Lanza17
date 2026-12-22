@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./assets/ascii-hero.gif" alt="Lanza17 Animated CRT ASCII Art" width="460" />
+  <img src="https://raw.githubusercontent.com/Lanza17/Lanza17/main/assets/ascii-hero.gif?transparent=1" alt="Lanza17 Animated CRT ASCII Art" width="460" />
   <br/>
   <a href="https://git.io/typing-svg">
     <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=19&duration=2800&pause=900&color=22D3EE&center=true&vCenter=true&width=760&lines=Shipping+production+software+100%25+through+AI+agents.;Currently+building+Meta+Racing+for+VR.;Turning+hard+low-level+bottlenecks+into+measurable+gains.;Architecture+%2B+AI+Direction+%3D+Unfair+Speed." alt="Typing SVG" />
