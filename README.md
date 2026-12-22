@@ -12,9 +12,10 @@
 ![AI agents](https://img.shields.io/badge/AI-agents-0891b2?style=for-the-badge&labelColor=161b22) ![VR](https://img.shields.io/badge/VR-experiences-0891b2?style=for-the-badge&labelColor=161b22) ![Low-level](https://img.shields.io/badge/Low--level-optimization-0891b2?style=for-the-badge&labelColor=161b22) ![Reverse engineering](https://img.shields.io/badge/Reverse-engineering-0891b2?style=for-the-badge&labelColor=161b22)
 
 ## Selected builds
-- **Meta Racing** — VR racing experience · building
-- **Victory-GTX1060-CS** — low-level optimization · Rust
-
+### 01 / Meta Racing
+VR racing experience · **Building**
+### 02 / [Victory-GTX1060-ES](https://github.com/Lanza17/Victory-GTX1060-ES)
+ULTRA POTATO mode for Victory on older PC hardware · Rust
 ## Terminal
 ---
 
