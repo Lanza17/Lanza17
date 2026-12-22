@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/Lanza17/Lanza17/main/assets/ascii-hero.gif?transparent=1" alt="Lanza17 Animated CRT ASCII Art" width="460" />
   <br/>
   <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=19&duration=2800&pause=900&color=22D3EE&center=true&vCenter=true&width=760&lines=Shipping+production+software+100%25+through+AI+agents.;Currently+building+Meta+Racing+for+VR.;Turning+hard+low-level+bottlenecks+into+measurable+gains.;Architecture+%2B+AI+Direction+%3D+Unfair+Speed." alt="Typing SVG" />
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=20&duration=2800&pause=900&color=22D3EE&center=true&vCenter=true&width=520&lines=Shipping+software+through+AI+agents.;Currently+building+Meta+Racing+for+VR.;Turning+bottlenecks+into+gains.;Architecture+%2B+AI+Direction+%3D+Unfair+Speed." alt="Typing SVG" />
   </a>
 </div>
 
@@ -17,7 +17,7 @@ VR racing experience · **Building**
 ### 02 / [Victory-GTX1060-ES](https://github.com/Lanza17/Victory-GTX1060-ES)
 ULTRA POTATO mode for Victory on older PC hardware · Rust
 ## Terminal
----
+
 
 <details>
   <summary>Explore the terminal</summary>
@@ -96,7 +96,7 @@ agustin@lanza17:~$ _
 </details>
 
 <div align="center">
-  <code>[ <a href="https://github.com/Lanza17">GITHUB://LANZA17</a> ]</code> &nbsp;·&nbsp;
+  <code>[ <a href="https://github.com/Lanza17">GITHUB://LANZA17</a> ]</code> <br/>·&nbsp;
   <code>[ <a href="https://github.com/Lanza17/VIctory-GTX1060-ES">REPO://VICTORY-GTX1060-ES</a> ]</code>
   <br/>
   <sub><code>EOF // LANZA17 // AI-NATIVE // PATAGONIA, AR</code></sub>
