@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.4.0, 2026-12-23
+
+- Una versión del sitio que entra en 1 KB: `/1k/` y `/en/1k/`. Si pasa de 1.024 bytes, el sitio no compila.
+- Corregido: en pantallas de 320 px el menú se cortaba, y el enlace al código del leopardo llevaba a otro archivo.
+
 ## 1.3.0, 2026-12-23
 
 - La página baja de 185 a 69 KB, y de 29 a 17 KB comprimida.

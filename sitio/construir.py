@@ -15,6 +15,7 @@ from urllib.parse import quote
 
 import capas
 import chip
+import kilo
 import leopardo
 import pelaje
 import vivo
@@ -24,7 +25,7 @@ RAIZ = Path(__file__).resolve().parent
 DESTINO = RAIZ / "docs"
 CORREO = "agus.lanza.tae@gmail.com"
 GITHUB = "https://github.com/Lanza17"
-CODIGO = "https://github.com/Lanza17/Lanza17/blob/main/scripts/leopardo.py"
+CODIGO = "https://github.com/Lanza17/Lanza17/blob/main/sitio/capas.py"
 CHIPS = "https://github.com/Lanza17/Lanza17/tree/main/silicio"
 X = "https://x.com/Lanza1717"
 MUESTRA = ("nativa", "entera", "cifrada")  # las promesas de sitio.zarpa que se muestran en la página
@@ -263,7 +264,7 @@ def pagina(lang, t, leo, sello, cifras, codigo, chip):
 </section>
 </main>
 <div class="pads w" aria-hidden="true"></div>
-<footer class="w">azoth gemini orpimentum rubedo antimonium</footer>
+<footer class="w">azoth gemini orpimentum rubedo antimonium<p><a href="1k/index.html">{t['kilo_link']}</a></p></footer>
 </body>
 </html>
 """)
@@ -282,7 +283,7 @@ def armar(veneno=False):
                 ataques=len(ataques))
     if base["leo"] >= 50:
         raise zarpa.Error(0, "la apuesta dice que el leopardo pesa menos de 50 KB")
-    paginas, medidas = {}, {}
+    paginas, medidas, breves = {}, {}, {}
     for lang, t in textos.items():
         ruta = "index.html" if lang == "es" else f"{lang}/index.html"
         chip = chips(lang)
@@ -294,13 +295,17 @@ def armar(veneno=False):
                 break
             cifras = medido
         paginas[ruta], medidas[ruta] = texto.encode("ascii"), cifras
+        breve = ascii_puro(kilo.pagina(lang, t, CORREO)).encode("ascii")
+        if len(breve) > kilo.LIMITE:
+            raise zarpa.Error(0, f"la versión de 1 KB en {lang} pesa {len(breve)} bytes")
+        breves[ruta.replace("index.html", "1k/index.html")] = breve
     if veneno:
         for ruta, datos in paginas.items():
             if "sola" in zarpa.rotas(afirmaciones, datos):
                 raise zarpa.Error(0, f"un texto hostil llega como HTML a {ruta}")
     else:
         zarpa.atacar(afirmaciones, ataques, paginas)
-    return paginas, medidas
+    return paginas | breves, medidas
 
 
 def main():
@@ -318,7 +323,7 @@ def main():
     for ruta, datos in paginas.items():
         (DESTINO / ruta).parent.mkdir(parents=True, exist_ok=True)
         (DESTINO / ruta).write_bytes(datos)
-        print(ruta, medidas[ruta])
+        print(ruta, len(datos), "bytes", medidas.get(ruta, ""))
     (DESTINO / ".nojekyll").touch()
 
 

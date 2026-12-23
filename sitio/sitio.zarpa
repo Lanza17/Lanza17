@@ -15,6 +15,9 @@ pagina es
     - Despu\'es mido lo que entregan.
   intro: Soy Agust\'in Lanza, desarrollador y t\'ecnico en IT. Trabajo en remoto, desde la Patagonia, con equipos que quieren usar agentes de IA sin resignar calidad.
   cta: Escribime
+  kilo_p: Despu\'es mido lo que entregan. Agust\'in Lanza, IT en la Patagonia. Esto pesa menos de 1 KB.
+  kilo_mas: Sitio completo
+  kilo_link: Ver este sitio en 1 KB
   cta2: Ver un caso completo
   retrato: Leopardo de las nieves dibujado con caracteres de texto
   pie: No es un video. Si lo dej\'as solo, se duerme.
@@ -35,7 +38,7 @@ pagina es
     - Rechac\'e la primera soluci\'on | Un dibujo simplificado era el camino corto, pero perd\'ia definici\'on. Si el resultado se ve peor, no es una mejora.
     - Guard\'e el texto una sola vez | Cada car\'acter ocupa un byte. El brillo no se guarda: tu navegador lo calcula con una copia borrosa del mismo texto. La respiraci\'on es una sombra que baja.
     - Lo prob\'e con casi todo apagado | Sin JavaScript y sin SVG, el leopardo de esta p\'agina sigue respirando. Es texto y CSS.
-  caso_link: Leer el c\'odigo del SVG
+  caso_link: Leer el c\'odigo del leopardo
   metodo_h: Primero el n\'umero, despu\'es el agente
   metodo_p: Un agente puede entregar mucho en poco tiempo. Mi trabajo es que eso sirva, y poder demostrarlo.
   metodo_t: M\'etodo
@@ -115,6 +118,9 @@ pagina en
     - Then I measure what they ship.
   intro: I'm Agust\'in Lanza, a developer and IT technician. I work remotely, from Patagonia, with teams that want to use AI agents without giving up quality.
   cta: Write to me
+  kilo_p: Then I measure what they deliver. Agust\'in Lanza, IT in Patagonia. This page weighs under 1 KB.
+  kilo_mas: Full site
+  kilo_link: See this site in 1 KB
   cta2: See a full case
   retrato: Snow leopard drawn with text characters
   pie: This is not a video. Leave it alone and it falls asleep.
@@ -135,7 +141,7 @@ pagina en
     - I rejected the first solution | A simplified drawing was the shortcut, but it lost detail. If the result looks worse, it isn't an improvement.
     - I stored the text only once | Each character takes one byte. The brightness isn't stored: your browser works it out from a blurred copy of the same text. The breathing is a shadow moving down.
     - I tested it with almost everything off | With no JavaScript and no SVG, the leopard on this page still breathes. It is text and CSS.
-  caso_link: Read the SVG code
+  caso_link: Read the leopard's code
   metodo_h: First the number, then the agent
   metodo_p: An agent can ship a lot in very little time. My job is to make that useful, and to be able to prove it.
   metodo_t: Method
