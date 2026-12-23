@@ -177,10 +177,10 @@ ALT = {
 IMG = ".github/assets/"
 
 
-def foto(fuentes, respaldo, alt, ancho):
+def foto(fuentes, respaldo, alt, ancho, extra=""):
     """<picture>: con scripts activados, SVG; si no, como en Tor más seguro, el PNG."""
     s = "".join(f'<source media="{m}" srcset="{IMG}{f}">' for m, f in fuentes)
-    return f'<picture>{s}<img src="{IMG}{respaldo}" width="{ancho}" alt="{html.escape(alt)}"></picture>'
+    return f'<picture>{s}<img src="{IMG}{respaldo}" width="{ancho}" alt="{html.escape(alt)}"{extra}></picture>'
 
 
 def bloque(lang):
@@ -194,7 +194,7 @@ def bloque(lang):
     son = foto([(f"{celu} and {vivo}", f"sonido-{lang}-mobile.svg"), (celu, f"sonido-{lang}-mobile.png"), (vivo, f"sonido-{lang}.svg")],
                f"sonido-{lang}.png", f"{c['sonido']} {c['abrir']}", "920")
     notas = "\n".join(
-        f'<details name="nota"><summary>{foto([(vivo, f"tecla-{n.lower()}.svg")], f"tecla-{n.lower()}.png", a["tecla"].format(n), "94%")}</summary>'
+        f'<details name="nota"><summary>{foto([(vivo, f"tecla-{n.lower()}.svg")], f"tecla-{n.lower()}.png", a["tecla"].format(n), "94%", ' align="middle"')}</summary>'
         f'{foto([(vivo, f"onda-{n.lower()}.svg")], f"onda-{n.lower()}.png", a["onda"].format(n), "920")}</details>' for n, _ in NOTAS)
     return (f'<div align="center">\n{foto(ojos_, f"ojos-{lang}.png", a["ojos"], "920")}\n<br>\n{celdas}\n<br>\n<sub>{a["nota"]}</sub>\n<br><br>\n'
             f'<a href="{SITIO[lang]}" title="{a["titulo"]}">{son}</a>\n</div>\n\n{notas}\n')

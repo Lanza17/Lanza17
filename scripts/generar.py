@@ -181,16 +181,17 @@ def still(svg, target):
     if not browser:
         print(f"Sin Chrome ni Edge: no se generó {target.name}")
         return
-    w, h = re.search(r'width="(\d+)" height="(\d+)"', svg).groups()
+    w, h = map(int, re.search(r'width="(\d+)" height="(\d+)"', svg).groups())
+    # Chrome recorta las ventanas muy chicas: se captura de más y se corta.
     with tempfile.TemporaryDirectory() as tmp:
         source, shot = Path(tmp) / "a.svg", Path(tmp) / "a.png"
         svg = re.sub(r"<text[^>]*>(This is not a video|No es un video)[^<]*</text>", "", svg)
         source.write_text(svg.replace("</style>", STILL + "</style>", 1), encoding="utf-8")
         subprocess.run([browser, "--headless=new", "--hide-scrollbars", "--force-device-scale-factor=1.5",
-                        "--default-background-color=00000000", f"--user-data-dir={tmp}/p", f"--window-size={w},{h}",
+                        "--default-background-color=00000000", f"--user-data-dir={tmp}/p", f"--window-size={max(w, 500)},{max(h, 500)}",
                         *(["--no-sandbox"] if sys.platform == "linux" else []),
                         f"--screenshot={shot}", source.as_uri()], capture_output=True, check=True)
-        reducir(Image.open(shot).convert("RGBA")).save(target, optimize=True, bits=4, transparency=0)
+        reducir(Image.open(shot).convert("RGBA").crop((0, 0, w * 3 // 2, h * 3 // 2))).save(target, optimize=True, bits=4, transparency=0)
 
 
 def main():
