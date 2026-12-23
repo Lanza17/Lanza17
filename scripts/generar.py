@@ -15,19 +15,13 @@ from pathlib import Path
 from PIL import Image
 
 import leopardo
+import secciones
 import sello
-
-sys.path.append(str(Path(__file__).resolve().parent.parent / "sitio"))
-import chip  # noqa: E402
-import pelaje  # noqa: E402
+from lienzo import FONT, FONDO_CSS, PALETTES, SUAVE, chip, pelaje, shade, tiles, words
 
 CW, LH, FS, PAD = 9, 18, 15, 28
 OUT = Path(__file__).resolve().parent.parent / ".github" / "assets"
-FONT = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
-PALETTES = {
-    "dark": dict(bg="#0b0906", t="#efe6d6", d="#6b593d", a="#f5a524", b="#fff9ee", m="#b5a488"),
-    "light": dict(bg="#faf6ee", t="#2b241a", d="#b9a882", a="#985200", b="#120d06", m="#665840"),
-}
+
 COPY = {
     "en": dict(hook=["I direct", "AI agents.", "Then I measure", "what they ship."],
                who=["Agustín Lanza, developer and IT technician.", "Remote, from Patagonia."],
@@ -71,32 +65,14 @@ class Sheet:
                 f'<g font-family="{FONT}" font-size="{FS}">' + "\n".join(self.out) + "</g></svg>\n")
 
 
-TW, TH = pelaje.COLUMNAS * 7.2, pelaje.FILAS * 14.4
 HERO_CSS = (
-    ".fur{fill:#2b2218}.chip{fill:#b98532}.fur,.chip,.laser{font-family:Consolas,'DejaVu Sans Mono',Menlo,'Liberation Mono',monospace;font-size:12px}"
+    FONDO_CSS +
     # Todo termina solo: respira diez veces, cierra los ojos y no se dibuja nada más.
     ".hi,.lo{animation-iteration-count:10}@keyframes sleep{to{opacity:.08}}"
     ".blink{animation:blink 6.5s ease-in-out 4,sleep 2s 27s forwards}"
     ".laser{fill:#f5a524}@keyframes burn{from{transform:translateY(-380px)}}.burn{animation:burn 2.4s steps(60)}"
     "@keyframes tour{0%{transform:translate(var(--a))}33%{transform:translate(var(--b))}66%{transform:translate(var(--c))}}"
     ".lens{animation:tour 26s ease-in-out}")
-
-
-def tiles(rows, w, h, cls):
-    """El mismo mosaico que usa el sitio de fondo, repetido hasta cubrir el dibujo."""
-    return f'<g class="{cls}">' + "".join(
-        f'<text xml:space="preserve" x="{i * TW:g}" y="{(j + 1) * 14.4:g}" textLength="{TW:g}">{html.escape(rows[j % len(rows)])}</text>'
-        for j in range(int(h / 14.4) + 1) for i in range(int(w / TW) + 1)) + "</g>"
-
-
-def shade(x, y, w, h):
-    """Apaga el fondo detrás de un texto para que siempre se lea."""
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{PALETTES["dark"]["bg"]}" filter="url(#soft)"/>'
-
-
-def words(x, y, text, size, color, bold=True):
-    return (f'<text x="{x}" y="{y}" class="{color}" font-size="{size}" textLength="{len(text) * size * .6:.0f}"'
-            f'{" font-weight=" + chr(34) + "700" + chr(34) if bold else ""}>{html.escape(text)}</text>')
 
 
 def leopard(x, y, k):
@@ -114,8 +90,7 @@ def page(w, h, lens, stops, shades, body, label):
     (x, y, r), (a, b, c) = lens, [f"{i}px,{j}px" for i, j in stops]
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" '
             f'aria-label="{html.escape(label)}"><style>{css}</style><defs>'
-            '<filter id="soft" color-interpolation-filters="sRGB" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>'
-            '<radialGradient id="g"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+            f'{SUAVE}'
             f'<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="{w}" height="{h}">'
             f'<circle class="lens" cx="{x}" cy="{y}" r="{r}" fill="url(#g)" style="--a:{a};--b:{b};--c:{c}"/></mask>'
             f'<clipPath id="k"><rect width="{w}" height="{h}" rx="6"/></clipPath></defs>'
@@ -151,12 +126,6 @@ def seal(x, y, size):
 def seal_css(palette):
     p = PALETTES[palette]
     return sello.css(p["bg"], p["b"], p["a"])
-
-
-def signature(palette):
-    s = Sheet(40, 20, 12)
-    s.out.append(seal(12, 12, 360))
-    return s.svg(palette, "LANZA17", seal_css(palette))
 
 
 def banner(name, tagline, palette):
@@ -209,17 +178,15 @@ def main():
         still(banner(sys.argv[2], sys.argv[3], "dark"), OUT / f"{sys.argv[2]}.png")
         return
     files = {"leopardo.svg": leopardo.standalone()}
-    for p in PALETTES:
-        files[f"sello-{p}.svg"] = signature(p)
     for lang, c in COPY.items():
         files[f"hero-{lang}.svg"] = hero(c)
         files[f"hero-{lang}-mobile.svg"] = hero_mobile(c)
+    files |= secciones.todas()
     for name, text in files.items():
         (OUT / name).write_text(text, encoding="utf-8")
-    still(files["sello-dark.svg"], OUT / "sello.png")
-    for lang in COPY:
-        still(files[f"hero-{lang}.svg"], OUT / f"hero-{lang}.png")
-        still(files[f"hero-{lang}-mobile.svg"], OUT / f"hero-{lang}-mobile.png")
+    for name, text in files.items():
+        if re.search(r"-(en|es)(-mobile)?\.svg$", name):
+            still(text, OUT / name.replace(".svg", ".png"))
 
 
 if __name__ == "__main__":
