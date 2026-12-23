@@ -1,104 +1,84 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/Lanza17/Lanza17/main/assets/ascii-hero.gif?transparent=1" alt="Lanza17 Animated CRT ASCII Art" width="460" />
-  <br/>
-  <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=20&duration=2800&pause=900&color=22D3EE&center=true&vCenter=true&width=520&lines=Shipping+software+through+AI+agents.;Currently+building+Meta+Racing+for+VR.;Turning+bottlenecks+into+gains.;Architecture+%2B+AI+Direction+%3D+Unfair+Speed." alt="Typing SVG" />
+  <a href="scripts/leopardo.py">
+    <picture>
+      <source media="(max-width: 640px) and (scripting: enabled)" srcset=".github/assets/hero-en-mobile.svg">
+      <source media="(max-width: 640px)" srcset=".github/assets/hero-en-mobile.png">
+      <source media="(scripting: enabled) and (prefers-color-scheme: dark)" srcset=".github/assets/hero-en-dark.svg">
+      <source media="(scripting: enabled) and (prefers-color-scheme: light)" srcset=".github/assets/hero-en-light.svg">
+      <img src=".github/assets/hero-en.png" width="884" alt="Agustín Lanza. I direct AI agents. Then I measure what they ship. An animated ASCII snow leopard made of text.">
+    </picture>
   </a>
+  <br>
+  <b><a href="scripts/leopardo.py">See how it is built</a></b> &nbsp;·&nbsp;
+  <b><a href="mailto:agus.lanza.tae@gmail.com">Write to me</a></b> &nbsp;·&nbsp;
+  <a href="README.es.md">Español</a>
 </div>
 
-# Agustín Lanza
-**AI-native developer & IT technician** · Patagonia, Argentina
-
-![AI agents](https://img.shields.io/badge/AI-agents-0891b2?style=for-the-badge&labelColor=161b22) ![VR](https://img.shields.io/badge/VR-experiences-0891b2?style=for-the-badge&labelColor=161b22) ![Low-level](https://img.shields.io/badge/Low--level-optimization-0891b2?style=for-the-badge&labelColor=161b22) ![Reverse engineering](https://img.shields.io/badge/Reverse-engineering-0891b2?style=for-the-badge&labelColor=161b22)
-
-## Selected builds
-### 01 / Meta Racing
-VR racing experience · **Building**
-### 02 / [Victory-GTX1060-ES](https://github.com/Lanza17/Victory-GTX1060-ES)
-ULTRA POTATO mode for Victory on older PC hardware · Rust
-## Terminal
-
-
-<details>
-  <summary>Explore the terminal</summary>
-  
-  ```text
-  agustin@lanza17:~$ neofetch --ai-native
-
-       /\          USER      : Agustín Lanza (@Lanza17)
-      /  \         ROLE      : AI-Native Developer & IT Technician
-     / /\ \        LOCATION  : Patagonia, Argentina (Remote Worldwide)
-    / /__\ \       MODE      : 100% AI-Driven Engineering & Agent Orchestration
-   /________\      BUILDING  : Meta Racing (VR App)
-  /  \    /  \     SPECIALTY : VR Apps, Low-Level Optimization, Reverse Engineering
- /____\  /____\    STATUS    : [ONLINE] Open to AI-First Engineering roles
-```
+### I · The leopard is the demo
 
 ```text
-agustin@lanza17:~$ cat ./stack.conf
-
-+------------------------------------------------------------------------------+
-| CORE STACK // RUST & VISUAL BASIC                                   [CRT-01] |
-+------------------------------------------------------------------------------+
-|                                                                              |
-|   ____  _   _ ____ _____                                                     |
-|  |  _ \| | | / ___|_   _|     [####################]  LOW-LEVEL & SYSTEMS    |
-|  | |_) | | | \___ \ | |       :: Zero-cost abstractions & native speed       |
-|  |  _ <| |_| |___) || |       :: Low-level bottleneck hunting & profiling    |
-|  |_| \_\\___/|____/ |_|       :: Reverse engineering & memory-safe tooling   |
-|                                                                              |
-+------------------------------------------------------------------------------+
-|                                                                              |
-|  __     _____ ____  _   _   _    _       ____    _    ____ ___ ____          |
-|  \ \   / /_ _/ ___|| | | | / \  | |     | __ )  / \  / ___|_ _/ ___|         |
-|   \ \ / / | |\___ \| | | |/ _ \ | |     |  _ \ / _ \ \___ \| | |             |
-|    \ V /  | | ___) | |_| / ___ \| |___  | |_) / ___ \ ___) | | |___          |
-|     \_/  |___|____/ \___/_/   \_\_____| |____/_/   \_\____/___\____|         |
-|                                                                              |
-|  [####################]  WINDOWS TOOLING & PRAGMATIC ENGINEERING             |
-|  :: Rapid desktop apps, IT automation & clean UI architecture                |
-|  :: Battle-tested Windows internals & legacy system mastery                  |
-|                                                                              |
-+------------------------------------------------------------------------------+
++-[ SAME PORTRAIT ]--------+
+|                          |
+| GIF [##########] 1209 KB |
+| SVG [#.........]   51 KB |
+|                          |
++--------------------------+
 ```
+
+It is text that breathes, not a video. I kept the 120×60 portrait and fade between two states of it, row by row. The result is **23× smaller**, sharp at any size, and still for anyone who turns animations off.
+
+The code is [one Python file](scripts/leopardo.py), plus the portrait data.
+
+### II · How I work
 
 ```text
-agustin@lanza17:~$ ls -la ./projects
-
-+------------------------------------------------------------------------------+
-| ACTIVE & SHIPPED BUILDS                                             [STATUS] |
-+------------------------------------------------------------------------------+
-|                                                                              |
-|  [01] META RACING (VR APP)                                        [BUILDING] |
-|       Virtual Reality racing experience engineered 100% through              |
-|       AI-native architecture, agent orchestration, and frame-time focus.     |
-|                                                                              |
-|  [02] VIctory-GTX1060-ES                                              [RUST] |
-|       Low-level optimization toolkit resurrecting GTX 1060 6GB / 1660 /      |
-|       RTX 2060 hardware -> measurable 4x FPS gains, 0 crashes.               |
-|                                                                              |
-+------------------------------------------------------------------------------+
++-[ METHOD ]---------------+
+|                          |
+| 1 DEFINE  the gain       |
+| 2 DIRECT  AI agents      |
+| 3 MEASURE before, after  |
+| 4 PUBLISH with limits    |
+|                          |
++--------------------------+
 ```
+
+### III · In development
 
 ```text
-agustin@lanza17:~$ cat ./manifesto.txt
-
-+------------------------------------------------------------------------------+
-|  > ARCHITECTURE + AI DIRECTION = UNFAIR SPEED                                |
-|  > Shipping production software 100% through AI agents.                      |
-|  > Turning hard low-level bottlenecks into measurable gains.                 |
-|  > Built with Rust, Visual Basic, and pure CRT discipline.                   |
-+------------------------------------------------------------------------------+
-
-agustin@lanza17:~$ _
++-[ META RACING ]----------+
+|                          |
+| VR racing game           |
+|                          |
+| status in development    |
+| build  not public yet    |
+|                          |
++--------------------------+
 ```
 
-</details>
+It gets a repository when there is something you can play.
+
+### IV · Contact
+
+```text
++-[ AGUSTÍN LANZA ]--------+
+|                          |
+| Developer, IT technician |
+| Patagonia, Argentina     |
+|                          |
+| Open to remote work      |
+| with AI agent teams      |
+|                          |
++--------------------------+
+```
+
+**[agus.lanza.tae@gmail.com](mailto:agus.lanza.tae@gmail.com)** · [X](https://x.com/Lanza1717)
 
 <div align="center">
-  <code>[ <a href="https://github.com/Lanza17">GITHUB://LANZA17</a> ]</code> <br/>·&nbsp;
-  <code>[ <a href="https://github.com/Lanza17/VIctory-GTX1060-ES">REPO://VICTORY-GTX1060-ES</a> ]</code>
-  <br/>
-  <sub><code>EOF // LANZA17 // AI-NATIVE // PATAGONIA, AR</code></sub>
+  <picture>
+    <source media="(scripting: enabled) and (prefers-color-scheme: dark)" srcset=".github/assets/sello-dark.svg">
+    <source media="(scripting: enabled) and (prefers-color-scheme: light)" srcset=".github/assets/sello-light.svg">
+    <img src=".github/assets/sello.png" width="320" alt="ASCII engraving: a serpent biting its tail around a triangle and a sun.">
+  </picture>
+  <br>
+  <sub><code>azoth · gemini · orpimentum · rubedo · antimonium</code></sub>
 </div>
-CONTACT // agus.lanza.tae@gmail.com
