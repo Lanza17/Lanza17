@@ -57,6 +57,7 @@ GitHub Actions corre lo mismo en Linux y en Windows. La versión de referencia e
 | `construir.py` | La estructura de la página |
 | `capas.py` | Convierte los retratos en capas de texto |
 | `pelaje.py` y `chip.py` | Generan las texturas ASCII del fondo |
+| `vivo.py` | Hace funcionar en la página los circuitos de [`silicio/`](../silicio), solo con CSS |
 | `docs/` | El sitio listo para publicar |
 
 ### IV · Decisiones
@@ -67,6 +68,8 @@ GitHub Actions corre lo mismo en Linux y en Windows. La versión de referencia e
 - **En reposo no gasta.** Las animaciones terminan solas y el leopardo se duerme. Se despierta con el mouse.
 - **El código fuente es ASCII puro.** Las tildes van como entidades HTML, y el leopardo aparece al abrir el código.
 - **La animación se puede pausar** y queda quieta si tu sistema pide menos movimiento.
+
+- **Hay una frase que el HTML no contiene.** La calcula un circuito mientras se muestra. Tiene un costo: un lector de pantalla y un buscador tampoco la leen. Por eso el resto del texto sigue siendo texto.
 
 ### V · Publicarlo
 

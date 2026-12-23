@@ -3,7 +3,7 @@ name: comprobar
 on:
   push:
     branches: [main]
-    paths: ["sitio/**", ".github/workflows/comprobar.yml"]
+    paths: ["sitio/**", "silicio/**", ".github/workflows/comprobar.yml"]
   pull_request:
 
 permissions:
@@ -32,6 +32,12 @@ jobs:
           python-version: "3.13"
       - name: Dependencias fijadas
         run: 'python -m pip install --only-binary=:all: -r requirements.txt'
+      - name: Cada circuito cumple lo que afirma, con su demostración
+        run: python ../silicio/verificar.py
+      - name: El verificador rechaza circuitos y demostraciones falsas
+        run: |
+          python -m pip install python-sat==1.9.dev27
+          python ../silicio/pruebas.py
       - name: Compila, resiste los ataques y coincide con docs/ byte por byte
         run: python construir.py --comprobar
       - name: El lenguaje rechaza los programas malos

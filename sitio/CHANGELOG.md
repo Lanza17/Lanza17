@@ -1,6 +1,12 @@
 # Cambios
 
-## 1.0.0, sin publicar
+## 1.1.0, 2026-12-23
+
+- Un sumador dibujado en ASCII que funciona en la página, con la demostración de que no se puede hacer con menos piezas.
+- Una frase que se ve y que el HTML no contiene: la calcula un circuito, solo con CSS.
+- Ojos verdes y un fondo mucho más tenue.
+
+## 1.0.0, 2026-12-23
 
 - Página en español y en inglés, en un solo archivo cada una y sin JavaScript.
 - Leopardo y sello animados con texto y CSS. El original en GIF pesaba 1.209 KB y el de la página pesa 45 KB.
