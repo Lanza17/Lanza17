@@ -73,7 +73,7 @@ class Panel:
         self.partes.append(words(x, y, t, size, color, bold))
 
     def parrafo(self, x, y, t, columnas, size=17, color="t", salto=26):
-        lineas = wrap(t, columnas)
+        lineas = wrap(t, columnas, break_on_hyphens=False)
         for i, linea in enumerate(lineas):
             self.texto(x, y + i * salto, linea, size, color)
         return y + len(lineas) * salto
