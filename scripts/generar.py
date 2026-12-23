@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from PIL import Image
@@ -67,19 +68,19 @@ class Sheet:
 
 HERO_CSS = (
     FONDO_CSS +
-    # Todo termina solo: respira diez veces, cierra los ojos y no se dibuja nada más.
-    ".hi,.lo{animation-iteration-count:10}@keyframes sleep{to{opacity:.08}}"
-    ".blink{animation:blink 6.5s ease-in-out 4,sleep 2s 27s forwards}"
+    # Todo termina solo: la sombra pasa cinco veces, cierra los ojos y no se dibuja nada más.
+    "@keyframes sleep{to{opacity:.08}}"
+    ".blink{animation:blink 6.5s steps(5) 4,sleep 2s steps(16) 27s forwards}"
     ".laser{fill:#f5a524}@keyframes burn{from{transform:translateY(-380px)}}.burn{animation:burn 2.4s steps(60)}"
     "@keyframes tour{0%{transform:translate(var(--a))}33%{transform:translate(var(--b))}66%{transform:translate(var(--c))}}"
-    ".lens{opacity:.5;animation:tour 26s ease-in-out,borra 26s}@keyframes borra{0%,70%{opacity:1}}")
+    ".lens{opacity:.5;animation:tour 27s steps(90),borra 27s steps(81)}@keyframes borra{0%,70%{opacity:1}}")
 
 
 def leopard(x, y, k):
     w, h = 396, 364
     laser = html.escape(("-=+*#%@%#*+=" * 6)[:56])
     return (f'<svg x="{x}" y="{y}" width="{w * k:g}" height="{h * k:g}" viewBox="66 54 {w} {h}">'
-            f'<g>{leopardo.body()}</g><g transform="translate(0 {h + 16})"><g class="burn">'
+            f'<g>{leopardo.body(PALETTES["dark"]["bg"])}</g><g transform="translate(0 {h + 16})"><g class="burn">'
             f'<rect x="66" y="54" width="{w}" height="{h}" fill="{PALETTES["dark"]["bg"]}"/>'
             f'<text class="laser" x="66" y="62" textLength="{w}">{laser}</text></g></g></svg>')
 
@@ -119,13 +120,13 @@ def hero_mobile(c):
     return page(420, 740, (310, 690, 150), [(-250, -600), (30, -560), (-240, -290)], shades, body, " ".join(c["hook"]))
 
 
-def seal(x, y, size):
-    return f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="0 0 {sello.SIZE} {sello.SIZE}">{sello.body()}</svg>'
+def seal(x, y, size, palette):
+    return f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="0 0 {sello.SIZE} {sello.SIZE}">{sello.body(PALETTES[palette]["bg"])}</svg>'
 
 
 def seal_css(palette):
     p = PALETTES[palette]
-    return sello.css(p["bg"], p["b"], p["a"])
+    return sello.css(p["b"], p["a"])
 
 
 def banner(name, tagline, palette):
@@ -136,12 +137,11 @@ def banner(name, tagline, palette):
     s.out.append(f'<text x="{s.pad + 4 * CW}" y="{s.pad + 9 * LH + 4}" class="b" font-size="{FS * 1.6 if len(name) <= 28 else FS}">'
                  f"{html.escape(name)}</text>")
     s.put(4, 11, tagline)
-    s.out.append(seal(s.pad + 53 * CW, s.pad + 14, 332))
+    s.out.append(seal(s.pad + 53 * CW, s.pad + 14, 332, palette))
     return s.svg(palette, f"{name}. {tagline}", seal_css(palette))
 
 
-STILL = ("*{animation:none!important}.hi,.shi{opacity:1!important}.lo,.slo{opacity:0!important}"
-         ".veil{opacity:.8!important}")
+STILL = "*{animation:none!important}.veil{opacity:.8!important}"
 
 
 def find_browser():
@@ -184,9 +184,9 @@ def main():
     files |= secciones.todas()
     for name, text in files.items():
         (OUT / name).write_text(text, encoding="utf-8")
-    for name, text in files.items():
-        if re.search(r"-(en|es)(-mobile)?\.svg$", name):
-            still(text, OUT / name.replace(".svg", ".png"))
+    with ThreadPoolExecutor(3) as cola:
+        list(cola.map(lambda f: still(f[1], OUT / f[0].replace(".svg", ".png")),
+                      [f for f in files.items() if re.search(r"-(en|es)(-mobile)?\.svg$", f[0])]))
 
 
 if __name__ == "__main__":

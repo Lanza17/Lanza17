@@ -1,28 +1,25 @@
 """Las secciones del perfil: un panel ancho y uno de celular por idioma.
 
-Todo es texto. Las barras están a escala y el código de Zarpa se lee del archivo real.
+Todo es texto. Las barras están a escala y las cifras de las redes salen de red.py.
 """
 import html
-import re
-from pathlib import Path
 from textwrap import wrap
 
 import leopardo
+import red
 import sello
 from lienzo import FONDO_CSS, FONT, PALETTES, SUAVE, chip, pelaje, shade, tiles, words
 
 BG = PALETTES["dark"]["bg"]
-PESOS = [1209, 51, 45]  # KB: GIF original, SVG del perfil, HTML del sitio
-ZARPA = [("afirma ", "nativa el código fuente es ASCII puro"), ("  exige-ascii", ""),
-         ("ataca ", 'nativa cambia "&#241;" por "\\~n"'), ("", ""),
-         ("afirma ", "honesta dice su peso real"), ("  exige-peso-real", ""),
-         ("ataca ", 'honesta cambia " KB</dd>"'), ("", '  por "0 KB</dd>"')]
+GIF = 1209186  # bytes de assets/ascii-hero.gif
+AHORA = len(leopardo.standalone())
+PESOS = [round(GIF / 1000), 45, round(AHORA / 1000)]  # KB: GIF original, HTML del sitio, SVG del perfil
 CORREO = "agus.lanza.tae@gmail.com"
 
 COPY = {
     "en": dict(
-        peso=dict(h="How much does this leopard weigh?", filas=["Original GIF", "This profile, SVG", "My site, HTML"],
-                  pie="27 times lighter on my site. Same 120×60 portrait, no JavaScript."),
+        peso=dict(h="How much does this leopard weigh?", filas=["Original GIF", "My site, HTML", "This profile, SVG"],
+                  pie=f"{GIF // AHORA} times lighter. Same 120×60 portrait: one byte per character, and the light comes from the characters themselves."),
         metodo=dict(h="First the number, then the agent.",
                     p="An agent can ship a lot in very little time. My job is to make that useful, and to be able to prove it.",
                     pasos=[("Define", "What has to improve, and the number that will tell."), ("Direct", "Agents build. I review it all and drop what fails."),
@@ -31,13 +28,14 @@ COPY = {
                        filas=[("Which number has to move?", "If nobody knows before the start, someone's opinion decides at the end."),
                               ("Who can say no?", "An agent always ships something. You need a person who can turn it down."),
                               ("How do you roll it back?", "Decide before you publish, while nobody is in a hurry.")]),
-        zarpa=dict(h=["A site that", "attacks itself."], p="I wrote it in Zarpa, a small language I made for it. Every promise needs an attack that breaks it. No attack, no compile.",
-                   pie="{afirma} promises, {ataca} attacks"),
+        estado=dict(h="Stateless by design.",
+                    p="If everything goes through one center, the center is the target. I take the most connected node out of each network and count the pairs that can still talk.",
+                    redes=["With a state", "Stateless"], pares="pairs still talk", pie="No center. No permission."),
         contacto=dict(h=["Which one had", "no answer?"], p="That is usually a good place to start. Two lines are enough.",
                       datos=["Agustín Lanza", "Remote, from Patagonia, Argentina", "Also making Meta Racing, a VR game"])),
     "es": dict(
-        peso=dict(h="¿Cuánto pesa este leopardo?", filas=["GIF original", "Este perfil, SVG", "Mi sitio, HTML"],
-                  pie="27 veces menos en mi sitio. El mismo retrato de 120×60, sin JavaScript."),
+        peso=dict(h="¿Cuánto pesa este leopardo?", filas=["GIF original", "Mi sitio, HTML", "Este perfil, SVG"],
+                  pie=f"{GIF // AHORA} veces menos. El mismo retrato de 120×60: un byte por letra, y la luz sale de las propias letras."),
         metodo=dict(h="Primero el número, después el agente.",
                     p="Un agente puede entregar mucho en poco tiempo. Mi trabajo es que eso sirva, y poder demostrarlo.",
                     pasos=[("Defino", "Qué tiene que mejorar y con qué número se va a saber."), ("Dirijo", "Los agentes hacen. Reviso todo y descarto lo que falla."),
@@ -46,8 +44,9 @@ COPY = {
                        filas=[("¿Qué número se tiene que mover?", "Si nadie lo sabe antes de empezar, al final decide la opinión de alguien."),
                               ("¿Quién puede decir que no?", "Un agente siempre entrega algo. Hace falta una persona que pueda rechazarlo."),
                               ("¿Cómo se vuelve atrás?", "Se decide antes de publicar, cuando todavía nadie está apurado.")]),
-        zarpa=dict(h=["Un sitio que se", "ataca a sí mismo."], p="Lo escribí en Zarpa, un lenguaje chico que hice para eso. Cada promesa necesita un ataque que la rompa. Sin ataque, no compila.",
-                   pie="{afirma} promesas, {ataca} ataques"),
+        estado=dict(h="Sin estado, por diseño.",
+                    p="Si todo pasa por un centro, el centro es el blanco. Saco el nodo con más conexiones de cada red y cuento los pares que todavía se comunican.",
+                    redes=["Con estado", "Sin estado"], pares="pares siguen", pie="Sin centro. Sin pedir permiso."),
         contacto=dict(h=["¿Cuál te quedó", "sin respuesta?"], p="Ese suele ser un buen lugar para empezar. Con dos líneas alcanza.",
                       datos=["Agustín Lanza", "En remoto, desde la Patagonia", "También hago Meta Racing, un juego en VR"])),
 }
@@ -76,7 +75,7 @@ class Panel:
         estilo = "".join(f".{k}{{fill:{p[k]}}}" for k in "tdabm") + FONDO_CSS + css + (
             ".tapa{transform:translateX(100%);animation:tapa 1.8s steps(60)}@keyframes tapa{from{transform:none}}"
             # El chip cruza despacio una sola vez y casi se borra. En pocos pasos, para no cargar el procesador.
-            ".lens{opacity:.4;animation:pasa 14s steps(84)}@keyframes pasa{from{opacity:0;transform:translate(var(--a))}35%{opacity:1}}") + leopardo.REDUCED
+            ".lens{opacity:.4;animation:pasa 14s steps(84),nace 5s steps(30),muere 9s 5s steps(54)}@keyframes pasa{from{transform:translate(var(--a))}}@keyframes nace{from{opacity:0}to{opacity:1}}@keyframes muere{from{opacity:1}}") + leopardo.REDUCED
         return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" '
                 f'aria-label="{html.escape(label)}"><style>{estilo}</style><defs>{SUAVE}'
                 f'<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="{w}" height="{h}"><circle class="lens" cx="{x}" cy="{y}" r="{r}" fill="url(#g)" style="--a:{-w * .7:.0f}px,{h * .5:.0f}px"/></mask>'
@@ -165,31 +164,71 @@ def preguntas(c, movil):
     return p.svg(y + 4, (400, 40, 130) if movil else (890, 20, 130), c["h"])
 
 
-def codigo(p, x, y, size, salto):
-    for i, (clave, resto) in enumerate(ZARPA):
-        color = "a" if clave.startswith("ataca") else "b"
-        if clave:
-            q = clave.lstrip()
-            p.texto(round(x + (len(clave) - len(q)) * size * .6, 1), y + i * salto, q.rstrip(), size, color, True)
-        if resto:
-            q = resto.lstrip()
-            p.texto(round(x + (len(clave) + len(resto) - len(q)) * size * .6, 1), y + i * salto, q, size, "t")
+PX, PY, SALTO_X, SALTO_Y = 8.4, 15, 10, 4  # tamaño de un carácter y distancia entre nodos
 
 
-def zarpa(c, movil):
+def trazo(a, b):
+    """Los caracteres de una línea entre dos nodos, sin pisar los nodos."""
+    (x0, y0), (x1, y1) = ((n[0] * SALTO_X, n[1] * SALTO_Y) for n in (a, b))
+    pasos = max(abs(x1 - x0), abs(y1 - y0))
+    dx, dy = x1 - x0, y1 - y0
+    c = "-" if not dy else "|" if not dx else "\\" if dx * dy > 0 else "/"
+    puntos = {(round(x0 + dx * i / pasos), round(y0 + dy * i / pasos)) for i in range(2, pasos - 1)} if dx and dy else {
+        (round(x0 + dx * i / pasos), round(y0 + dy * i / pasos)) for i in range(1, pasos)}
+    return {q: c for q in puntos}
+
+
+def signos(celdas, color, clase=""):
+    filas = ["".join(celdas.get((x, y), " ") for x in range(4 * SALTO_X + 1)) for y in range(4 * SALTO_Y + 1)]
+    return f'<g class="{f"{color} {clase}".strip()}" font-size="14">{leopardo.renglones(filas, PX, PY, 14)}</g>'
+
+
+def dibujo(lineas, centrada):
+    """La red antes (.antes) y después (.luego) de perder el nodo central."""
+    c = red.CENTRO
+    nodo = lambda ns, t="o": {(n[0] * SALTO_X, n[1] * SALTO_Y): t for n in ns}  # noqa: E731
+    une = lambda es: {q: t for e in es for q, t in trazo(*e).items() if q not in nodo(red.NODOS)}  # noqa: E731
+    caidas = {e for e in lineas if c in e}
+    resto = [n for n in red.NODOS if n != c]
+    cruz = nodo([c], "x")
+    if centrada:
+        return (signos(une(caidas), "d", "antes") + signos(nodo(resto), "b", "antes") + signos(nodo(resto, "."), "m", "luego")
+                + signos(nodo([c], "@"), "a", "antes") + signos(cruz, "d", "luego"))
+    fila = [(i, c[1]) for i in range(red.LADO)]
+    directo = une(zip(fila, fila[1:]))
+    vuelta = [(0, 2), (1, 2), (1, 1), (2, 1), (3, 1), (3, 2), (4, 2)]
+    return (signos(une(lineas - caidas), "d") + signos(une(caidas), "d", "antes") + signos(nodo(resto), "b")
+            + signos(directo, "a", "antes") + signos(nodo([c]), "b", "antes")
+            + signos(une(zip(vuelta, vuelta[1:])), "a", "luego") + signos(cruz, "d", "luego"))
+
+
+def sin_estado(c, movil):
     p = Panel(420 if movil else 920)
     x, y = (20, 44) if movil else (40, 72)
-    for linea in c["h"]:
+    for linea in wrap(c["h"], 20 if movil else 40):
         p.texto(x, y, linea, 30 if movil else 34, "b", True)
-        y += 42
-    y = p.parrafo(x, y + 10, c["p"], 37 if movil else 35)
-    if movil:
-        codigo(p, 20, y + 28, 14, 25)
-        p.texto(20, y + 258, c["pie"].format(**CUENTA), 17, "a", True)
-        return p.svg(y + 284, (390, 60, 130), " ".join(c["h"]))
-    p.texto(x, y + 28, c["pie"].format(**CUENTA), 17, "a", True)
-    codigo(p, 474, 100, 15, 32)
-    return p.svg(380, (440, 380, 150), " ".join(c["h"]))
+        y += 40
+    y = p.parrafo(x, y + (8 if movil else 0), c["p"], 37 if movil else 80) + 34
+    ancho, alto = round(4 * SALTO_X * PX + PX), 4 * SALTO_Y * PY + 20
+    redes = [(red.CON_CENTRO, True, red.CON), (red.SIN_CENTRO, False, red.SIN)]
+    for i, ((lineas, centrada, n), titulo) in enumerate(zip(redes, c["redes"])):
+        rx = 35 if movil else 40 + i * 494
+        p.texto(rx, y, titulo, 19, "a" if not centrada else "t", True)
+        p.sombras.append((rx - 6, y + 18, ancho + 12, alto))
+        p.partes.append(f'<svg x="{rx}" y="{y + 20}" width="{ancho}" height="{alto}">{dibujo(lineas, centrada)}</svg>')
+        p.texto(rx, y + alto + 52, f"{n} / {red.POSIBLES}", 28, "a" if not centrada else "t", True)
+        if n < red.POSIBLES:  # el número cae junto con el centro
+            antes = words(rx, y + alto + 52, f"{red.POSIBLES} / {red.POSIBLES}", 28, "t")
+            p.partes[-1] = f'<g class="antes">{antes}</g><g class="luego">{p.partes[-1]}</g>'
+        p.texto(rx + 172, y + alto + 50, c["pares"], 15, "t")
+        if movil:
+            y += alto + 106
+    y += 10 if movil else alto + 106
+    p.texto(x, y, c["pie"], 19 if movil else 22, "b", True)
+    # Tres caídas y queda el resultado final, igual que en la imagen fija.
+    css = (".antes{opacity:0;animation:cae 5s 3}.luego{animation:queda 5s 3}"
+           "@keyframes cae{0%,38%{opacity:1}46%,100%{opacity:0}}@keyframes queda{0%,44%{opacity:0}54%,100%{opacity:1}}")
+    return p.svg(y + (28 if movil else 36), (390, 60, 130) if movil else (880, 40, 150), c["h"], css)
 
 
 def contacto(c, movil):
@@ -206,32 +245,18 @@ def contacto(c, movil):
         y += 25
     lado, sx, sy = (320, 50, y + 4) if movil else (360, 524, 36)
     p.sombras.append((sx + 10, sy + 10, lado - 20, lado - 20))
-    p.partes.append(f'<svg x="{sx}" y="{sy}" width="{lado}" height="{lado}" viewBox="0 0 {sello.SIZE} {sello.SIZE}">{sello.body()}</svg>')
+    p.partes.append(f'<svg x="{sx}" y="{sy}" width="{lado}" height="{lado}" viewBox="0 0 {sello.SIZE} {sello.SIZE}">{sello.body(BG)}</svg>')
     lema = "azoth · gemini · orpimentum · rubedo · antimonium"
     fin = sy + lado + 26 if movil else 440
     size = 12.5
     p.texto(round((p.w - len(lema) * size * .6) / 2), fin, lema, size, "m")
-    # El sello también se duerme: ocho vueltas y queda quieto.
-    css = sello.css(BG, PALETTES["dark"]["b"], PALETTES["dark"]["a"]).replace("infinite", "8")
+    css = sello.css(PALETTES["dark"]["b"], PALETTES["dark"]["a"])
     return p.svg(fin + 20, (400, 60, 120) if movil else (60, 420, 150), " ".join(c["h"]), css)
 
 
-SECCIONES = dict(peso=peso, metodo=metodo, preguntas=preguntas, zarpa=zarpa, contacto=contacto)
-
-
-FUENTE = (Path(__file__).resolve().parent.parent / "sitio" / "sitio.zarpa").read_text(encoding="utf-8")
-CUENTA = {k: len(re.findall(rf"^{k} ", FUENTE, re.M)) for k in ("afirma", "ataca")}
-
-
-def comprobar():
-    """El fragmento de Zarpa que se muestra tiene que existir en el programa real."""
-    fuente = re.sub(r"\s+", " ", FUENTE.replace("codigo", "código"))
-    for trozo in re.sub(r"\s+", " ", "\n".join(a + b for a, b in ZARPA)).split(" afirma "):
-        if trozo.strip().removeprefix("afirma ") not in fuente:
-            raise SystemExit("El código de ejemplo ya no coincide con sitio.zarpa.")
+SECCIONES = dict(peso=peso, metodo=metodo, preguntas=preguntas, estado=sin_estado, contacto=contacto)
 
 
 def todas():
-    comprobar()
     return {f"{n}-{lang}{'-mobile' if m else ''}.svg": f(c[n], m)
             for lang, c in COPY.items() for n, f in SECCIONES.items() for m in (False, True)}

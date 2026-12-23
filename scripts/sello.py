@@ -3,8 +3,6 @@
 La escena se calcula como un relieve (uróboros, triángulo, sol y luna) y cada
 celda se convierte en un carácter. La luz da la vuelta al anillo por sectores.
 """
-from collections import defaultdict
-
 import numpy as np
 
 import leopardo
@@ -108,40 +106,19 @@ def state(field, gain):
     return np.where(fg, glyph, 0), level
 
 
-def body():
-    (g0, l0), (g1, l1) = state(BASE, 0.74), state(BASE, 1.12)
-    still, gold, low, high = [], [], defaultdict(list), defaultdict(list)
-    for y, x in np.argwhere(BASE > 0.045):
-        dim, lit = (y, x, g0[y, x], l0[y, x]), (y, x, g1[y, x], l1[y, x])
-        if GOLD[y, x]:
-            gold.append((y, x, g1[y, x], "g"))
-        elif dim == lit:
-            still.append(dim)
-        else:
-            low[SECTOR[y, x]].append(dim)
-            high[SECTOR[y, x]].append(lit)
-    out = ['<g class="leo" font-size="8">', leopardo.chars(still)]
-    for s in sorted(low):
-        delay = f'style="animation-delay:{s * 2 * TURN / SECTORS - 4 * TURN:.2f}s"'
-        out.append(f'<g class="slo" {delay}>{leopardo.chars(low[s])}</g><g class="shi" {delay}>{leopardo.chars(high[s])}</g>')
-    out.append(f'<g class="sun">{leopardo.chars(gold)}</g>')
-    gh, _ = state(HIDDEN, 1)
-    out.append(f'<g class="veil">{leopardo.chars([(y, x, gh[y, x], "g") for y, x in np.argwhere(HIDDEN > 0.12)])}</g></g>')
-    return "\n".join(out)
+def body(fondo="#0b0906"):
+    glyph, _ = state(BASE, 1.12)
+    oculto, _ = state(HIDDEN, 1)
+    return (f'<defs>{leopardo.LUZ}<radialGradient id="o"><stop stop-color="{fondo}" stop-opacity=".6"/><stop offset="1" stop-color="{fondo}" stop-opacity="0"/></radialGradient></defs>'
+            f'<g class="leo"><g filter="url(#z)">{leopardo.dibujar(glyph, ~GOLD)}</g><circle class="gira" cx="210" cy="60" r="150" fill="url(#o)"/>'
+            f'<g class="sun">{leopardo.dibujar(glyph, GOLD)}</g><g class="veil">{leopardo.dibujar(oculto, HIDDEN > 0.12)}</g></g>')
 
 
-def css(back, ink, gold):
-    """Los niveles van del fondo a la tinta, así sirve igual en oscuro y en claro."""
-    b, i = (np.array([int(c[k:k + 2], 16) for k in (1, 3, 5)]) for c in (back, ink))
-    rules = []
-    for n in range(leopardo.LEVELS):
-        c = b + (i - b) * min(1, 1.12 * (n / (leopardo.LEVELS - 1)) ** 1.15)
-        rules.append(".l{}{{fill:rgb({:.0f},{:.0f},{:.0f}){}}}".format(n, *c, ";font-weight:700" if n >= 6 else ""))
-    return "".join(rules) + (
-        f".lg{{fill:{gold};font-weight:700}}"
-        ".leo{font-family:Consolas,'DejaVu Sans Mono',Menlo,'Liberation Mono',monospace}"
-        "@keyframes fade{from{opacity:0}to{opacity:1}}"
-        f".shi{{opacity:0;animation:fade {TURN}s steps(24) infinite alternate}}"
-        f".slo{{animation:fade {TURN}s steps(24) infinite alternate-reverse}}"
-        "@keyframes sun{from{opacity:.62}to{opacity:1}}.sun{animation:sun 4.8s steps(30) infinite alternate}"
-        "@keyframes veil{0%,58%,82%,100%{opacity:0}66%,73%{opacity:.8}}.veil{opacity:0;animation:veil 24s ease-in-out infinite}")
+def css(ink, gold):
+    """El brillo es transparencia, así el mismo dibujo sirve en oscuro y en claro."""
+    return leopardo.LETRA + (
+        f".leo{{fill:{ink}}}.sun,.veil{{fill:{gold}}}"
+        f"@keyframes gira{{0%{{opacity:1}}to{{opacity:1;transform:rotate(1turn)}}}}"
+        f".gira{{opacity:0;transform-origin:210px 210px;animation:gira 8s steps(48) 6}}"
+        "@keyframes sun{from{opacity:.62}to{opacity:1}}.sun{animation:sun 4s steps(12) 12 alternate}"
+        "@keyframes veil{0%,58%,82%,100%{opacity:0}66%,73%{opacity:.8}}.veil{opacity:0;animation:veil 24s steps(12) 2}")

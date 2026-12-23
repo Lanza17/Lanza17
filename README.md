@@ -20,7 +20,7 @@
       <source media="(max-width: 640px) and (scripting: enabled)" srcset=".github/assets/peso-en-mobile.svg">
       <source media="(max-width: 640px)" srcset=".github/assets/peso-en-mobile.png">
       <source media="(scripting: enabled)" srcset=".github/assets/peso-en.svg">
-      <img src=".github/assets/peso-en.png" width="920" alt="How much does this leopard weigh? Original GIF: 1209 KB. This profile, SVG: 51 KB. My site, HTML: 45 KB. 27 times lighter on my site. Same 120×60 portrait, no JavaScript.">
+      <img src=".github/assets/peso-en.png" width="920" alt="How much does this leopard weigh? Original GIF: 1209 KB. My site, HTML: 45 KB. This profile, SVG: 7 KB. 177 times lighter. Same 120×60 portrait: one byte per character, and the light comes from the characters themselves.">
     </picture>
   </a>
   <a href="https://lanza17.github.io/Lanza17/en/#metodo">
@@ -39,12 +39,12 @@
       <img src=".github/assets/preguntas-en.png" width="920" alt="Three questions before you trust an agent. Which number has to move? If nobody knows before the start, someone's opinion decides at the end. Who can say no? An agent always ships something. You need a person who can turn it down. How do you roll it back? Decide before you publish, while nobody is in a hurry.">
     </picture>
   </a>
-  <a href="sitio/sitio.zarpa">
+  <a href="scripts/red.py">
     <picture>
-      <source media="(max-width: 640px) and (scripting: enabled)" srcset=".github/assets/zarpa-en-mobile.svg">
-      <source media="(max-width: 640px)" srcset=".github/assets/zarpa-en-mobile.png">
-      <source media="(scripting: enabled)" srcset=".github/assets/zarpa-en.svg">
-      <img src=".github/assets/zarpa-en.png" width="920" alt="A site that attacks itself. I wrote it in Zarpa, a small language I made for it. Every promise needs an attack that breaks it. No attack, no compile. 10 promises, 16 attacks.">
+      <source media="(max-width: 640px) and (scripting: enabled)" srcset=".github/assets/estado-en-mobile.svg">
+      <source media="(max-width: 640px)" srcset=".github/assets/estado-en-mobile.png">
+      <source media="(scripting: enabled)" srcset=".github/assets/estado-en.svg">
+      <img src=".github/assets/estado-en.png" width="920" alt="Stateless by design. If everything goes through one center, the center is the target. I take the most connected node out of each network and count the pairs that can still talk. With a state: 0 / 276. Stateless: 276 / 276. No center. No permission.">
     </picture>
   </a>
   <a href="mailto:agus.lanza.tae@gmail.com">

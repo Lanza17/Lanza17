@@ -20,7 +20,7 @@
       <source media="(max-width: 640px) and (scripting: enabled)" srcset=".github/assets/peso-es-mobile.svg">
       <source media="(max-width: 640px)" srcset=".github/assets/peso-es-mobile.png">
       <source media="(scripting: enabled)" srcset=".github/assets/peso-es.svg">
-      <img src=".github/assets/peso-es.png" width="920" alt="¿Cuánto pesa este leopardo? GIF original: 1209 KB. Este perfil, SVG: 51 KB. Mi sitio, HTML: 45 KB. 27 veces menos en mi sitio. El mismo retrato de 120×60, sin JavaScript.">
+      <img src=".github/assets/peso-es.png" width="920" alt="¿Cuánto pesa este leopardo? GIF original: 1209 KB. Mi sitio, HTML: 45 KB. Este perfil, SVG: 7 KB. 177 veces menos. El mismo retrato de 120×60: un byte por letra, y la luz sale de las propias letras.">
     </picture>
   </a>
   <a href="https://lanza17.github.io/Lanza17/#metodo">
@@ -39,12 +39,12 @@
       <img src=".github/assets/preguntas-es.png" width="920" alt="Tres preguntas antes de confiar en un agente. ¿Qué número se tiene que mover? Si nadie lo sabe antes de empezar, al final decide la opinión de alguien. ¿Quién puede decir que no? Un agente siempre entrega algo. Hace falta una persona que pueda rechazarlo. ¿Cómo se vuelve atrás? Se decide antes de publicar, cuando todavía nadie está apurado.">
     </picture>
   </a>
-  <a href="sitio/sitio.zarpa">
+  <a href="scripts/red.py">
     <picture>
-      <source media="(max-width: 640px) and (scripting: enabled)" srcset=".github/assets/zarpa-es-mobile.svg">
-      <source media="(max-width: 640px)" srcset=".github/assets/zarpa-es-mobile.png">
-      <source media="(scripting: enabled)" srcset=".github/assets/zarpa-es.svg">
-      <img src=".github/assets/zarpa-es.png" width="920" alt="Un sitio que se ataca a sí mismo. Lo escribí en Zarpa, un lenguaje chico que hice para eso. Cada promesa necesita un ataque que la rompa. Sin ataque, no compila. 10 promesas, 16 ataques.">
+      <source media="(max-width: 640px) and (scripting: enabled)" srcset=".github/assets/estado-es-mobile.svg">
+      <source media="(max-width: 640px)" srcset=".github/assets/estado-es-mobile.png">
+      <source media="(scripting: enabled)" srcset=".github/assets/estado-es.svg">
+      <img src=".github/assets/estado-es.png" width="920" alt="Sin estado, por diseño. Si todo pasa por un centro, el centro es el blanco. Saco el nodo con más conexiones de cada red y cuento los pares que todavía se comunican. Con estado: 0 / 276. Sin estado: 276 / 276. Sin centro. Sin pedir permiso.">
     </picture>
   </a>
   <a href="mailto:agus.lanza.tae@gmail.com">

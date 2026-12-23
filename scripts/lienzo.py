@@ -1,6 +1,7 @@
 """Lo que comparten la portada y las secciones: colores, letra, pelaje y chip de fondo."""
 import html
 import sys
+from math import ceil
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent.parent / "sitio"))
@@ -14,17 +15,20 @@ PALETTES = {
 }
 TW, TH = pelaje.COLUMNAS * 7.2, pelaje.FILAS * 14.4
 # El fondo queda apenas por encima del negro: se nota al mirarlo, no al leer.
-FONDO_CSS = (".fur{fill:#17130d}.chip{fill:#5c451f}.fur,.chip,.laser{"
+FONDO_CSS = ("text{white-space:pre}.fur{fill:#17130d}.chip{fill:#5c451f}.fur,.chip,.laser{"
              "font-family:Consolas,'DejaVu Sans Mono',Menlo,'Liberation Mono',monospace;font-size:12px}")
 SUAVE = ('<filter id="soft" color-interpolation-filters="sRGB" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>'
          '<radialGradient id="g"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>')
 
 
 def tiles(rows, w, h, cls):
-    """El mismo mosaico que usa el sitio de fondo, repetido hasta cubrir el dibujo."""
-    return f'<g class="{cls}">' + "".join(
-        f'<text xml:space="preserve" x="{i * TW:g}" y="{(j + 1) * 14.4:g}" textLength="{TW:g}">{html.escape(rows[j % len(rows)])}</text>'
-        for j in range(int(h / 14.4) + 1) for i in range(int(w / TW) + 1)) + "</g>"
+    """El mosaico del sitio: se escribe una sola vez, recortado a lo que se ve, y se repite con <use>."""
+    n = min(pelaje.COLUMNAS, ceil(w / 7.2))
+    filas = "".join(f'<text y="{(j + 1) * 14.4:g}" textLength="{n * 7.2:g}">{html.escape(f[:n], quote=False)}</text>'
+                    for j, f in enumerate(rows[:ceil(h / 14.4)]))
+    copias = "".join(f'<use href="#{cls}" x="{i * TW:g}" y="{j * TH:g}"/>'
+                     for j in range(ceil(h / TH)) for i in range(ceil(w / TW)) if i or j)
+    return f'<g class="{cls}"><g id="{cls}">{filas}</g>{copias}</g>'
 
 
 def shade(x, y, w, h):
