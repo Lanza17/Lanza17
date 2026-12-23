@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.3.0, 2026-12-23
+
+- La página baja de 185 a 69 KB, y de 29 a 17 KB comprimida.
+- El texto de los retratos se guarda una sola vez, un byte por carácter. El brillo lo calcula el navegador con una copia borrosa del mismo texto.
+- La respiración es una sola sombra en movimiento, y las animaciones de los retratos comparten el mismo ritmo.
+
 ## 1.2.0, 2026-12-23
 
 - Una palabra cifrada con una libreta de un solo uso. La clave no está en la página: se marca a mano y descifra solo con CSS.

@@ -55,7 +55,7 @@ GitHub Actions corre lo mismo en Linux y en Windows. La versión de referencia e
 | `zarpa.py` | El lenguaje |
 | `estilo.css` | El diseño |
 | `construir.py` | La estructura de la página |
-| `capas.py` | Convierte los retratos en capas de texto |
+| `capas.py` | Convierte los retratos en texto corrido, un byte por carácter |
 | `pelaje.py` y `chip.py` | Generan las texturas ASCII del fondo |
 | `vivo.py` | Hace funcionar en la página los circuitos de [`silicio/`](../silicio), solo con CSS |
 | `docs/` | El sitio listo para publicar |
