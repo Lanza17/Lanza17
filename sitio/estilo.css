@@ -67,41 +67,40 @@ input{position:absolute;opacity:0}
 input:checked+label::before{content:"[x] "}
 input:focus-visible+label{outline:2px solid var(--gold);outline-offset:4px}
 
-/* Retratos: capas de texto alineadas por la grilla monoespaciada */
-.arte{container-type:inline-size;background:radial-gradient(closest-side,var(--bg) 78%,#0b090600)}
-.arte pre{position:relative;margin:0;font-family:Consolas,'DejaVu Sans Mono',Menlo,'Liberation Mono',monospace;
-  font-size:calc(100cqw/var(--c)/.6025);line-height:1.4ch;height:84ch;user-select:none;-webkit-user-select:none;font-variant-ligatures:none}
-.arte b,.arte i{position:absolute;left:0;top:0;font-style:normal;font-weight:400;white-space:pre}
-.arte b{top:calc(var(--y)*1.4ch)}
-/* Al cargar, una linea graba el retrato de arriba abajo, una sola vez */
-.arte{position:relative;overflow:hidden}
-.arte::after{content:var(--laser) / "";position:absolute;inset:0;overflow:hidden;white-space:pre;background:var(--bg);color:var(--gold);line-height:1;transform:translateY(102%)}
-.hero .arte::after{animation:grabar 2.4s steps(60) both}
+/* Retratos: el texto esta una sola vez (--t). Se pinta nitido y se multiplica por su copia borrosa, que da el brillo */
+.arte{container-type:inline-size;position:relative;overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}
+.arte pre{position:relative;isolation:isolate;margin:0;background:#000;font-family:Consolas,'DejaVu Sans Mono',Menlo,'Liberation Mono',monospace;font-weight:700;color:#fff;
+  font-size:calc(100cqw/var(--c)/.6025);line-height:1.4ch;height:84ch;overflow:hidden;user-select:none;-webkit-user-select:none;font-variant-ligatures:none}
+.arte pre::before,.arte pre::after{content:var(--t);position:absolute;inset:0;white-space:pre}
+.arte pre::after{background:#000;filter:blur(.7ch) brightness(2.1);mix-blend-mode:multiply}
+.arte b{position:absolute;z-index:1;left:calc(var(--x)*1ch);top:calc(var(--y)*1.4ch);white-space:pre}
+.ojos{color:#4ade80}.sol,.velo{color:var(--gold)}
+/* El fondo de la pagina, y al cargar una linea que graba el retrato una sola vez */
+.arte::before{content:"";position:absolute;inset:0;z-index:1;background:var(--bg);mix-blend-mode:lighten}
+.leo::after{content:var(--laser) / "";position:absolute;inset:0;z-index:3;overflow:hidden;white-space:pre;background:var(--bg);color:var(--gold);line-height:1;transform:translateY(102%);animation:grabar 2.4s steps(60) both}
 @keyframes grabar{from{transform:translateY(0)}to{transform:translateY(102%)}}
-/* Respira, parpadea y se duerme: todo termina solo. Pasar el mouse cambia el nombre de la animacion y la despierta.
-   Cada animacion empieza y termina en el estado quieto, asi no hay saltos. */
-.lo,.slo,.velo{opacity:0}
-@keyframes ver{from{opacity:0}to{opacity:1}}
-@keyframes ver2{from{opacity:0}to{opacity:1}}
-.hi{animation:ver 2.6s steps(26) 10 alternate-reverse both}
-.lo{animation:ver 2.6s steps(26) 10 alternate both}
-@keyframes ojos{0%,93%,100%{opacity:1}95.5%,96.5%{opacity:.08}}
-@keyframes ojos2{0%,93%,100%{opacity:1}95.5%,96.5%{opacity:.08}}
-@keyframes dormir{to{opacity:.06}}
-@keyframes dormir2{to{opacity:.06}}
-.ojos{animation:ojos 6.5s ease-in-out 4}
-.ojos i{animation:dormir 2s 27s forwards}
+/* Respira con una sola sombra que se mueve sobre el texto quieto. Todo termina solo: pasar el mouse cambia
+   el nombre de la animacion y lo despierta. Todas comparten el paso de 1/10 s, para dibujar en el mismo cuadro. */
+.arte i{position:absolute;z-index:1;inset:-100% 0 0;background:linear-gradient(#0000 25%,#000a 50%,#0000 75%)}
+.leo i{animation:baja 5.2s steps(52) 5 both}
+@keyframes baja{from{transform:translateY(-25%)}to{transform:translateY(50%)}}
+@keyframes baja2{from{transform:translateY(-25%)}to{transform:translateY(50%)}}
+.sello i{inset:-25%;background:conic-gradient(#0000,#000b 25%,#0000 50%);animation:gira 6.4s steps(64) 4 both}
+@keyframes gira{to{transform:rotate(1turn)}}
+@keyframes gira2{to{transform:rotate(1turn)}}
+.arte:hover i{animation-name:baja2}
+.sello:hover i{animation-name:gira2}
+/* Cuatro parpadeos en 29 s y despues se duerme: una sola animacion, para que la resuelva la placa de video */
+@keyframes ojos{0%,20.6%,22.2%,43%,44.6%,65.5%,67.1%,87.9%,89.5%,93%{opacity:1}21.2%,21.6%,43.6%,44%,66.1%,66.5%,88.5%,88.9%{opacity:.08}100%{opacity:.06}}
+@keyframes ojos2{0%,20.6%,22.2%,43%,44.6%,65.5%,67.1%,87.9%,89.5%,93%{opacity:1}21.2%,21.6%,43.6%,44%,66.1%,66.5%,88.5%,88.9%{opacity:.08}100%{opacity:.06}}
+.ojos{animation:ojos 29s steps(3) forwards}
 .arte:hover .ojos{animation-name:ojos2}
-.arte:hover .ojos i{animation-name:dormir2}
-.shi{animation:ver 3.2s steps(24) 8 alternate-reverse both}
-.slo{animation:ver 3.2s steps(24) 8 alternate both}
-.arte:hover :is(.hi,.lo,.shi,.slo){animation-name:ver2}
 @keyframes velo{0%,58%,82%,100%{opacity:0}66%,73%{opacity:.4}}
 @keyframes velo2{0%,58%,82%,100%{opacity:0}66%,73%{opacity:.4}}
-.velo{animation:velo 24s ease-in-out}
+.velo{opacity:0;animation:velo 24s steps(19)}
 .arte:hover .velo{animation-name:velo2}
 :root:has(#pausa:checked) :is(.arte b,.arte i,.lente,.chip){animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition-duration:0s!important}.velo{opacity:.4}figcaption label{display:none}}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition-duration:0s!important}.velo{opacity:.4}.arte i{display:none}figcaption label{display:none}}
 
 /* Contactos del chip, como en el borde de un die */
 .pads{height:var(--l);overflow:hidden;white-space:nowrap;color:var(--line)}

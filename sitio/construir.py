@@ -60,18 +60,9 @@ def comprimir(texto):
     return gzip.compress(texto.encode(), 6, mtime=0)
 
 
-def colores():
-    """Los mismos nueve grises del retrato original, más el verde de los ojos y el dorado."""
-    reglas = []
-    for i in range(leopardo.LEVELS):
-        v = min(255, 310 * (i / (leopardo.LEVELS - 1)) ** 1.3)
-        reglas.append(f".arte .l{i}{{color:rgb({v * .95:.0f},{v * .99:.0f},{v:.0f}){';font-weight:700' if i >= 5 else ''}}}")
-    return "".join(reglas) + ".arte .le{color:#4ade80;font-weight:700}.arte .lg{color:var(--gold);font-weight:700}"
-
-
 def css():
     texto = re.sub(r"/\*.*?\*/", "", (RAIZ / "estilo.css").read_text(encoding="utf-8"), flags=re.S)
-    return re.sub(r"\n\s*", "", texto) + colores()
+    return re.sub(r"\n\s*", "", texto)
 
 
 CELDAS_X, CELDAS_Y = 16, 9
@@ -105,9 +96,9 @@ def retrato_en_codigo(t):
     return "<!--\n" + "\n".join(filas).strip("\n") + f"\n\n{t['codigo']}\n{CORREO}\n-->"
 
 
-def arte(contenido, columnas, etiqueta):
-    return (f'<div class="arte" role="img" aria-label="{html.escape(etiqueta)}">'
-            f'<pre aria-hidden="true" style="--c:{columnas}">{contenido}</pre></div>')
+def arte(clase, detalles, columnas, etiqueta):
+    return (f'<div class="arte {clase}" role="img" aria-label="{html.escape(etiqueta)}">'
+            f'<pre aria-hidden="true" style="--c:{columnas}"><i></i>{detalles}</pre></div>')
 
 
 def muestra(fuente):
@@ -198,7 +189,7 @@ def pagina(lang, t, leo, sello, cifras, codigo, chip):
 <meta property="og:url" content="{propia}">
 <meta property="og:image" content="{SITIO}tarjeta-{lang}.png">
 <meta name="twitter:card" content="summary_large_image">
-<style>{css()}{css_fondo(t['oculto'])}{chip['css']}</style>
+<style>{css()}.leo{{--t:{leo[0]}}}.sello{{--t:{sello[0]}}}{css_fondo(t['oculto'])}{chip['css']}</style>
 </head>
 <body>
 {fondo()}
@@ -211,7 +202,7 @@ def pagina(lang, t, leo, sello, cifras, codigo, chip):
 <p class="intro">{t['intro']}</p>
 <p class="cta"><a class="boton" href="{correo}">{t['cta']}</a><a href="#caso">{t['cta2']}</a></p>
 </div>
-<figure>{arte(leo, capas.COLUMNAS, t['retrato'])}
+<figure>{arte('leo', leo[1], capas.COLUMNAS, t['retrato'])}
 <figcaption><span>{f(t['pie'])}</span><span><input type="checkbox" id="pausa"><label for="pausa">{t['pausa']}</label></span></figcaption></figure>
 </div>
 <div class="pads w" aria-hidden="true"></div>
@@ -267,7 +258,7 @@ def pagina(lang, t, leo, sello, cifras, codigo, chip):
 <a class="correo" href="{correo}">{CORREO}</a>
 <p class="redes"><a rel="me" href="{GITHUB}">GitHub</a><a rel="me" href="{X}">X</a></p>
 {lista(t['datos'])}</div>
-{arte(sello, capas.sello.COLS, t['sello'])}
+{arte('sello', sello[1], capas.sello.COLS, t['sello'])}
 </div>
 </section>
 </main>
@@ -282,11 +273,12 @@ def armar(veneno=False):
     """Compila el programa. Devuelve las páginas como {ruta: bytes} y las cifras medidas."""
     fuente = (RAIZ / "sitio.zarpa").read_bytes().decode("utf-8").replace("\r\n", "\n")
     textos, afirmaciones, ataques = zarpa.leer(fuente)
-    leo, visibles = capas.leopardo_html()
-    sello = capas.sello_html()
+    *leo, visibles = capas.leopardo_partes()
+    sello = capas.sello_partes()
     svg = leopardo.standalone()
-    base = dict(chars=visibles, svg_b=len(svg.encode()), leo_b=len(leo.encode()), veces=GIF // len(leo.encode()),
-                leo=kb(leo.encode()), gif=round(GIF / 1000), svg_gz=kb(comprimir(svg)), leo_gz=kb(comprimir(leo)),
+    peso = "".join(leo).encode()
+    base = dict(chars=visibles, svg_b=len(svg.encode()), leo_b=len(peso), veces=GIF // len(peso),
+                leo=kb(peso), gif=round(GIF / 1000), svg_gz=kb(comprimir(svg)), leo_gz=kb(comprimir("".join(leo))),
                 ataques=len(ataques))
     if base["leo"] >= 50:
         raise zarpa.Error(0, "la apuesta dice que el leopardo pesa menos de 50 KB")

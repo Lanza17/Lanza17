@@ -29,11 +29,11 @@ pagina es
   barras_t: Peso del archivo
   barras:
     - GIF original
-    - SVG del perfil
+    - Primera versi\'on, en SVG
     - HTML de esta p\'agina
   decisiones:
     - Rechac\'e la primera soluci\'on | Un dibujo simplificado era el camino corto, pero perd\'ia definici\'on. Si el resultado se ve peor, no es una mejora.
-    - Guard\'e dos estados, no cada cuadro | El retrato tiene 120 columnas por 60 filas. El c\'odigo funde un estado tenue con uno brillante, fila por fila, y eso parece una respiraci\'on.
+    - Guard\'e el texto una sola vez | Cada car\'acter ocupa un byte. El brillo no se guarda: tu navegador lo calcula con una copia borrosa del mismo texto. La respiraci\'on es una sombra que baja.
     - Lo prob\'e con casi todo apagado | Sin JavaScript y sin SVG, el leopardo de esta p\'agina sigue respirando. Es texto y CSS.
   caso_link: Leer el c\'odigo del SVG
   metodo_h: Primero el n\'umero, despu\'es el agente
@@ -129,11 +129,11 @@ pagina en
   barras_t: File size
   barras:
     - Original GIF
-    - Profile SVG
+    - First version, in SVG
     - HTML on this page
   decisiones:
     - I rejected the first solution | A simplified drawing was the shortcut, but it lost detail. If the result looks worse, it isn't an improvement.
-    - I stored two states, not every frame | The portrait is 120 columns by 60 rows. The code fades a dim state into a bright one, row by row, and that reads as breathing.
+    - I stored the text only once | Each character takes one byte. The brightness isn't stored: your browser works it out from a blurred copy of the same text. The breathing is a shadow moving down.
     - I tested it with almost everything off | With no JavaScript and no SVG, the leopard on this page still breathes. It is text and CSS.
   caso_link: Read the SVG code
   metodo_h: First the number, then the agent
