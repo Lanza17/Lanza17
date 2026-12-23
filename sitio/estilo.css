@@ -187,7 +187,7 @@ footer{padding-block:4rem 2.5rem;text-align:center;color:#8f7f60;font-size:.875r
 @media (max-width:34rem){
   .top{padding-block:.6rem;gap:0 1rem}
   .top nav{order:3;width:100%;justify-content:space-between;gap:.5rem}
-  .top nav a{font-size:.9375rem}
+  .top nav a{font-size:min(.9375rem,4.1vw);box-shadow:none!important}
   .m{padding-inline:2.5ch}
 }
 @media print{.rta{display:block}.apuesta label{display:none}.fondo{display:none}html{background:#fff}:root{color-scheme:light;--bg:#fff;--ink:#222;--strong:#000;--soft:#444;--gold:#7a4300}.arte,figcaption,.top nav{display:none}}
