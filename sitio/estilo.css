@@ -22,13 +22,13 @@ h3{font-size:1rem;color:var(--strong)}
    en sentidos opuestos: el chip queda quieto y la placa de video solo desplaza capas, sin redibujar texto.
    Sobre un texto, la demora enorme de la transicion deja la lente donde estaba. */
 .fondo{position:fixed;inset:0;z-index:-1;overflow:hidden;user-select:none;-webkit-user-select:none}
-.piel{position:absolute;left:0;top:0;width:100vw;height:100vh;overflow:hidden;color:#1b1710;font:1rem/1.72ch Consolas,'DejaVu Sans Mono',Menlo,'Liberation Mono',monospace;font-variant-ligatures:none}
+.piel{position:absolute;left:0;top:0;width:100vw;height:100vh;overflow:hidden;color:#17130d;font:1rem/1.72ch Consolas,'DejaVu Sans Mono',Menlo,'Liberation Mono',monospace;font-variant-ligatures:none}
 .piel p{display:flex;width:max-content}
 .piel i{font-style:normal;white-space:pre}
 .piel i::before{content:var(--piel)}
 .lente{--x:36vw;--y:12vh;--r:15rem;position:absolute;width:calc(2*var(--r));height:calc(2*var(--r));left:calc(-1*var(--r));top:calc(-1*var(--r));overflow:hidden;
   -webkit-mask-image:radial-gradient(closest-side,#000 25%,#0009 60%,#0000);mask-image:radial-gradient(closest-side,#000 25%,#0009 60%,#0000);transform:translate(var(--x),var(--y));will-change:transform}
-.chip{--piel:var(--chip);left:var(--r);top:var(--r);background:var(--bg);color:#a8782c;transform:translate(calc(-1*var(--x)),calc(-1*var(--y)));will-change:transform}
+.chip{--piel:var(--chip);left:var(--r);top:var(--r);background:var(--bg);color:#5c451f;transform:translate(calc(-1*var(--x)),calc(-1*var(--y)));will-change:transform}
 .lente,.chip{transition:transform 0s 9999s}
 .celdas{position:absolute;inset:0;z-index:1;display:grid;grid-auto-rows:1fr}
 .celdas u{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
@@ -192,3 +192,20 @@ footer{padding-block:4rem 2.5rem;text-align:center;color:#8f7f60;font-size:.875r
   .m{padding-inline:2.5ch}
 }
 @media print{.rta{display:block}.apuesta label{display:none}.fondo{display:none}html{background:#fff}:root{color-scheme:light;--bg:#fff;--ink:#222;--strong:#000;--soft:#444;--gold:#7a4300}.arte,figcaption,.top nav{display:none}}
+
+/* Circuitos que funcionan: cada tramo se prende con el valor de su cable */
+.plano{margin:0;font-family:Consolas,'DejaVu Sans Mono',Menlo,'Liberation Mono',monospace;font-size:min(1rem,calc(100cqw*var(--k,1)/var(--c)/.6025));line-height:1.2;color:var(--gold);font-variant-ligatures:none}
+.plano b{font-weight:400}
+.banco{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2rem 4rem;align-items:center}
+.banco{--k:.54}
+.banco,.dice{container-type:inline-size}
+.llaves label{display:inline-block;margin-right:2.4ch;font-size:1.25rem}
+.res{margin:1.2rem 0;font-size:1.75rem;color:var(--strong);font-weight:700}
+.total{color:var(--gold)}
+.dice{margin-top:3rem}
+.par2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:2rem 4rem;align-items:end;--k:.6}
+.frase{display:grid;grid-template-columns:repeat(16,1fr);max-width:none;margin:1rem 0 2.2rem;font-size:min(4rem,6cqw);line-height:1.3;font-weight:700;color:var(--strong);text-align:center}
+.frase i{font-style:normal;pointer-events:auto}
+.frase i:hover{color:var(--gold)}
+.mas{margin-top:2.2rem}
+@media (max-width:60rem){.banco,.par2{--k:1;grid-template-columns:minmax(0,1fr)}}

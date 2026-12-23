@@ -83,7 +83,7 @@ def css():
         bold = ";font-weight:700" if i >= 5 else ""
         rules.append(f".l{i}{{fill:rgb({v * .95:.0f},{v * .99:.0f},{v:.0f}){bold}}}")
     return "".join(rules) + (
-        ".le{fill:#22d3ee;font-weight:700}.crt{fill:#000}"
+        ".le{fill:#4ade80;font-weight:700}.crt{fill:#000}"
         ".leo{font-family:Consolas,'DejaVu Sans Mono',Menlo,'Liberation Mono',monospace}"
         "@keyframes fade{from{opacity:0}to{opacity:1}}"
         f".hi{{opacity:0;animation:fade {BREATH}s steps(26) infinite alternate}}"

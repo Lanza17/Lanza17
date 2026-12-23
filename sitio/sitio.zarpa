@@ -8,6 +8,7 @@ pagina es
     - caso | Caso
     - metodo | M\'etodo
     - preguntas | Preguntas
+    - silicio | Chip
     - contacto | Contacto
   h1:
     - Dirijo agentes de IA.
@@ -78,6 +79,12 @@ pagina es
     - Dirijo agentes de IA.
     - Despu\'es mido
     - lo que entregan.
+  silicio_h: Un chip que pod\'es tocar
+  silicio_p: Est\'a dibujado en ASCII y funciona. Suma con {piezas} piezas de dos cables. Con {menos} no se puede, y est\'a demostrado.
+  suma_p: Prend\'e las entradas y segu\'i los cables. La demostraci\'on tiene {pasos} pasos y cualquiera puede revisarla.
+  frase_t: Una frase que calcula el circuito
+  frase_p: El HTML no sabe qu\'e dice esa frase. Tiene 16 lugares vac\'ios, y este circuito de {piezas_f} piezas calcula cada letra. Busc\'ala en el c\'odigo fuente: no est\'a. Pas\'a por una letra para ver qu\'e cables la prenden.
+  silicio_link: Ver los circuitos y sus demostraciones
   ataque_h: Esta p\'agina se ataca a s\'i misma
   ataque_p: La escrib\'i en Zarpa, un lenguaje chico hecho para este sitio. Si una promesa no tiene un ataque que la rompa, no compila.
   otro: English
@@ -92,6 +99,7 @@ pagina en
     - caso | Case
     - metodo | Method
     - preguntas | Questions
+    - silicio | Chip
     - contacto | Contact
   h1:
     - I direct AI agents.
@@ -161,6 +169,12 @@ pagina en
     - I direct AI agents.
     - Then I measure
     - what they ship.
+  silicio_h: A chip you can touch
+  silicio_p: It is drawn in ASCII and it works. It adds with {piezas} two-input gates. With {menos} it cannot be done, and that is proven.
+  suma_p: Switch the inputs on and follow the wires. The proof has {pasos} steps and anyone can check it.
+  frase_t: A sentence computed by the circuit
+  frase_p: The HTML does not know what that sentence says. It holds 16 empty slots, and this {piezas_f}-gate circuit computes each letter. Look for it in the source code: it is not there. Point at a letter to see which wires light it.
+  silicio_link: See the circuits and their proofs
   ataque_h: This page attacks itself
   ataque_p: I wrote it in Zarpa, a small language made for this site. If a promise has no attack that breaks it, it does not compile.
   otro: Espa\~nol
@@ -210,6 +224,10 @@ afirma tranquila las animaciones terminan solas y respetan a quien las desactiva
 ataca tranquila cambia "</style>" por "b{animation:ver 1s infinite}</style>"
 ataca tranquila cambia "prefers-reduced-motion:reduce" por "width:0"
 
+afirma muda el HTML no contiene la frase que muestra
+  prohibe-texto "no entiendo nada" "i cannot read me"
+ataca muda cambia "</main>" por "no entiendo nada</main>"
+
 afirma completa no quedan datos sin completar
-  prohibe-texto "{peso" "{leo}" "{gif}" "{veces}" "{ataques}"
+  prohibe-texto "{peso" "{leo}" "{gif}" "{veces}" "{ataques}" "{pasos}" "{piezas"
 ataca completa cambia "</main>" por "{peso} KB</main>"

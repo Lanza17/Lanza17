@@ -17,6 +17,7 @@ import capas
 import chip
 import leopardo
 import pelaje
+import vivo
 import zarpa
 
 RAIZ = Path(__file__).resolve().parent
@@ -24,6 +25,7 @@ DESTINO = RAIZ / "docs"
 CORREO = "agus.lanza.tae@gmail.com"
 GITHUB = "https://github.com/Lanza17"
 CODIGO = "https://github.com/Lanza17/Lanza17/blob/main/scripts/leopardo.py"
+CHIPS = "https://github.com/Lanza17/Lanza17/tree/main/silicio"
 X = "https://x.com/Lanza1717"
 MUESTRA = ("nativa", "entera", "cifrada")  # las promesas de sitio.zarpa que se muestran en la página
 SITIO = "https://lanza17.github.io/Lanza17/"  # cambiar acá si el sitio va a otro dominio
@@ -38,7 +40,7 @@ PISTA = r"""
    /                         \
  /              :              \
 """
-ROMANOS = ["I", "II", "III", "IV", "V"]
+ROMANOS = ["I", "II", "III", "IV", "V", "VI"]
 FAVICON = ("data:image/svg+xml," + quote(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#0b0906" d="M0 0h32v32H0z"/>'
     '<text x="16" y="24" text-anchor="middle" font-family="monospace" font-weight="700" font-size="24" fill="#f5a524">L</text></svg>'))
@@ -53,12 +55,12 @@ def comprimir(texto):
 
 
 def colores():
-    """Los mismos nueve grises del retrato original, más el celeste de los ojos y el dorado."""
+    """Los mismos nueve grises del retrato original, más el verde de los ojos y el dorado."""
     reglas = []
     for i in range(leopardo.LEVELS):
         v = min(255, 310 * (i / (leopardo.LEVELS - 1)) ** 1.3)
         reglas.append(f".arte .l{i}{{color:rgb({v * .95:.0f},{v * .99:.0f},{v:.0f}){';font-weight:700' if i >= 5 else ''}}}")
-    return "".join(reglas) + ".arte .le{color:#22d3ee;font-weight:700}.arte .lg{color:var(--gold);font-weight:700}"
+    return "".join(reglas) + ".arte .le{color:#4ade80;font-weight:700}.arte .lg{color:var(--gold);font-weight:700}"
 
 
 def css():
@@ -127,7 +129,21 @@ def lista(pares):
     return "<dl>" + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in pares) + "</dl>"
 
 
-def pagina(lang, t, leo, sello, cifras, codigo):
+def chips(lang):
+    """El sumador y la frase de este idioma: su CSS, sus dibujos y sus cifras."""
+    suma, _, informe = vivo.abrir("sumador")
+    frase, afirma, _ = vivo.abrir(f"frase-{lang}")
+    texto, letras = re.fullmatch(r'dice "(.+)" con "(.+)"', afirma[0]).groups()
+    dibujos = {n: f'<pre class="plano" aria-hidden="true" style="--c:{ancho}">{dibujo}</pre>'
+               for n, (dibujo, ancho) in (("suma", vivo.plano(suma, "s")), ("frase", vivo.plano(frase, "f")))}
+    return dict(css=vivo.css_suma(suma) + vivo.css_frase(frase, letras), **dibujos, lugares="<i></i>" * len(texto),
+                entradas="".join(f'<input type="checkbox" id="e{i}"{" checked" if i else ""}><label for="e{i}">{e}</label>' for i, e in enumerate(suma.entradas)),
+                cuenta=" + ".join(suma.entradas),
+                cifras=dict(piezas=len(suma.piezas), menos=len(suma.piezas) - 1, piezas_f=len(frase.piezas),
+                            pasos=int(re.search(r"(\d+) pasos", informe[-1])[1])))
+
+
+def pagina(lang, t, leo, sello, cifras, codigo, chip):
     es = lang == "es"
 
     def numero(n):
@@ -175,7 +191,7 @@ def pagina(lang, t, leo, sello, cifras, codigo):
 <meta property="og:url" content="{propia}">
 <meta property="og:image" content="{SITIO}tarjeta-{lang}.png">
 <meta name="twitter:card" content="summary_large_image">
-<style>{css()}{css_fondo(t['oculto'])}</style>
+<style>{css()}{css_fondo(t['oculto'])}{chip['css']}</style>
 </head>
 <body>
 {fondo()}
@@ -212,6 +228,14 @@ def pagina(lang, t, leo, sello, cifras, codigo):
 <section id="preguntas" class="w">
 {cabecera(t['preguntas_h'], t['preguntas_p'])}
 <ul class="ayuda">{preguntas}</ul>
+</section>
+
+<section id="silicio" class="w">
+{cabecera(t['silicio_h'], f(t['silicio_p']))}
+<div class="m suma"><p class="t">sumador.zarpa</p><i></i><div class="banco"><div class="llaves">{chip['entradas']}<p class="res">{chip['cuenta']} = <span class="total"></span></p><p>{f(t['suma_p'])}</p></div>{chip['suma']}</div><i></i></div>
+<div class="m dice"><p class="t">frase-{lang}.zarpa</p><i></i><p class="frase" role="img" aria-label="{t['frase_t']}">{chip['lugares']}</p>
+<div class="par2">{chip['frase']}<p>{f(t['frase_p'])}</p></div><i></i></div>
+<p class="mas"><a href="{CHIPS}">{t['silicio_link']}</a></p>
 </section>
 
 <section id="ataque" class="w">
@@ -255,9 +279,10 @@ def armar(veneno=False):
     paginas, medidas = {}, {}
     for lang, t in textos.items():
         ruta = "index.html" if lang == "es" else f"{lang}/index.html"
-        cifras = dict(base, peso=0, peso_gz=0)
+        chip = chips(lang)
+        cifras = dict(base, **chip["cifras"], peso=0, peso_gz=0)
         while True:  # la página contiene su propio peso: se repite hasta que coincide
-            texto = pagina(lang, zarpa.envenenar(t) if veneno else t, leo, sello, cifras, muestra(fuente))
+            texto = pagina(lang, zarpa.envenenar(t) if veneno else t, leo, sello, cifras, muestra(fuente), chip)
             medido = dict(cifras, peso=kb(texto.encode()), peso_gz=kb(comprimir(texto)))
             if medido == cifras:
                 break
