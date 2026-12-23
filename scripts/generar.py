@@ -17,6 +17,7 @@ import numpy as np
 from PIL import Image
 
 import leopardo
+import reactivo
 import secciones
 import sello
 from lienzo import FONT, FONDO_CSS, PALETTES, SUAVE, chip, pelaje, shade, tiles, words
@@ -204,11 +205,17 @@ def main():
         files[f"hero-{lang}.svg"] = hero(c)
         files[f"hero-{lang}-mobile.svg"] = hero_mobile(c)
     files |= secciones.todas()
+    fijas = {n.replace(".svg", ".png"): t for n, t in files.items() if n != "leopardo.svg"} | reactivo.fijas()
+    files |= {n: t for n, t in reactivo.todas().items() if not n.startswith("nada-")}
     for name, text in files.items():
         (OUT / name).write_text(text, encoding="utf-8")
     with ThreadPoolExecutor(3) as cola:
-        list(cola.map(lambda f: still(f[1], OUT / f[0].replace(".svg", ".png")),
-                      [f for f in files.items() if re.search(r"-(en|es)(-mobile)?\.svg$", f[0])]))
+        list(cola.map(lambda f: still(f[1], OUT / f[0]), fijas.items()))
+    for lang, nombre in (("en", "README.md"), ("es", "README.es.md")):
+        ruta = OUT.parent.parent / nombre
+        antes, _, resto = ruta.read_text(encoding="utf-8").partition("<!-- reactivo -->\n")
+        despues = resto.partition("<!-- /reactivo -->")[2]
+        ruta.write_text(f"{antes}<!-- reactivo -->\n{reactivo.bloque(lang)}<!-- /reactivo -->{despues}", encoding="utf-8")
 
 
 if __name__ == "__main__":
