@@ -82,7 +82,7 @@ class Panel:
                 f'<clipPath id="k"><rect width="{w}" height="{h}" rx="6"/></clipPath></defs>'
                 f'<g clip-path="url(#k)"><rect width="{w}" height="{h}" fill="{BG}"/>{tiles(pelaje.mosaico(), w, h, "fur")}'
                 f'<g mask="url(#m)"><rect width="{w}" height="{h}" fill="{BG}"/>{tiles(chip.mosaico(), w, h, "chip")}</g>'
-                f'{"".join(shade(*s) for s in self.sombras)}<g font-family="{FONT}">{"".join(self.partes)}</g></g></svg>\n')
+                f'{shade(self.sombras)}<g font-family="{FONT}">{"".join(self.partes)}</g></g></svg>\n')
 
     def tira(self, x, y, w, h, dibujo):
         """Se descubre de izquierda a derecha una sola vez; sin animación queda completa."""

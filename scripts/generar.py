@@ -13,6 +13,7 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
 import leopardo
@@ -97,7 +98,7 @@ def page(w, h, lens, stops, shades, body, label):
             f'<clipPath id="k"><rect width="{w}" height="{h}" rx="6"/></clipPath></defs>'
             f'<g clip-path="url(#k)"><rect width="{w}" height="{h}" fill="{p["bg"]}"/>{tiles(pelaje.mosaico(), w, h, "fur")}'
             f'<g mask="url(#m)"><rect width="{w}" height="{h}" fill="{p["bg"]}"/>{tiles(chip.mosaico(), w, h, "chip")}</g>'
-            f'{"".join(shade(*s) for s in shades)}<g font-family="{FONT}">{body}</g></g></svg>\n')
+            f'{shade(shades)}<g font-family="{FONT}">{body}</g></g></svg>\n')
 
 
 def hero(c):
@@ -152,6 +153,27 @@ def find_browser():
     return next(filter(None, map(shutil.which, names)), None) or next((str(p) for p in paths if p.exists()), None)
 
 
+def tintas():
+    """Las 16 tintas del PNG: transparente, fondo, y cada color del perfil en sus pasos hacia el fondo."""
+    p, rgb = PALETTES["dark"], lambda c: np.array([int(c[k:k + 2], 16) for k in (1, 3, 5)])
+    pasos = {p["b"]: (.14, .28, .44, .6, .78, 1), p["a"]: (.35, .65, 1), "#4ade80": (.5, 1), "#17130d": (1,), "#5c451f": (.4,), p["d"]: (1,)}
+    fondo = rgb(p["bg"])
+    return np.array([fondo, fondo] + [fondo + (rgb(c) - fondo) * k for c, ks in pasos.items() for k in ks])
+
+
+def reducir(imagen):
+    """Cada píxel pasa a la tinta más cercana: medio byte por píxel, sin tramado."""
+    px, paleta = np.asarray(imagen).astype(int), tintas()
+    codigo = px[..., 0] << 16 | px[..., 1] << 8 | px[..., 2]
+    colores, donde = np.unique(codigo, return_inverse=True)
+    rgb = np.stack([colores >> 16, colores >> 8 & 255, colores & 255], 1)
+    cerca = ((rgb[:, None] - paleta[None, 1:]) ** 2).sum(2).argmin(1) + 1
+    indice = np.where(px[..., 3] < 128, 0, cerca[donde.reshape(codigo.shape)]).astype(np.uint8)
+    salida = Image.fromarray(indice, "P")
+    salida.putpalette(paleta.round().astype(np.uint8).tobytes())
+    return salida
+
+
 def still(svg, target):
     """Imagen fija para navegadores que bloquean SVG, como Tor en el nivel Más seguro."""
     browser = find_browser()
@@ -163,11 +185,11 @@ def still(svg, target):
         source, shot = Path(tmp) / "a.svg", Path(tmp) / "a.png"
         svg = re.sub(r"<text[^>]*>(This is not a video|No es un video)[^<]*</text>", "", svg)
         source.write_text(svg.replace("</style>", STILL + "</style>", 1), encoding="utf-8")
-        subprocess.run([browser, "--headless=new", "--hide-scrollbars", "--force-device-scale-factor=2",
+        subprocess.run([browser, "--headless=new", "--hide-scrollbars", "--force-device-scale-factor=1.5",
                         "--default-background-color=00000000", f"--user-data-dir={tmp}/p", f"--window-size={w},{h}",
                         *(["--no-sandbox"] if sys.platform == "linux" else []),
                         f"--screenshot={shot}", source.as_uri()], capture_output=True, check=True)
-        Image.open(shot).convert("RGBA").quantize(48).save(target, optimize=True)
+        reducir(Image.open(shot).convert("RGBA")).save(target, optimize=True, bits=4, transparency=0)
 
 
 def main():

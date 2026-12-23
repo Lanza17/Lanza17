@@ -21,19 +21,23 @@ SUAVE = ('<filter id="soft" color-interpolation-filters="sRGB" x="-30%" y="-30%"
          '<radialGradient id="g"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>')
 
 
+MEDIO = 24  # renglones que se escriben; el resto se arma corriéndolos media vuelta
+
+
 def tiles(rows, w, h, cls):
-    """El mosaico del sitio: se escribe una sola vez, recortado a lo que se ve, y se repite con <use>."""
-    n = min(pelaje.COLUMNAS, ceil(w / 7.2))
-    filas = "".join(f'<text y="{(j + 1) * 14.4:g}" textLength="{n * 7.2:g}">{html.escape(f[:n], quote=False)}</text>'
-                    for j, f in enumerate(rows[:ceil(h / 14.4)]))
-    copias = "".join(f'<use href="#{cls}" x="{i * TW:g}" y="{j * TH:g}"/>'
-                     for j in range(ceil(h / TH)) for i in range(ceil(w / TW)) if i or j)
+    """El mosaico del sitio: se escribe un pedazo y se repite con <use>, corrido como los ladrillos."""
+    alto = MEDIO * 14.4
+    filas = "".join(f'<text y="{(j + 1) * 14.4:g}" textLength="{TW:g}">{html.escape(f, quote=False)}</text>'
+                    for j, f in enumerate(rows[:min(MEDIO, ceil(h / 14.4))]))
+    copias = "".join(f'<use href="#{cls}" x="{(i - j % 2 / 2) * TW:g}" y="{j * alto:g}"/>'
+                     for j in range(ceil(h / alto)) for i in range(ceil(w / TW + j % 2 / 2)) if i or j)
     return f'<g class="{cls}"><g id="{cls}">{filas}</g>{copias}</g>'
 
 
-def shade(x, y, w, h):
-    """Apaga el fondo detrás de un texto para que siempre se lea."""
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{PALETTES["dark"]["bg"]}" filter="url(#soft)"/>'
+def shade(zonas):
+    """Apaga el fondo detrás de los textos para que siempre se lean. Un solo trazo y un solo desenfoque."""
+    d = "".join(f"M{x:g} {y:g}h{w:g}v{h:g}h-{w:g}z" for x, y, w, h in zonas)
+    return f'<path d="{d}" fill="{PALETTES["dark"]["bg"]}" filter="url(#soft)"/>'
 
 
 def words(x, y, text, size, color, bold=True):
