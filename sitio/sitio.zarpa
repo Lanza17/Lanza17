@@ -22,6 +22,12 @@ pagina es
   suena_sin: Sin JavaScript el leopardo se queda quieto. El resto del sitio funciona igual.
   suena_mudo: Silencio
   suena_volver: Volver al chip
+  suena_mic: Que escuche mi micr\'ofono
+  suena_compu: Que escuche mi compu
+  suena_parar: Dejar de escuchar
+  suena_si: Escucho, pero no grabo. Nada sale de tu computadora.
+  suena_no: Sin permiso no escucho nada. Sigue tocando el chip.
+  suena_sinsonido: No lleg\'o sonido. Prob\'a de nuevo y activ\'a "compartir audio" en esa ventana.
   suena_pausa: Pausa
   suena_cancion: Usar una canci\'on m\'ia
   suena_error: No pude leer ese archivo. Prob\'a con un MP3.
@@ -136,6 +142,12 @@ pagina en
   suena_sin: Without JavaScript the leopard stays still. The rest of the site works the same.
   suena_mudo: Mute
   suena_volver: Back to the chip
+  suena_mic: Listen to my microphone
+  suena_compu: Listen to my computer
+  suena_parar: Stop listening
+  suena_si: I listen, but I don't record. Nothing leaves your computer.
+  suena_no: Without permission I hear nothing. The chip keeps playing.
+  suena_sinsonido: No sound came through. Try again and turn on "share audio" in that window.
   suena_pausa: Pause
   suena_cancion: Use my own song
   suena_error: I could not read that file. Try an MP3.

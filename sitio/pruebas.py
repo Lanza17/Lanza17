@@ -89,7 +89,7 @@ class Sonora(unittest.TestCase):
         self.assertIsNone(suena.revisar(self.pagina))
 
     def test_ataques(self):
-        for ataque in ("navigator.mediaDevices.getUserMedia({audio:true})", "fetch('https://x.test')", "eval('1')"):
+        for ataque in ("new MediaRecorder(flujo)", "new RTCPeerConnection()", "fetch('https://x.test')", "eval('1')"):
             self.assertIsNotNone(suena.revisar(self.pagina.replace("</script>", ataque + "</script>")), ataque)
         self.assertIsNotNone(suena.revisar(self.pagina.replace("default-src 'none'", "default-src *")))
         self.assertIsNotNone(suena.revisar(self.pagina + " " * suena.LIMITE))

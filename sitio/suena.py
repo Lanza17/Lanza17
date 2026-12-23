@@ -2,7 +2,8 @@
 
 Se arma en un solo archivo, sin bibliotecas ni nada que bajar. El programa va adentro y la
 política de seguridad solo deja correr ese texto exacto: lleva su huella SHA-256. Tampoco la
-deja conectarse a ningún lado. No pide permisos: el sonido lo inventa la página.
+deja conectarse a ningún lado. El sonido lo inventa la página, sin pedir permisos. Escuchar el
+micrófono o la compu es opcional: se pide al tocar un botón, no se graba y no sale de ahí.
 """
 import base64
 import hashlib
@@ -19,9 +20,9 @@ import pelaje
 import vivo
 
 RAIZ = Path(__file__).parent
-LIMITE = 40_000
+LIMITE = 42_000
 NOTAS = [0, 3, 5, 7, 10, 12]  # pentatónica menor: una nota por cada cantidad de unos, de 0 a 5
-CONTROLES = ("getUserMedia", "getDisplayMedia", "fetch(", "XMLHttpRequest", "WebSocket", "eval(", "innerHTML", "infinite")
+PROHIBIDO = ("MediaRecorder", "RTCPeerConnection", "sendBeacon", "drawImage", "fetch(", "XMLHttpRequest", "WebSocket", "eval(", "innerHTML", "infinite")
 
 
 def datos(oculto):
@@ -85,7 +86,7 @@ def pagina(lang, t, sitio):
 <h1>{t['suena_h']}</h1>
 <p class="ayuda">{t['suena_p']}</p>
 <noscript><p>{t['suena_sin']}</p></noscript>
-<p class="controles"><input type="checkbox" id="mudo"><label for="mudo">{t['suena_mudo']}</label><input type="checkbox" id="quieto"><label for="quieto">{t['suena_pausa']}</label><input type="file" id="cancion" accept="audio/*"><label for="cancion" data-volver="{t['suena_volver']}" data-error="{t['suena_error']}">{t['suena_cancion']}</label></p>
+<p class="controles"><input type="checkbox" id="mudo"><label for="mudo">{t['suena_mudo']}</label><input type="checkbox" id="quieto"><label for="quieto">{t['suena_pausa']}</label><input type="file" id="cancion" accept="audio/*"><label for="cancion" data-volver="{t['suena_volver']}" data-error="{t['suena_error']}">{t['suena_cancion']}</label><button type="button" id="mic" data-parar="{t['suena_parar']}" data-si="{t['suena_si']}" data-no="{t['suena_no']}">{t['suena_mic']}</button><button type="button" id="compu" data-mudo="{t['suena_sinsonido']}">{t['suena_compu']}</button></p>
 <p class="cuenta" aria-hidden="true"></p>
 </main>
 <script>{js}</script>
@@ -98,7 +99,7 @@ def revisar(texto):
     """Las promesas de esta página. Devuelve el motivo si alguna no se cumple."""
     if len(texto) > LIMITE:
         return f"pesa {len(texto)} bytes y el tope es {LIMITE}"
-    malos = [c for c in CONTROLES if c in texto]
+    malos = [c for c in PROHIBIDO if c in texto]
     if malos:
         return f"usa {', '.join(malos)}"
     if "connect-src" in texto or "default-src 'none'" not in texto:

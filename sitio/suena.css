@@ -15,7 +15,7 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justi
 /* Los textos dejan pasar el mouse; solo los controles lo atrapan */
 header,main{position:relative;pointer-events:none;padding:1.2rem clamp(1.2rem,4vw,3.5rem)}
 header{display:flex;justify-content:space-between}
-a,label{pointer-events:auto;color:#fff9ee;text-underline-offset:.3em}
+a,label,button{pointer-events:auto;color:#fff9ee;text-underline-offset:.3em}
 header a{text-decoration:none;padding:.4rem .2rem;background:#0b0906;box-shadow:0 0 .7rem .4rem #0b0906}
 header a:first-child{color:#f5a524;font-weight:700}
 main{max-width:43rem;padding-bottom:clamp(1.2rem,4vh,3rem)}
@@ -27,9 +27,11 @@ label{cursor:pointer;padding-block:.3rem}
 label::before{content:"[ ] "}
 input{position:absolute;opacity:0;pointer-events:none}
 input:checked+label::before{content:"[x] "}
-#cancion+label{color:#f5a524}
-#cancion+label::before{content:"+ "}
-:is(input,a):focus-visible{outline:2px solid #f5a524;outline-offset:4px}
+#cancion+label,button{color:#f5a524}
+button{font:inherit;background:none;border:0;padding:.3rem 0;cursor:pointer}
+button[hidden]{display:none}
+#cancion+label::before,button::before{content:"+ "}
+:is(button,a):focus-visible{outline:2px solid #f5a524;outline-offset:4px}
 input:focus-visible+label{outline:2px solid #f5a524;outline-offset:4px}
 .cuenta{min-height:1.6em;color:#c0b094}
 @media (max-width:40rem){.ayuda{font-size:.9375rem}.controles{gap:0 1.2rem;font-size:.9375rem}}

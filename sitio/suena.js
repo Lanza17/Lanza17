@@ -119,8 +119,8 @@ function dibujar(t) {
   for (const c of [...G, ...O, V]) c.cerrar();
 }
 
-// ---------- El sonido: lo inventa la pagina, no escucha nada ----------
-let ac, salida, oido, muestra, filtro, eco, ruido, paso = 0, siguiente = 0, cola = [], reloj, mudo = false, cancion;
+// ---------- El sonido: lo inventa la pagina. Solo escucha afuera si alguien toca el boton ----------
+let ac, salida, mezcla, oido, muestra, filtro, eco, ruido, paso = 0, siguiente = 0, cola = [], reloj, mudo = false, cancion, oreja, pidiendo = false, techo = .3;
 const TIEMPO = .27, ACORDES = [0, -4, 3, -2];
 const hz = n => 110 * 2 ** (n / 12);
 
@@ -137,11 +137,12 @@ function prender() {
   const freno = ac.createDynamicsCompressor();
   oido = ac.createAnalyser(); oido.fftSize = 2048; oido.smoothingTimeConstant = .72;
   muestra = new Uint8Array(oido.frequencyBinCount);
+  // Lo que entra por el microfono va directo al analizador y nunca a los parlantes: asi no acopla.
+  mezcla = ac.createGain(); mezcla.connect(oido); mezcla.connect(freno); freno.connect(salida);
   filtro = ac.createBiquadFilter(); filtro.frequency.value = 2400;
   eco = ac.createDelay(1); eco.delayTime.value = TIEMPO * 1.5;
   const vuelta = ac.createGain(); vuelta.gain.value = .38;
-  filtro.connect(oido); filtro.connect(eco); eco.connect(vuelta); vuelta.connect(eco); vuelta.connect(oido);
-  oido.connect(freno); freno.connect(salida); salida.connect(ac.destination);
+  filtro.connect(mezcla); filtro.connect(eco); eco.connect(vuelta); vuelta.connect(eco); vuelta.connect(mezcla); salida.connect(ac.destination);
   ruido = ac.createBuffer(1, ac.sampleRate * .1, ac.sampleRate);
   ruido.getChannelData(0).forEach((_, i, d) => d[i] = Math.random() * 2 - 1);
   siguiente = ac.currentTime + .08;
@@ -159,10 +160,10 @@ function golpe(t, fuerza) {
   const s = ac.createBufferSource(), g = ac.createGain(), f = ac.createBiquadFilter();
   s.buffer = ruido; f.type = "highpass"; f.frequency.value = 6500;
   g.gain.setValueAtTime(fuerza, t); g.gain.exponentialRampToValueAtTime(.0004, t + .06);
-  s.connect(f).connect(g).connect(oido); s.start(t);
+  s.connect(f).connect(g).connect(mezcla); s.start(t);
 }
 function agendar() {
-  if (cancion || ac.state !== "running") { siguiente = Math.max(siguiente, ac.currentTime + .05); return; }
+  if (cancion || oreja || pidiendo || ac.state !== "running") { siguiente = Math.max(siguiente, ac.currentTime + .05); return; }
   if (siguiente < ac.currentTime) siguiente = ac.currentTime + .02;
   while (siguiente < ac.currentTime + .16) {
     // El lugar del mouse cambia los bits que entran al chip, asi que tambien compone.
@@ -183,13 +184,15 @@ function escuchar() {
     let s = 0; for (let k = a; k < b; k++) s += muestra[k];
     nuevas.push(Math.max(0, s / (b - a) / 255 - .22) * 1.25);
   }
+  // Un microfono puede sonar muy bajo: se mide contra lo mas fuerte que entro hace poco.
+  if (oreja) { techo = Math.max(.12, techo * .997, ...nuevas); for (let i = 0; i < N; i++) nuevas[i] *= .8 / techo; }
   bandas = nuevas.map((n, i) => { const a = bandas[i] || 0; return n > a ? a + (n - a) * .5 : a * .9 + n * .1; });
   const media = (a, b) => bandas.slice(a, b).reduce((s, x) => s + x, 0) / (b - a);
   const antes = grave;
   grave += (media(0, 11) - grave) * .35; medio += (media(11, 27) - medio) * .35; agudo += (media(27, N) - agudo) * .4;
   // Con una cancion propia no hay partitura: se empuja el agua cuando sube el volumen.
-  if (cancion && grave - antes > .018 && cuadro % 4 === 0) empujar(x0 + LW * .42, y0 + LH * .72, Math.min(.5, (grave - antes) * 14), 6);
-  if (cancion && agudo > .2 && cuadro % 9 === 0) empujar(Math.random() * C, Math.random() * F, .25, 2);
+  if ((cancion || oreja) && grave - antes > .018 && cuadro % 4 === 0) empujar(x0 + LW * .42, y0 + LH * .72, Math.min(.5, (grave - antes) * 14), 6);
+  if ((cancion || oreja) && agudo > .2 && cuadro % 9 === 0) empujar(Math.random() * C, Math.random() * F, .25, 2);
   while (cola.length && cola[0][0] <= ac.currentTime) {
     const [, tipo, unos, n] = cola.shift();
     if (tipo === "chispa") agudo = Math.min(.6, agudo + .35);
@@ -203,7 +206,7 @@ function escuchar() {
 function tocar(x, y) {
   // Las filas de la pantalla son cuerdas: arriba agudas, abajo graves.
   const k = Math.floor((1 - y / innerHeight) * 12), n = notas[k % 5] + 12 * Math.floor(k / 5);
-  if (ac && !cancion) campana(n + 12, ac.currentTime, .22, x / innerWidth * 2 - 1);
+  if (ac && !cancion && !oreja) campana(n + 12, ac.currentTime, .22, x / innerWidth * 2 - 1);
   empujar(x / cw, y / ch, .9, 3);
   return k;
 }
@@ -215,7 +218,7 @@ function ciclo(t) {
   if (t - ultimo < 31) return;
   const demora = t - ultimo; ultimo = t; cuadro++;
   escuchar();
-  const energia = onda(), sonando = ac && ac.state === "running" && !mudo;
+  const energia = onda(), sonando = ac && ac.state === "running" && (oreja ? medio + grave > .05 : !mudo);
   if (t > proximo) parpadeo = t - proximo < 130 ? 1 : (proximo = t + 2500 + Math.random() * 4000, 0);
   sueno = Math.max(0, Math.min(1, (t - actividad - 20000) / 1500)) * (sonando ? 0 : 1);
   dibujar(t);
@@ -243,7 +246,7 @@ addEventListener("pointermove", e => {
   despertar();
 }, {passive: true});
 addEventListener("pointerdown", e => {
-  if (pausa || e.target.closest("a,label,input")) return;
+  if (pausa || e.target.closest("a,label,input,button")) return;
   prender(); apretado = true; px = -1; cuerda = tocar(e.clientX, e.clientY); despertar();
 });
 for (const fin of ["pointerup", "pointercancel", "blur"]) addEventListener(fin, () => { apretado = false; });
@@ -260,7 +263,7 @@ $("#mudo").addEventListener("change", e => {
 });
 function pausar(si) {
   pausa = si; $("#quieto").checked = si;
-  if (si) { corre = false; ac?.suspend(); audio.pause(); } else { ac?.resume(); if (cancion) audio.play().catch(volverAlChip); despertar(); }
+  if (si) { if (oreja) callar(); corre = false; ac?.suspend(); audio.pause(); } else { ac?.resume(); if (cancion) audio.play().catch(volverAlChip); despertar(); }
 }
 $("#quieto").addEventListener("change", e => pausar(e.target.checked));
 const audio = new Audio(), boton = $("#cancion+label"), propia = boton.textContent;
@@ -272,18 +275,52 @@ function volverAlChip() {
 function ponerCancion(archivo) {
   if (!archivo) return;
   if (cancion) volverAlChip();
+  if (oreja) callar();
   prender();
-  if (!fuente) { fuente = ac.createMediaElementSource(audio); fuente.connect(oido); }
+  if (!fuente) { fuente = ac.createMediaElementSource(audio); fuente.connect(mezcla); }
   pausar(false);
   audio.src = cancion = URL.createObjectURL(archivo); audio.loop = true; cola = [];
   audio.play().then(() => { avisar(""); boton.textContent = boton.dataset.volver; }, () => { volverAlChip(); avisar(boton.dataset.error, 6000); });
 }
 boton.addEventListener("click", e => { if (cancion) { e.preventDefault(); volverAlChip(); } });
 $("#cancion").addEventListener("change", e => ponerCancion(e.target.files[0]));
+
+// ---------- Escuchar afuera: es opcional, pide permiso al tocar el boton y no graba ----------
+const mic = $("#mic"), compu = $("#compu"), nombres = new Map([mic, compu].map(b => [b, b.textContent]));
+const medios = navigator.mediaDevices;
+mic.hidden = !medios?.getUserMedia;
+// Solo Chrome y Edge de escritorio pueden compartir el sonido de la compu.
+compu.hidden = !(medios?.getDisplayMedia && navigator.userAgentData && !navigator.userAgentData.mobile);
+function callar(motivo) {
+  oreja?.nodo.disconnect(); oreja?.flujo.getTracks().forEach(p => { p.onended = null; p.stop(); });
+  oreja = null; cola = []; for (const [b, t] of nombres) b.textContent = t;
+  hasta = 0; avisar(motivo || "", motivo ? 7000 : 0);
+}
+async function escucharAfuera(boton, pedir) {
+  if (oreja) { const mismo = oreja.boton === boton; callar(); if (mismo) return; }
+  prender();
+  let flujo;
+  pidiendo = true;
+  try { flujo = await pedir(); } catch { callar(mic.dataset.no); return; } finally { pidiendo = false; }
+  // De la pantalla no se usa nada: la imagen queda apagada y solo se analiza el sonido.
+  flujo.getVideoTracks().forEach(p => { p.enabled = false; });
+  if (!flujo.getAudioTracks().length) { flujo.getTracks().forEach(p => p.stop()); callar(compu.dataset.mudo); return; }
+  if (cancion) volverAlChip();
+  pausar(false);
+  const nodo = ac.createMediaStreamSource(new MediaStream(flujo.getAudioTracks()));
+  nodo.connect(oido); techo = .3; oreja = {nodo, flujo, boton};
+  flujo.getTracks().forEach(p => { p.onended = () => callar(); });
+  boton.textContent = mic.dataset.parar; avisar(mic.dataset.si, Infinity);
+}
+mic.addEventListener("click", () => escucharAfuera(mic, () =>
+  medios.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: true}})));
+compu.addEventListener("click", () => escucharAfuera(compu, () =>
+  medios.getDisplayMedia({video: {displaySurface: "monitor", frameRate: 1}, audio: {suppressLocalAudioPlayback: false}, systemAudio: "include", selfBrowserSurface: "exclude"})));
+
 addEventListener("dragover", e => e.preventDefault());
 addEventListener("drop", e => { e.preventDefault(); ponerCancion(e.dataTransfer.files[0]); });
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) { corre = false; if (!cancion) ac?.suspend(); } else if (!pausa) { ac?.resume(); despertar(); }
+  if (document.hidden) { corre = false; if (!cancion && !oreja) ac?.suspend(); } else if (!pausa) { ac?.resume(); despertar(); }
 });
 addEventListener("resize", () => { medir(); dibujar(0); despertar(); });
 

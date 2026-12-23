@@ -3,7 +3,8 @@
 ## 1.5.0, 2026-12-23
 
 - `/vivo/` y `/en/vivo/`: un leopardo de texto que se mueve como agua con el mouse, sigue con los ojos y suena. La melodía la calcula el circuito de `silicio/contador.zarpa`.
-- Es la única página con JavaScript. No pide permisos, no usa bibliotecas y no se puede conectar a ningún lado. Las demás siguen sin JavaScript.
+- Opcional: con un botón puede escuchar el micrófono o el sonido de la compu. Recién ahí pide permiso. No graba y nada sale de la computadora.
+- Es la única página con JavaScript. No usa bibliotecas y no se puede conectar a ningún lado. Las demás siguen sin JavaScript.
 
 ## 1.4.0, 2026-12-23
 

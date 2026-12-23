@@ -2,7 +2,7 @@
 
 El sitio son páginas estáticas. No tiene servidor propio, base de datos, formularios ni cookies.
 
-Solo `/vivo/` usa JavaScript. Su política de seguridad deja correr un único programa, identificado por su huella SHA-256, y no lo deja conectarse a ningún lado. No pide permisos. Si elegís una canción, el archivo no sale de tu computadora.
+Solo `/vivo/` usa JavaScript. Su política de seguridad deja correr un único programa, identificado por su huella SHA-256, y no lo deja conectarse a ningún lado. Suena sin pedir permisos. Escuchar el micrófono o la compu es opcional: el permiso se pide al tocar el botón, el sonido solo se mide para dibujar y no se graba. Si elegís una canción, el archivo no sale de tu computadora.
 
 ### Qué está cubierto
 
