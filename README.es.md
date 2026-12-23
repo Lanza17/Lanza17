@@ -17,12 +17,12 @@
 ### I · El leopardo es la demo
 
 ```text
-+-[ MISMO RETRATO ]-----------------+
-|                                   |
-|  GIF [################] 1209 KB   |
-|  SVG [#...............]   51 KB   |
-|                                   |
-+-----------------------------------+
++-[ MISMO RETRATO ]--------+
+|                          |
+| GIF [##########] 1209 KB |
+| SVG [#.........]   51 KB |
+|                          |
++--------------------------+
 ```
 
 Es texto que respira, no un video. Conservé el retrato de 120×60 y fundo dos estados, fila por fila. El resultado es **23 veces más liviano**, nítido a cualquier tamaño y quieto para quien desactiva las animaciones.
@@ -32,27 +32,27 @@ El código es [un solo archivo de Python](scripts/leopardo.py), más los datos d
 ### II · Cómo trabajo
 
 ```text
-+-[ MÉTODO ]------------------------+
-|                                   |
-|  1 DEFINO   qué debe mejorar      |
-|  2 DIRIJO   agentes de IA         |
-|  3 MIDO     antes y después       |
-|  4 PUBLICO  resultado y límites   |
-|                                   |
-+-----------------------------------+
++-[ MÉTODO ]---------------+
+|                          |
+| 1 DEFINO  qué mejorar    |
+| 2 DIRIJO  agentes de IA  |
+| 3 MIDO    antes, después |
+| 4 PUBLICO con límites    |
+|                          |
++--------------------------+
 ```
 
 ### III · En desarrollo
 
 ```text
-+-[ META RACING ]-------------------+
-|                                   |
-|  Juego de carreras en VR          |
-|                                   |
-|  estado   en desarrollo           |
-|  build    todavía no es pública   |
-|                                   |
-+-----------------------------------+
++-[ META RACING ]----------+
+|                          |
+| Juego de carreras en VR  |
+|                          |
+| estado en desarrollo     |
+| build  aún no pública    |
+|                          |
++--------------------------+
 ```
 
 Va a tener repositorio cuando haya algo para jugar.
@@ -60,15 +60,15 @@ Va a tener repositorio cuando haya algo para jugar.
 ### IV · Contacto
 
 ```text
-+-[ AGUSTÍN LANZA ]-----------------+
-|                                   |
-|  Desarrollador y técnico en IT    |
-|  Patagonia, Argentina             |
-|                                   |
-|  Abierto a trabajo remoto con     |
-|  equipos que usan agentes de IA   |
-|                                   |
-+-----------------------------------+
++-[ AGUSTÍN LANZA ]--------+
+|                          |
+| Dev y técnico en IT      |
+| Patagonia, Argentina     |
+|                          |
+| Abierto a trabajo remoto |
+| con equipos de agentes   |
+|                          |
++--------------------------+
 ```
 
 **[agus.lanza.tae@gmail.com](mailto:agus.lanza.tae@gmail.com)** · [X](https://x.com/Lanza1717)

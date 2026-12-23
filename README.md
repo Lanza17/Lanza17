@@ -17,12 +17,12 @@
 ### I · The leopard is the demo
 
 ```text
-+-[ SAME PORTRAIT ]-----------------+
-|                                   |
-|  GIF [################] 1209 KB   |
-|  SVG [#...............]   51 KB   |
-|                                   |
-+-----------------------------------+
++-[ SAME PORTRAIT ]--------+
+|                          |
+| GIF [##########] 1209 KB |
+| SVG [#.........]   51 KB |
+|                          |
++--------------------------+
 ```
 
 It is text that breathes, not a video. I kept the 120×60 portrait and fade between two states of it, row by row. The result is **23× smaller**, sharp at any size, and still for anyone who turns animations off.
@@ -32,27 +32,27 @@ The code is [one Python file](scripts/leopardo.py), plus the portrait data.
 ### II · How I work
 
 ```text
-+-[ METHOD ]------------------------+
-|                                   |
-|  1 DEFINE   the gain, in numbers  |
-|  2 DIRECT   agents that code      |
-|  3 MEASURE  before and after      |
-|  4 PUBLISH  result and limits     |
-|                                   |
-+-----------------------------------+
++-[ METHOD ]---------------+
+|                          |
+| 1 DEFINE  the gain       |
+| 2 DIRECT  AI agents      |
+| 3 MEASURE before, after  |
+| 4 PUBLISH with limits    |
+|                          |
++--------------------------+
 ```
 
 ### III · In development
 
 ```text
-+-[ META RACING ]-------------------+
-|                                   |
-|  VR racing game                   |
-|                                   |
-|  status   in development          |
-|  build    not public yet          |
-|                                   |
-+-----------------------------------+
++-[ META RACING ]----------+
+|                          |
+| VR racing game           |
+|                          |
+| status in development    |
+| build  not public yet    |
+|                          |
++--------------------------+
 ```
 
 It gets a repository when there is something you can play.
@@ -60,15 +60,15 @@ It gets a repository when there is something you can play.
 ### IV · Contact
 
 ```text
-+-[ AGUSTÍN LANZA ]-----------------+
-|                                   |
-|  Developer and IT technician      |
-|  Patagonia, Argentina             |
-|                                   |
-|  Open to remote work with teams   |
-|  that build with AI agents        |
-|                                   |
-+-----------------------------------+
++-[ AGUSTÍN LANZA ]--------+
+|                          |
+| Developer, IT technician |
+| Patagonia, Argentina     |
+|                          |
+| Open to remote work      |
+| with AI agent teams      |
+|                          |
++--------------------------+
 ```
 
 **[agus.lanza.tae@gmail.com](mailto:agus.lanza.tae@gmail.com)** · [X](https://x.com/Lanza1717)
