@@ -189,7 +189,7 @@ def readme():
         f'<picture>\n  <source media="(max-width: 640px) and (scripting: enabled)" srcset="{base}{n}-mobile.svg">\n'
         f'  <source media="(max-width: 640px)" srcset="{base}{n}-mobile.png">\n  <source media="(scripting: enabled)" srcset="{base}{n}.svg">\n'
         f'  <img src="{base}{n}.png" width="920" alt="{t}">\n</picture>' for n, t in alt.items())
-    return (f'<div align="center">\n\n{fotos}\n\n<br>\n<a href="LICENSE">Licencia</a> &nbsp;·&nbsp; <a href="docs/asset-policy.md">Qué no entra en este repo</a>'
+    return (f'<div align="center">\n\n{fotos}\n\n<br>\nParodia no oficial, sin relación con Take-Two Interactive ni con Rockstar Games.<br>\n<a href="LICENSE">Licencia</a> &nbsp;·&nbsp; <a href="docs/asset-policy.md">Qué no entra en este repo</a>'
             f' &nbsp;·&nbsp; <a href="https://github.com/Lanza17">Lanza17</a>\n\n</div>\n')
 
 
