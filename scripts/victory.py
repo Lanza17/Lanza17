@@ -1,4 +1,4 @@
-"""Paneles del README de VIctory-GTX1060-ES: una parodia con dibujo y texto propios.
+"""Paneles del README de VIctory-GTX1060-ES: una parodia con dibujo y texto propios, en inglés y en primera persona.
 
 Las imágenes viven acá porque aquel repositorio no admite archivos de imagen.
 """
@@ -12,26 +12,30 @@ from lienzo import PALETTES, words
 from secciones import BG, Panel
 
 COLS, ROWS, CW, CH = 100, 40, 5, 7
-FAN, CUADROS = (69, 20, 88), 4  # centro del ventilador en celdas y radio en píxeles
-REPARTO = [("LA PLACA", "GTX 1060 6 GB", "Es de 2016. Nadie le avisó que se podía jubilar."),
-           ("EL PROCESADOR", "Core i5-8400", "Seis núcleos. Los seis dicen que fue otro."),
-           ("EL CÓDIGO", "Rust", "Se queja antes de empezar. Suele tener razón.")]
-GOLPES = [("LA MEMORIA", "Qué se puede tirar por la ventana antes de quedarse sin lugar."),
-          ("LOS NÚCLEOS", "Cómo repartir el trabajo entre seis sin que ninguno frene al resto."),
-          ("LA CARGA", "Cuánta culpa tiene el disco y cuánta la descompresión.")]
-LEGAL = ["Deriva de proyectos de terceros, entre ellos VIctory y PascalVODKA. Varios ya no están disponibles por un reclamo de derechos de autor de Take-Two Interactive.",
-         "No incluye archivos del juego. No está afiliado a Take-Two Interactive ni a Rockstar Games.",
-         "Esta página no ofrece instalación ni soporte. Licencia GPL-3.0; el código de terceros es de sus autores."]
-TITULO, BAJADA = ["SEIS GIGAS.", "CERO EXCUSAS."], ["Una placa de 2016 se mete con un", "renderizador que le queda grande."]
-AVISO = "Parodia no oficial. Ninguna placa fue lastimada."
-
+FAN, ASPAS, CUADROS = (69, 20, 96), 7, 6  # centro en celdas y radio en píxeles; cuadros por aspa
+YO = "agustin@lanza17:~$ "
+EQUIPO = [("MY GPU", "GTX 1060 6 GB", "From 2016. Everyone called it dead. It didn't get the message"),
+          ("MY CPU", "Core i5-8400", "Six cores. All of them working, none of them paying taxes"),
+          ("MY CODE", "Rust", "It fights me before it compiles. It's usually right")]
+BLANCOS = [("MEMORY", "6 GB goes fast. I throw out whatever the card can live without"),
+           ("SIX CORES", "I split the work so decompression can't steal time from the frame"),
+           ("LOADING", "I time the disk, I time the decompression, then I go after the slow one")]
+LEGAL = ["I didn't start from zero. This is built on other people's work, VIctory and PascalVODKA among them. Several of those repos are offline after a Take-Two Interactive copyright claim.",
+         "There are no game files in here. I'm not affiliated with Take-Two Interactive or Rockstar Games.",
+         "No install steps and no support on this page. License: GPL-3.0. Third-party code belongs to its authors."]
+TITULO = ["BRUTE", "FORCE"]
+BAJADA = ["Running this on my 1060 is literally the definition of brute force",
+          "Ten years old, 6 GB, zero mesh shaders, zero ray tracing, zero DLSS. Respect the old card"]
+AVISO = "Unofficial parody. My GPU did not consent"
+FIN = "Ok now serious"
 
 # Letra propia de 5x7. Cada número es un renglón; cada bit, un punto.
-LETRAS = dict(A=(14, 17, 17, 31, 17, 17, 17), C=(15, 16, 16, 16, 16, 16, 15), E=(31, 16, 16, 30, 16, 16, 31), G=(15, 16, 16, 19, 17, 17, 15),
+LETRAS = dict(B=(30, 17, 17, 30, 17, 17, 30), F=(31, 16, 16, 30, 16, 16, 16), K=(17, 18, 20, 24, 20, 18, 17), M=(17, 27, 21, 21, 17, 17, 17),
+              N=(17, 25, 21, 19, 17, 17, 17), Q=(14, 17, 17, 17, 21, 18, 13), W=(17, 17, 17, 21, 21, 27, 17), Y=(17, 17, 10, 4, 4, 4, 4),
+              Z=(31, 1, 2, 4, 8, 16, 31), A=(14, 17, 17, 31, 17, 17, 17), C=(15, 16, 16, 16, 16, 16, 15), E=(31, 16, 16, 30, 16, 16, 31), G=(15, 16, 16, 19, 17, 17, 15),
               H=(17, 17, 17, 31, 17, 17, 17), I=(31, 4, 4, 4, 4, 4, 31), L=(16, 16, 16, 16, 16, 16, 31), O=(14, 17, 17, 17, 17, 17, 14),
               P=(30, 17, 17, 30, 16, 16, 16), R=(30, 17, 17, 30, 20, 18, 17), S=(15, 16, 16, 14, 1, 1, 30), T=(31, 4, 4, 4, 4, 4, 4),
               U=(17, 17, 17, 17, 17, 17, 14), X=(17, 17, 10, 4, 10, 17, 17), **{" ": (0,) * 7, ".": (0, 0, 0, 0, 0, 24, 24)})
-LETRAS["\u00c1"] = LETRAS["A"]
 
 
 def cartel(texto, x, y, k, color, grosor=2):
@@ -73,8 +77,10 @@ def placa():
     m = np.where(rr < r + 5, aro, m)
     cuadros = []
     for q in range(CUADROS):
-        aspa = np.cos(9 * (th - q * 2 * np.pi / 9 / CUADROS) + rr / 13)
-        f = np.where(rr < 22, np.clip(1.05 - rr / 40, 0, 1), np.clip(.5 + .62 * aspa, 0, 1) * (.55 + .4 * rr / r))
+        # Aspas anchas con el borde de ataque brillante y un hueco negro entre una y otra: así el giro se nota.
+        fase = (ASPAS * th / (2 * np.pi) - q / CUADROS + rr / 95) % 1
+        aspa = np.where(fase < .66, .3 + .7 * (fase / .66) ** 1.6, 0)
+        f = np.where(rr < 24, np.clip(1.05 - rr / 44, 0, 1), np.where(rr < 29, 0, aspa * (.7 + .3 * rr / r)))
         cuadros.append(np.where(zona, f, 0))
     return m, pines, cuadros
 
@@ -86,8 +92,8 @@ def glifo(m):
 
 def dibujo(x, y, k):
     cuerpo, pines, cuadros = placa()
-    x0, y0, w, h = (FAN[0] - 18) * CW, 1 * CH, 36 * CW, 36 * CH
-    aspas = "".join(f'<g transform="translate(0 {q * h})">{leopardo.dibujar(glifo(f)[1:37, FAN[0] - 18:FAN[0] + 18], f[1:37, FAN[0] - 18:FAN[0] + 18] > .05)}</g>'
+    x0, y0, w, h = (FAN[0] - 19) * CW, 1 * CH, 38 * CW, 36 * CH
+    aspas = "".join(f'<g transform="translate(0 {q * h})">{leopardo.dibujar(glifo(f)[1:37, FAN[0] - 19:FAN[0] + 19], f[1:37, FAN[0] - 19:FAN[0] + 19] > .05)}</g>'
                     for q, f in enumerate(cuadros))
     return (f'<svg x="{x}" y="{y}" width="{COLS * CW * k:g}" height="{ROWS * CH * k:g}" viewBox="0 0 {COLS * CW} {ROWS * CH}"><defs>{leopardo.LUZ}</defs>'
             f'<g class="leo"><g filter="url(#z)">{leopardo.dibujar(glifo(cuerpo), cuerpo > .05)}</g>'
@@ -95,13 +101,17 @@ def dibujo(x, y, k):
             f'<svg x="{x0}" y="{y0}" width="{w}" height="{h}"><g class="aspas">{aspas}</g></svg></g></svg>')
 
 
-# El ventilador gira doce segundos y se detiene, como el resto de las animaciones del perfil.
-CSS = leopardo.LETRA + (f".leo{{fill:#b5a488}}.aspas{{animation:gira .4s steps({CUADROS}) 30}}"
-                        f"@keyframes gira{{to{{transform:translateY(-{CUADROS * 36 * CH}px)}}}}")
+# Gira siempre, a pedido: el README está debajo de la lista de archivos y un giro corto termina antes de verse.
+CSS = leopardo.LETRA + (f".leo{{fill:#b5a488}}.aspas{{fill:#efe6d6}}.aspas{{animation:gira .72s steps({CUADROS}) infinite}}"
+                        f"@keyframes gira{{to{{transform:translateY(-{CUADROS * 36 * CH}px)}}}}"
+                       # El chip ya se desvaneció a los 14 s: se saca del dibujo para no repintarlo con cada cuadro del ventilador.
+                       "g[mask]{animation:fuera .1s 14s forwards}@keyframes fuera{to{visibility:hidden;display:none}}")
 
 
-def titular(p, x, y, texto, movil):
-    """Título de sección en caracteres; en el celular, una línea por cada tramo que entra."""
+def titular(p, x, y, orden, texto, movil):
+    """La orden de terminal y, debajo, el título en caracteres. En el celular entra partido."""
+    p.texto(x, y + 6, YO + orden, 14, "m")
+    y += 26
     for t in wrap(texto.upper(), 11 if movil else 30):
         p.sombras.append((x - 6, y - 6, len(t) * 34 + 12, 72))
         p.partes.append(cartel(t, x, y, 1.13, "b", 1))
@@ -111,36 +121,32 @@ def titular(p, x, y, texto, movil):
 
 def portada(movil):
     p = Panel(420 if movil else 920)
-    if movil:
-        x, y, k, lineas = 20, 58, .78, [(w, "ab"[i == 0]) for i, t in enumerate(TITULO) for w in t.split()]
-    else:
-        x, y, k, lineas = 40, 72, 1.07, [(t, "ab"[i == 0]) for i, t in enumerate(TITULO)]
-    p.texto(x, 36 if movil else 48, "VICTORY-GTX1060-ES", 16, "a", True)
-    for t, color in lineas:
+    x, y, k = (20, 56, 1.24) if movil else (40, 82, 1.4)
+    p.texto(x, 34 if movil else 50, YO + "./victory-gtx1060", 15 if movil else 16, "a", True)
+    for i, t in enumerate(TITULO):
         p.sombras.append((x - 8, y - 8, round(len(t) * 60 * k) + 16, round(98 * k) + 16))
-        p.partes.append(cartel(t, x, y, k, color))
+        p.partes.append(cartel(t, x, y, k, "ba"[i]))
         y += round(112 * k)
     if movil:
         p.sombras.append((20, y, 380, 200))
         p.partes.append(dibujo(15, y, .78))
-        y += 262
+        y += 254
     else:
-        p.sombras.append((440, y, 440, 260))
-        p.partes.append(dibujo(446, y + 2, .9))
-        y += 76
-    for t in BAJADA:
-        p.texto(x, y, t, 17)
-        y += 26
-    y = y + 18 if movil else 556
-    p.texto(x, y, AVISO, 12.5 if movil else 14, "m")
+        p.sombras.append((470, 88, 430, 270))
+        p.partes.append(dibujo(462, 92, .88))
+        y += 40
+    for i, t in enumerate(BAJADA):
+        y = p.parrafo(x, y, t, 37 if movil else 90, 17 if movil else 16, "bt"[i], 26) + 6
+    y += 10
+    p.texto(x, y, AVISO, 13 if movil else 14, "m")
     return p.svg(y + 28, (390, 400, 130) if movil else (300, 470, 160), " ".join(TITULO), CSS)
 
 
-def fichas(titulo, filas, movil):
+def fichas(orden, titulo, filas, movil):
     """Tres columnas en compu y una lista en el celular."""
     p = Panel(420 if movil else 920)
     x = 20 if movil else 40
-    y = titular(p, x, 30 if movil else 40, titulo, movil) + 14
+    y = titular(p, x, 30 if movil else 40, orden, titulo, movil) + 14
     fin = y
     for i, (nombre, *resto) in enumerate(filas):
         cx, cy = (x, y) if movil else (40 + i * 290, y)
@@ -161,7 +167,7 @@ def fichas(titulo, filas, movil):
 def legal(movil):
     p = Panel(420 if movil else 920)
     x = 20 if movil else 40
-    y = titular(p, x, 30 if movil else 40, "Hasta acá los chistes", movil) + 18
+    y = titular(p, x, 30 if movil else 40, "cat legal.txt", FIN, movil) + 18
     for t in LEGAL:
         y = p.parrafo(x, y, t, 41 if movil else 50, 15 if movil else 16, "t", 23) + 13
     lado, sx, sy = (300, 60, y) if movil else (310, 570, 112)
@@ -170,26 +176,27 @@ def legal(movil):
     lema = "azoth · gemini · orpimentum · rubedo · antimonium"
     fin = max(y, sy + lado) + 26
     p.texto(round((p.w - len(lema) * 7.5) / 2), fin, lema, 12.5, "m")
-    return p.svg(fin + 20, (390, 60, 120) if movil else (60, 440, 140), "Hasta acá los chistes.", sello.css(PALETTES["dark"]["b"], PALETTES["dark"]["a"]))
+    return p.svg(fin + 20, (390, 60, 120) if movil else (60, 440, 140), FIN, sello.css(PALETTES["dark"]["b"], PALETTES["dark"]["a"]))
 
 
 def todas():
-    hechas = dict(portada=portada, reparto=lambda m: fichas("Reparto", REPARTO, m), golpes=lambda m: fichas("Los tres golpes", GOLPES, m), legal=legal)
-    return {f"victory-{n}{'-mobile' if m else ''}.svg": f(m) for n, f in hechas.items() for m in (False, True)}
+    hechas = dict(cover=portada, rig=lambda m: fichas("cat rig.txt", "My rig", EQUIPO, m),
+                  targets=lambda m: fichas("cat targets.txt", "What I squeeze", BLANCOS, m), legal=legal)
+    return {f"victory-en-{n}{'-mobile' if m else ''}.svg": f(m) for n, f in hechas.items() for m in (False, True)}
 
 
 def readme():
     """El README completo de aquel repositorio. Todo el texto de los paneles va también en el alt."""
-    base = "https://raw.githubusercontent.com/Lanza17/Lanza17/main/.github/assets/victory-"
-    alt = dict(portada=" ".join(TITULO + BAJADA) + " " + AVISO + " Dibujo: una placa de video en ASCII.",
-               reparto="Reparto. " + " ".join(f"{a}, {b}: {c}" for a, b, c in REPARTO),
-               golpes="Los tres golpes. " + " ".join(f"{a}: {b}" for a, b in GOLPES),
-               legal="Hasta acá los chistes. " + " ".join(LEGAL))
+    base = "https://raw.githubusercontent.com/Lanza17/Lanza17/main/.github/assets/victory-en-"
+    alt = dict(cover=" ".join(TITULO) + ". " + ". ".join(BAJADA + [AVISO]) + ". Drawing: a graphics card in ASCII with its fan spinning.",
+               rig="My rig. " + " ".join(f"{a}, {b}: {c}." for a, b, c in EQUIPO),
+               targets="What I squeeze. " + " ".join(f"{a}: {b}." for a, b in BLANCOS),
+               legal=FIN + ". " + " ".join(LEGAL))
     fotos = "\n".join(
         f'<picture>\n  <source media="(max-width: 640px) and (scripting: enabled)" srcset="{base}{n}-mobile.svg">\n'
         f'  <source media="(max-width: 640px)" srcset="{base}{n}-mobile.png">\n  <source media="(scripting: enabled)" srcset="{base}{n}.svg">\n'
         f'  <img src="{base}{n}.png" width="920" alt="{t}">\n</picture>' for n, t in alt.items())
-    return (f'<div align="center">\n\n{fotos}\n\n<br>\nParodia no oficial, sin relación con Take-Two Interactive ni con Rockstar Games.<br>\n<a href="LICENSE">Licencia</a> &nbsp;·&nbsp; <a href="docs/asset-policy.md">Qué no entra en este repo</a>'
+    return (f'<div align="center">\n\n{fotos}\n\n<br>\nUnofficial parody. Not affiliated with Take-Two Interactive or Rockstar Games.<br>\n<a href="LICENSE">License</a> &nbsp;·&nbsp; <a href="docs/asset-policy.md">What never goes in this repo</a>'
             f' &nbsp;·&nbsp; <a href="https://github.com/Lanza17">Lanza17</a>\n\n</div>\n')
 
 
