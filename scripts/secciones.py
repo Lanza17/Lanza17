@@ -13,13 +13,14 @@ from lienzo import FONDO_CSS, FONT, PALETTES, SUAVE, chip, pelaje, shade, tiles,
 BG = PALETTES["dark"]["bg"]
 GIF = 1209186  # bytes de assets/ascii-hero.gif
 AHORA = len(leopardo.standalone())
-PESOS = [round(GIF / 1000), 45, round(AHORA / 1000)]  # KB: GIF original, HTML del sitio, SVG del perfil
+SITIO = 4068  # bytes del leopardo en el sitio: leo_b en sitio/construir.py
+PESOS = [round(b / 1000) for b in (GIF, AHORA, SITIO)]  # KB: GIF original, SVG del perfil, HTML del sitio
 CORREO = "agus.lanza.tae@gmail.com"
 
 COPY = {
     "en": dict(
-        peso=dict(h="How much does this leopard weigh?", filas=["Original GIF", "My site, HTML", "This profile, SVG"],
-                  pie=f"{GIF // AHORA} times lighter. Same 120×60 portrait: one byte per character, and the light comes from the characters themselves."),
+        peso=dict(h="How much does this leopard weigh?", filas=["Original GIF", "This profile, SVG", "My site, HTML"],
+                  pie=f"{GIF // SITIO} times lighter on my site, {GIF // AHORA} here. Same 120×60 portrait: one byte per character, and the light comes from the characters themselves."),
         metodo=dict(h="First the number, then the agent.",
                     p="An agent can ship a lot in very little time. My job is to make that useful, and to be able to prove it.",
                     pasos=[("Define", "What has to improve, and the number that will tell."), ("Direct", "Agents build. I review it all and drop what fails."),
@@ -34,8 +35,8 @@ COPY = {
         contacto=dict(h=["Which one had", "no answer?"], p="That is usually a good place to start. Two lines are enough.",
                       datos=["Agustín Lanza", "Remote, from Patagonia, Argentina", "Also making Meta Racing, a VR game"])),
     "es": dict(
-        peso=dict(h="¿Cuánto pesa este leopardo?", filas=["GIF original", "Mi sitio, HTML", "Este perfil, SVG"],
-                  pie=f"{GIF // AHORA} veces menos. El mismo retrato de 120×60: un byte por letra, y la luz sale de las propias letras."),
+        peso=dict(h="¿Cuánto pesa este leopardo?", filas=["GIF original", "Este perfil, SVG", "Mi sitio, HTML"],
+                  pie=f"{GIF // SITIO} veces menos en mi sitio y {GIF // AHORA} acá. El mismo retrato de 120×60: un byte por letra, y la luz sale de las propias letras."),
         metodo=dict(h="Primero el número, después el agente.",
                     p="Un agente puede entregar mucho en poco tiempo. Mi trabajo es que eso sirva, y poder demostrarlo.",
                     pasos=[("Defino", "Qué tiene que mejorar y con qué número se va a saber."), ("Dirijo", "Los agentes hacen. Reviso todo y descarto lo que falla."),

@@ -20,7 +20,7 @@
       <source media="(max-width: 640px) and (scripting: enabled)" srcset=".github/assets/peso-es-mobile.svg">
       <source media="(max-width: 640px)" srcset=".github/assets/peso-es-mobile.png">
       <source media="(scripting: enabled)" srcset=".github/assets/peso-es.svg">
-      <img src=".github/assets/peso-es.png" width="920" alt="¿Cuánto pesa este leopardo? GIF original: 1209 KB. Mi sitio, HTML: 45 KB. Este perfil, SVG: 7 KB. 177 veces menos. El mismo retrato de 120×60: un byte por letra, y la luz sale de las propias letras.">
+      <img src=".github/assets/peso-es.png" width="920" alt="¿Cuánto pesa este leopardo? GIF original: 1209 KB. Este perfil, SVG: 7 KB. Mi sitio, HTML: 4 KB. 297 veces menos en mi sitio y 177 acá. El mismo retrato de 120×60: un byte por letra, y la luz sale de las propias letras.">
     </picture>
   </a>
   <a href="https://lanza17.github.io/Lanza17/#metodo">
