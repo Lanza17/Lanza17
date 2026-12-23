@@ -3,9 +3,8 @@
     <picture>
       <source media="(max-width: 640px) and (scripting: enabled)" srcset=".github/assets/hero-es-mobile.svg">
       <source media="(max-width: 640px)" srcset=".github/assets/hero-es-mobile.png">
-      <source media="(scripting: enabled) and (prefers-color-scheme: dark)" srcset=".github/assets/hero-es-dark.svg">
-      <source media="(scripting: enabled) and (prefers-color-scheme: light)" srcset=".github/assets/hero-es-light.svg">
-      <img src=".github/assets/hero-es.png" width="884" alt="Agustín Lanza. Dirijo agentes de IA. Después mido lo que entregan. Un leopardo de las nieves animado en ASCII, hecho de texto.">
+      <source media="(scripting: enabled)" srcset=".github/assets/hero-es.svg">
+      <img src=".github/assets/hero-es.png" width="920" alt="Agustín Lanza. Dirijo agentes de IA. Después mido lo que entregan. Un leopardo de las nieves hecho de texto, sobre un chip.">
     </picture>
   </a>
   <br>
@@ -15,27 +14,28 @@
   <a href="README.md">English</a>
 </div>
 
-### I · El leopardo es la demo
+### I · ¿Cuánto pesa este leopardo?
 
 ```text
 +-[ MISMO RETRATO ]--------+
 |                          |
-| GIF [##########] 1209 KB |
-| SVG [#.........]   51 KB |
+| GIF [########]  1209 KB  |
+| SVG [#.......]    51 KB  |
+| HTML[#.......]    45 KB  |
 |                          |
 +--------------------------+
 ```
 
-Es texto que respira, no un video. Conservé el retrato de 120×60 y fundo dos estados, fila por fila. El resultado es **23 veces más liviano**, nítido a cualquier tamaño y quieto para quien desactiva las animaciones.
+Es texto que respira, no un video. Conservé el retrato de 120×60 y guardé dos estados, no cada cuadro. En mi sitio pesa **27 veces menos** que el GIF original y funciona sin JavaScript.
 
 El código es [un solo archivo de Python](scripts/leopardo.py), más los datos del retrato.
 
-### II · Cómo trabajo
+### II · Primero el número, después el agente
 
 ```text
 +-[ MÉTODO ]---------------+
 |                          |
-| 1 DEFINO  qué mejorar    |
+| 1 DEFINO  el número      |
 | 2 DIRIJO  agentes de IA  |
 | 3 MIDO    antes, después |
 | 4 PUBLICO con límites    |
@@ -43,34 +43,45 @@ El código es [un solo archivo de Python](scripts/leopardo.py), más los datos d
 +--------------------------+
 ```
 
-### III · En desarrollo
+Un agente puede entregar mucho en poco tiempo. Mi trabajo es que eso sirva, y poder demostrarlo.
+
+### III · Tres preguntas antes de confiar en un agente
+
+- **¿Qué número tiene que moverse?** Si nadie lo sabe antes de empezar, al final decide la opinión de alguien.
+- **¿Quién puede decir que no?** Un agente siempre entrega algo. Hace falta una persona que pueda rechazarlo.
+- **¿Cómo se vuelve atrás?** Se decide antes de publicar, cuando todavía nadie está apurado.
+
+### IV · Un sitio que se ataca a sí mismo
 
 ```text
-+-[ META RACING ]----------+
++-[ ZARPA ]----------------+
 |                          |
-| Juego de carreras en VR  |
+| cada promesa necesita    |
+| un ataque que la rompa   |
 |                          |
-| estado en desarrollo     |
-| build  aún no pública    |
+| sin ataque no compila    |
 |                          |
 +--------------------------+
 ```
 
-Va a tener repositorio cuando haya algo para jugar.
+Mi sitio está escrito en [Zarpa](sitio/zarpa.py), un lenguaje chico que hice para eso. [El código](sitio/sitio.zarpa) tiene los textos, 9 promesas y los 15 ataques que las ponen a prueba.
 
-### IV · Contacto
+### V · ¿Cuál te quedó sin respuesta?
 
 ```text
-+-[ AGUSTÍN LANZA ]--------+
++-[ CONTACTO ]-------------+
 |                          |
-| Dev y técnico en IT      |
+| Agustín Lanza            |
 | Patagonia, Argentina     |
+| Remoto, todo el mundo    |
 |                          |
-| Abierto a trabajo remoto |
-| con equipos de agentes   |
+| Meta Racing: juego en VR |
+| en desarrollo            |
 |                          |
 +--------------------------+
 ```
+
+Ese suele ser un buen lugar para empezar. Con dos líneas alcanza.
 
 **[agus.lanza.tae@gmail.com](mailto:agus.lanza.tae@gmail.com)** · [X](https://x.com/Lanza1717)
 

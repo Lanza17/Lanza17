@@ -17,8 +17,11 @@ from PIL import Image
 import leopardo
 import sello
 
+sys.path.append(str(Path(__file__).resolve().parent.parent / "sitio"))
+import chip  # noqa: E402
+import pelaje  # noqa: E402
+
 CW, LH, FS, PAD = 9, 18, 15, 28
-GIF_KB = 1209  # assets/ascii-hero.gif: 1.209.186 bytes
 OUT = Path(__file__).resolve().parent.parent / ".github" / "assets"
 FONT = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
 PALETTES = {
@@ -26,18 +29,12 @@ PALETTES = {
     "light": dict(bg="#faf6ee", t="#2b241a", d="#b9a882", a="#985200", b="#120d06", m="#665840"),
 }
 COPY = {
-    "en": dict(
-        hook=["I direct AI agents.", "Then I measure what they ship."], proof="THIS LEOPARD, SAME PORTRAIT",
-        facts=["2,723 characters of real text.", "0 images. 0 JavaScript."], cta=["> see how it is built", "> write to me"],
-        racing=["VR racing game.", "In development."], stack=[("RUST", "systems"), ("PYTHON", "tooling"),
-        ("SVG + CSS", "this page"), ("AI AGENTS", "every day")], contact="CONTACT",
-        place=["Patagonia, Argentina", "Remote, worldwide"]),
-    "es": dict(
-        hook=["Dirijo agentes de IA.", "Después mido lo que entregan."], proof="ESTE LEOPARDO, MISMO RETRATO",
-        facts=["2.723 caracteres de texto real.", "0 imágenes. 0 JavaScript."], cta=["> ver cómo está hecho", "> escribime"],
-        racing=["Juego de carreras en VR.", "En desarrollo."], stack=[("RUST", "sistemas"), ("PYTHON", "herramientas"),
-        ("SVG + CSS", "esta página"), ("AGENTES IA", "todos los días")], contact="CONTACTO",
-        place=["Patagonia, Argentina", "Remoto, todo el mundo"]),
+    "en": dict(hook=["I direct", "AI agents.", "Then I measure", "what they ship."],
+               who=["Agustín Lanza, developer and IT technician.", "Remote, from Patagonia."],
+               cta="[ Visit my site ]", foot="This is not a video. It falls asleep on its own."),
+    "es": dict(hook=["Dirijo", "agentes de IA.", "Después mido", "lo que entregan."],
+               who=["Agustín Lanza, desarrollador y técnico en IT.", "En remoto, desde la Patagonia."],
+               cta="[ Entrar a mi sitio ]", foot="No es un video. Se duerme solo."),
 }
 
 
@@ -62,15 +59,6 @@ class Sheet:
             self.put(x, y + j, "|", "d")
             self.put(x + w - 1, y + j, "|", "d")
 
-    def bar(self, x, y, label, filled, value, color="t", width=20):
-        """Barra ASCII que se llena carácter por carácter, una sola vez."""
-        self.put(x, y, f"{label} [", color)
-        x0 = x + len(label) + 2
-        for i in range(width):
-            on = i < filled
-            self.put(x0 + i, y, "#" if on else ".", color if on else "d", "in", f"animation-delay:{.3 + i * .05:.2f}s")
-        self.put(x0 + width, y, f"] {value}", color)
-
     def svg(self, palette, label, extra_css=""):
         p = PALETTES[palette]
         css = "".join(f".{k}{{fill:{p[k]}}}" for k in "tdabm") + (
@@ -83,56 +71,77 @@ class Sheet:
                 f'<g font-family="{FONT}" font-size="{FS}">' + "\n".join(self.out) + "</g></svg>\n")
 
 
-def screen(x, y, w, h):
-    return (f'<svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="66 54 {w} {h}">'
-            f'<rect x="66" y="54" width="{w}" height="{h}" class="crt"/>{leopardo.body()}</svg>')
+TW, TH = pelaje.COLUMNAS * 7.2, pelaje.FILAS * 14.4
+HERO_CSS = (
+    ".fur{fill:#2b2218}.chip{fill:#b98532}.fur,.chip,.laser{font-family:Consolas,'DejaVu Sans Mono',Menlo,'Liberation Mono',monospace;font-size:12px}"
+    # Todo termina solo: respira diez veces, cierra los ojos y no se dibuja nada más.
+    ".hi,.lo{animation-iteration-count:10}@keyframes sleep{to{opacity:.08}}"
+    ".blink{animation:blink 6.5s ease-in-out 4,sleep 2s 27s forwards}"
+    ".laser{fill:#f5a524}@keyframes burn{from{transform:translateY(-380px)}}.burn{animation:burn 2.4s steps(60)}"
+    "@keyframes tour{0%{transform:translate(var(--a))}33%{transform:translate(var(--b))}66%{transform:translate(var(--c))}}"
+    ".lens{animation:tour 26s ease-in-out}")
 
 
-def proof(s, x, y, c, kb):
-    s.put(x, y, c["proof"], "m")
-    s.bar(x, y + 1, "GIF", 20, f"{GIF_KB} KB")
-    s.bar(x, y + 2, "SVG", max(1, round(20 * kb / GIF_KB)), f"{kb:>4} KB", "a")
+def tiles(rows, w, h, cls):
+    """El mismo mosaico que usa el sitio de fondo, repetido hasta cubrir el dibujo."""
+    return f'<g class="{cls}">' + "".join(
+        f'<text xml:space="preserve" x="{i * TW:g}" y="{(j + 1) * 14.4:g}" textLength="{TW:g}">{html.escape(rows[j % len(rows)])}</text>'
+        for j in range(int(h / 14.4) + 1) for i in range(int(w / TW) + 1)) + "</g>"
 
 
-def hero(c, palette, kb):
-    s = Sheet(92, 31)
-    pins = " ".join(["||"] * 30)
-    s.put(1, 0, pins, "d")
-    s.put(1, 30, pins, "d")
-    s.box(0, 1, 45, 22, "LANZA17")
-    s.put(3, 4, c["hook"][0], "b")
-    s.put(3, 5, c["hook"][1], "b")
-    proof(s, 3, 8, c, kb)
-    for i, fact in enumerate(c["facts"]):
-        s.put(3, 12 + i, fact)
-    s.put(3, 16, c["cta"][0], "b")
-    s.put(3, 18, c["cta"][1], "b")
-    s.box(46, 1, 46, 22, "CRT-01")
-    s.out.append(screen(PAD + 47 * CW, PAD + 2 * LH, 44 * CW, 20 * LH))
-    s.box(0, 23, 30, 7, "META RACING")
-    s.put(3, 25, c["racing"][0], "b")
-    s.put(3, 26, c["racing"][1], "m")
-    s.box(31, 23, 30, 7, "STACK")
-    for i, (k, v) in enumerate(c["stack"]):
-        s.put(33, 25 + i, k, "a")
-        s.put(44, 25 + i, v)
-    s.box(62, 23, 30, 7, c["contact"])
-    s.put(65, 25, "AGUSTÍN LANZA", "b")
-    for i, line in enumerate(c["place"]):
-        s.put(65, 26 + i, line, "m")
-    return s.svg(palette, " ".join(c["hook"]), leopardo.css())
+def shade(x, y, w, h):
+    """Apaga el fondo detrás de un texto para que siempre se lea."""
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{PALETTES["dark"]["bg"]}" filter="url(#soft)"/>'
 
 
-def hero_mobile(c, kb):
-    s = Sheet(44, 34, 12)
-    s.out.append(screen(12, 12, 44 * CW, 20 * LH))
-    s.put(1, 21, "LANZA17", "a")
-    s.put(1, 23, c["hook"][0], "b")
-    s.put(1, 24, c["hook"][1], "b")
-    proof(s, 1, 27, c, kb)
-    s.put(1, 31, c["facts"][0])
-    s.put(1, 32, c["facts"][1])
-    return s.svg("dark", " ".join(c["hook"]), leopardo.css())
+def words(x, y, text, size, color, bold=True):
+    return (f'<text x="{x}" y="{y}" class="{color}" font-size="{size}" textLength="{len(text) * size * .6:.0f}"'
+            f'{" font-weight=" + chr(34) + "700" + chr(34) if bold else ""}>{html.escape(text)}</text>')
+
+
+def leopard(x, y, k):
+    w, h = 396, 364
+    laser = html.escape(("-=+*#%@%#*+=" * 6)[:56])
+    return (f'<svg x="{x}" y="{y}" width="{w * k:g}" height="{h * k:g}" viewBox="66 54 {w} {h}">'
+            f'<g>{leopardo.body()}</g><g transform="translate(0 {h + 16})"><g class="burn">'
+            f'<rect x="66" y="54" width="{w}" height="{h}" fill="{PALETTES["dark"]["bg"]}"/>'
+            f'<text class="laser" x="66" y="62" textLength="{w}">{laser}</text></g></g></svg>')
+
+
+def page(w, h, lens, stops, shades, body, label):
+    p = PALETTES["dark"]
+    css = "".join(f".{k}{{fill:{p[k]}}}" for k in "tdabm") + leopardo.css() + HERO_CSS + leopardo.REDUCED
+    (x, y, r), (a, b, c) = lens, [f"{i}px,{j}px" for i, j in stops]
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" '
+            f'aria-label="{html.escape(label)}"><style>{css}</style><defs>'
+            '<filter id="soft" color-interpolation-filters="sRGB" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>'
+            '<radialGradient id="g"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+            f'<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="{w}" height="{h}">'
+            f'<circle class="lens" cx="{x}" cy="{y}" r="{r}" fill="url(#g)" style="--a:{a};--b:{b};--c:{c}"/></mask>'
+            f'<clipPath id="k"><rect width="{w}" height="{h}" rx="6"/></clipPath></defs>'
+            f'<g clip-path="url(#k)"><rect width="{w}" height="{h}" fill="{p["bg"]}"/>{tiles(pelaje.mosaico(), w, h, "fur")}'
+            f'<g mask="url(#m)"><rect width="{w}" height="{h}" fill="{p["bg"]}"/>{tiles(chip.mosaico(), w, h, "chip")}</g>'
+            f'{"".join(shade(*s) for s in shades)}<g font-family="{FONT}">{body}</g></g></svg>\n')
+
+
+def hero(c):
+    size = 36
+    body = words(40, 48, "LANZA17", 16, "a")
+    body += "".join(words(40, 132 + i * 44 + (i > 1) * 14, t, size, "b") for i, t in enumerate(c["hook"]))
+    body += "".join(words(40, 332 + i * 24, t, 14, "t", False) for i, t in enumerate(c["who"]))
+    body += words(40, 408, c["cta"], 16, "a") + words(448, 502, c["foot"], 13, "m", False)
+    body += leopard(448, 60, 1.12) + words(40, 536, " ".join(["||"] * 33)[:93], 15, "d", False)
+    shades = [(26, 28, 100, 28), (26, 92, 350, 206), (26, 312, 396, 56), (26, 380, 236, 44), (470, 80, 410, 380), (440, 484, 410, 28)]
+    return page(920, 560, (330, 430, 180), [(-20, -330), (90, -390), (-290, -10)], shades, body, " ".join(c["hook"]))
+
+
+def hero_mobile(c):
+    body = words(20, 34, "LANZA17", 16, "a") + leopard(20, 56, .96)
+    body += "".join(words(20, 452 + i * 40 + (i > 1) * 10, t, 33, "b") for i, t in enumerate(c["hook"]))
+    body += "".join(words(20, 628 + i * 24, t, 13.5, "t", False) for i, t in enumerate(c["who"]))
+    body += words(20, 704, c["cta"], 18, "a")
+    shades = [(10, 16, 92, 28), (60, 70, 320, 330), (10, 420, 350, 180), (10, 610, 390, 56), (10, 676, 262, 46)]
+    return page(420, 740, (310, 690, 150), [(-250, -600), (30, -560), (-240, -290)], shades, body, " ".join(c["hook"]))
 
 
 def seal(x, y, size):
@@ -183,8 +192,7 @@ def still(svg, target):
     w, h = re.search(r'width="(\d+)" height="(\d+)"', svg).groups()
     with tempfile.TemporaryDirectory() as tmp:
         source, shot = Path(tmp) / "a.svg", Path(tmp) / "a.png"
-        svg = svg.replace("0 images. 0 JavaScript.", "Still version.").replace("0 imágenes. 0 JavaScript.", "Versión fija.")
-        svg = re.sub(r'textLength="\d+"( class="t">(?:Still version|Versión fija)\.)', r"\1", svg)
+        svg = re.sub(r"<text[^>]*>(This is not a video|No es un video)[^<]*</text>", "", svg)
         source.write_text(svg.replace("</style>", STILL + "</style>", 1), encoding="utf-8")
         subprocess.run([browser, "--headless=new", "--hide-scrollbars", "--force-device-scale-factor=2",
                         "--default-background-color=00000000", f"--user-data-dir={tmp}/p", f"--window-size={w},{h}",
@@ -200,20 +208,17 @@ def main():
             (OUT / f"{sys.argv[2]}-{p}.svg").write_text(banner(sys.argv[2], sys.argv[3], p), encoding="utf-8")
         still(banner(sys.argv[2], sys.argv[3], "dark"), OUT / f"{sys.argv[2]}.png")
         return
-    leo = leopardo.standalone()
-    kb = round(len(leo.encode()) / 1000)
-    files = {"leopardo.svg": leo}
+    files = {"leopardo.svg": leopardo.standalone()}
     for p in PALETTES:
         files[f"sello-{p}.svg"] = signature(p)
-        for lang, c in COPY.items():
-            files[f"hero-{lang}-{p}.svg"] = hero(c, p, kb)
     for lang, c in COPY.items():
-        files[f"hero-{lang}-mobile.svg"] = hero_mobile(c, kb)
+        files[f"hero-{lang}.svg"] = hero(c)
+        files[f"hero-{lang}-mobile.svg"] = hero_mobile(c)
     for name, text in files.items():
         (OUT / name).write_text(text, encoding="utf-8")
     still(files["sello-dark.svg"], OUT / "sello.png")
     for lang in COPY:
-        still(files[f"hero-{lang}-dark.svg"], OUT / f"hero-{lang}.png")
+        still(files[f"hero-{lang}.svg"], OUT / f"hero-{lang}.png")
         still(files[f"hero-{lang}-mobile.svg"], OUT / f"hero-{lang}-mobile.png")
 
 
