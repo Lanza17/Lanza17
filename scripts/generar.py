@@ -17,8 +17,10 @@ import numpy as np
 from PIL import Image
 
 import leopardo
+import reactivo
 import secciones
 import sello
+import victory
 from lienzo import FONT, FONDO_CSS, PALETTES, SUAVE, chip, pelaje, shade, tiles, words
 
 CW, LH, FS, PAD = 9, 18, 15, 28
@@ -180,16 +182,17 @@ def still(svg, target):
     if not browser:
         print(f"Sin Chrome ni Edge: no se generó {target.name}")
         return
-    w, h = re.search(r'width="(\d+)" height="(\d+)"', svg).groups()
+    w, h = map(int, re.search(r'width="(\d+)" height="(\d+)"', svg).groups())
+    # Chrome recorta las ventanas muy chicas: se captura de más y se corta.
     with tempfile.TemporaryDirectory() as tmp:
         source, shot = Path(tmp) / "a.svg", Path(tmp) / "a.png"
         svg = re.sub(r"<text[^>]*>(This is not a video|No es un video)[^<]*</text>", "", svg)
         source.write_text(svg.replace("</style>", STILL + "</style>", 1), encoding="utf-8")
         subprocess.run([browser, "--headless=new", "--hide-scrollbars", "--force-device-scale-factor=1.5",
-                        "--default-background-color=00000000", f"--user-data-dir={tmp}/p", f"--window-size={w},{h}",
+                        "--default-background-color=00000000", f"--user-data-dir={tmp}/p", f"--window-size={max(w, 500)},{max(h, 500)}",
                         *(["--no-sandbox"] if sys.platform == "linux" else []),
                         f"--screenshot={shot}", source.as_uri()], capture_output=True, check=True)
-        reducir(Image.open(shot).convert("RGBA")).save(target, optimize=True, bits=4, transparency=0)
+        reducir(Image.open(shot).convert("RGBA").crop((0, 0, w * 3 // 2, h * 3 // 2))).save(target, optimize=True, bits=4, transparency=0)
 
 
 def main():
@@ -203,12 +206,18 @@ def main():
     for lang, c in COPY.items():
         files[f"hero-{lang}.svg"] = hero(c)
         files[f"hero-{lang}-mobile.svg"] = hero_mobile(c)
-    files |= secciones.todas()
+    files |= secciones.todas() | victory.todas()
+    fijas = {n.replace(".svg", ".png"): t for n, t in files.items() if n != "leopardo.svg"} | reactivo.fijas()
+    files |= {n: t for n, t in reactivo.todas().items() if not n.startswith("nada-")}
     for name, text in files.items():
         (OUT / name).write_text(text, encoding="utf-8")
     with ThreadPoolExecutor(3) as cola:
-        list(cola.map(lambda f: still(f[1], OUT / f[0].replace(".svg", ".png")),
-                      [f for f in files.items() if re.search(r"-(en|es)(-mobile)?\.svg$", f[0])]))
+        list(cola.map(lambda f: still(f[1], OUT / f[0]), fijas.items()))
+    for lang, nombre in (("en", "README.md"), ("es", "README.es.md")):
+        ruta = OUT.parent.parent / nombre
+        antes, _, resto = ruta.read_text(encoding="utf-8").partition("<!-- reactivo -->\n")
+        despues = resto.partition("<!-- /reactivo -->")[2]
+        ruta.write_text(f"{antes}<!-- reactivo -->\n{reactivo.bloque(lang)}<!-- /reactivo -->{despues}", encoding="utf-8")
 
 
 if __name__ == "__main__":
