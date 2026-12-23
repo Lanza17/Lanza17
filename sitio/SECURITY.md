@@ -1,6 +1,8 @@
 # Seguridad
 
-El sitio son dos páginas estáticas. No tiene servidor propio, base de datos, formularios, cookies ni JavaScript.
+El sitio son páginas estáticas. No tiene servidor propio, base de datos, formularios ni cookies.
+
+Solo `/vivo/` usa JavaScript. Su política de seguridad deja correr un único programa, identificado por su huella SHA-256, y no lo deja conectarse a ningún lado. No pide permisos. Si elegís una canción, el archivo no sale de tu computadora.
 
 ### Qué está cubierto
 

@@ -1,0 +1,36 @@
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{background:#0b0906;color:#efe6d6;font:1rem/1.6 Consolas,'DejaVu Sans Mono',Menlo,'Liberation Mono',monospace}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:space-between}
+/* La escena: capas de texto apiladas, una por color */
+.escena{position:fixed;inset:0;overflow:hidden;font-size:1.1vh;line-height:1.4;user-select:none;-webkit-user-select:none;cursor:crosshair;touch-action:none;font-variant-ligatures:none;contain:strict}
+.escena pre{position:absolute;left:0;top:0;font:inherit;white-space:pre;pointer-events:none;contain:layout style}
+.regla{position:absolute;visibility:hidden}
+.pelo{color:#191510}
+.o{color:#34240d}.o+.o{color:#6b4a14}.o+.o+.o{color:#c98a22}
+.g{color:#3b3d3e}.g+.g{color:#676b6d}.g+.g+.g{color:#989ea0}.g+.g+.g+.g{color:#d0d8da;font-weight:700}.g+.g+.g+.g+.g{color:#fff}
+.v{color:#4ade80;font-weight:700}
+.escena .fijo{left:auto;right:4vw;top:4vh;color:#8b8d8c}
+.vivo .fijo,body:not(.vivo) :is(.ayuda,.controles,.cuenta){display:none}
+/* Los textos dejan pasar el mouse; solo los controles lo atrapan */
+header,main{position:relative;pointer-events:none;padding:1.2rem clamp(1.2rem,4vw,3.5rem)}
+header{display:flex;justify-content:space-between}
+a,label{pointer-events:auto;color:#fff9ee;text-underline-offset:.3em}
+header a{text-decoration:none;padding:.4rem .2rem;background:#0b0906;box-shadow:0 0 .7rem .4rem #0b0906}
+header a:first-child{color:#f5a524;font-weight:700}
+main{max-width:43rem;padding-bottom:clamp(1.2rem,4vh,3rem)}
+main>*{width:fit-content;background:#0b0906;box-shadow:0 0 1rem .6rem #0b0906}
+h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.1;letter-spacing:-.03em;color:#fff9ee;margin-bottom:1rem}
+.ayuda{max-width:38ch;margin-bottom:1.2rem}
+.controles{display:flex;flex-wrap:wrap;gap:.2rem 2rem}
+label{cursor:pointer;padding-block:.3rem}
+label::before{content:"[ ] "}
+input{position:absolute;opacity:0;pointer-events:none}
+input:checked+label::before{content:"[x] "}
+#cancion+label{color:#f5a524}
+#cancion+label::before{content:"+ "}
+:is(input,a):focus-visible{outline:2px solid #f5a524;outline-offset:4px}
+input:focus-visible+label{outline:2px solid #f5a524;outline-offset:4px}
+.cuenta{min-height:1.6em;color:#c0b094}
+@media (max-width:40rem){.ayuda{font-size:.9375rem}.controles{gap:0 1.2rem;font-size:.9375rem}}
+@media (max-height:26rem){.ayuda{display:none}h1{font-size:1.6rem;margin-bottom:.4rem}header,main{padding-block:.5rem}}
