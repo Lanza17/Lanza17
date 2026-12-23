@@ -13,10 +13,11 @@ PALETTES = {
     "light": dict(bg="#faf6ee", t="#2b241a", d="#b9a882", a="#985200", b="#120d06", m="#665840"),
 }
 TW, TH = pelaje.COLUMNAS * 7.2, pelaje.FILAS * 14.4
-FONDO_CSS = (".fur{fill:#2b2218}.chip{fill:#b98532}.fur,.chip,.laser{"
+# El fondo queda apenas por encima del negro: se nota al mirarlo, no al leer.
+FONDO_CSS = (".fur{fill:#17130d}.chip{fill:#5c451f}.fur,.chip,.laser{"
              "font-family:Consolas,'DejaVu Sans Mono',Menlo,'Liberation Mono',monospace;font-size:12px}")
 SUAVE = ('<filter id="soft" color-interpolation-filters="sRGB" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>'
-         '<radialGradient id="g"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>')
+         '<radialGradient id="g"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>')
 
 
 def tiles(rows, w, h, cls):

@@ -72,7 +72,7 @@ HERO_CSS = (
     ".blink{animation:blink 6.5s ease-in-out 4,sleep 2s 27s forwards}"
     ".laser{fill:#f5a524}@keyframes burn{from{transform:translateY(-380px)}}.burn{animation:burn 2.4s steps(60)}"
     "@keyframes tour{0%{transform:translate(var(--a))}33%{transform:translate(var(--b))}66%{transform:translate(var(--c))}}"
-    ".lens{animation:tour 26s ease-in-out}")
+    ".lens{opacity:.5;animation:tour 26s ease-in-out,borra 26s}@keyframes borra{0%,70%{opacity:1}}")
 
 
 def leopard(x, y, k):

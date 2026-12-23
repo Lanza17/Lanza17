@@ -74,10 +74,12 @@ class Panel:
         w, (x, y, r) = self.w, lente
         p = PALETTES["dark"]
         estilo = "".join(f".{k}{{fill:{p[k]}}}" for k in "tdabm") + FONDO_CSS + css + (
-            ".tapa{transform:translateX(100%);animation:tapa 1.8s steps(60)}@keyframes tapa{from{transform:none}}") + leopardo.REDUCED
+            ".tapa{transform:translateX(100%);animation:tapa 1.8s steps(60)}@keyframes tapa{from{transform:none}}"
+            # El chip cruza despacio una sola vez y casi se borra. En pocos pasos, para no cargar el procesador.
+            ".lens{opacity:.4;animation:pasa 14s steps(84)}@keyframes pasa{from{opacity:0;transform:translate(var(--a))}35%{opacity:1}}") + leopardo.REDUCED
         return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" '
                 f'aria-label="{html.escape(label)}"><style>{estilo}</style><defs>{SUAVE}'
-                f'<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="{w}" height="{h}"><circle cx="{x}" cy="{y}" r="{r}" fill="url(#g)"/></mask>'
+                f'<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="{w}" height="{h}"><circle class="lens" cx="{x}" cy="{y}" r="{r}" fill="url(#g)" style="--a:{-w * .7:.0f}px,{h * .5:.0f}px"/></mask>'
                 f'<clipPath id="k"><rect width="{w}" height="{h}" rx="6"/></clipPath></defs>'
                 f'<g clip-path="url(#k)"><rect width="{w}" height="{h}" fill="{BG}"/>{tiles(pelaje.mosaico(), w, h, "fur")}'
                 f'<g mask="url(#m)"><rect width="{w}" height="{h}" fill="{BG}"/>{tiles(chip.mosaico(), w, h, "chip")}</g>'
