@@ -32,7 +32,7 @@ COPY = {
                               ("Who can say no?", "An agent always ships something. You need a person who can turn it down."),
                               ("How do you roll it back?", "Decide before you publish, while nobody is in a hurry.")]),
         zarpa=dict(h=["A site that", "attacks itself."], p="I wrote it in Zarpa, a small language I made for it. Every promise needs an attack that breaks it. No attack, no compile.",
-                   pie="9 promises, 15 attacks"),
+                   pie="{afirma} promises, {ataca} attacks"),
         contacto=dict(h=["Which one had", "no answer?"], p="That is usually a good place to start. Two lines are enough.",
                       datos=["Agustín Lanza", "Remote, from Patagonia, Argentina", "Also making Meta Racing, a VR game"])),
     "es": dict(
@@ -47,7 +47,7 @@ COPY = {
                               ("¿Quién puede decir que no?", "Un agente siempre entrega algo. Hace falta una persona que pueda rechazarlo."),
                               ("¿Cómo se vuelve atrás?", "Se decide antes de publicar, cuando todavía nadie está apurado.")]),
         zarpa=dict(h=["Un sitio que se", "ataca a sí mismo."], p="Lo escribí en Zarpa, un lenguaje chico que hice para eso. Cada promesa necesita un ataque que la rompa. Sin ataque, no compila.",
-                   pie="9 promesas, 15 ataques"),
+                   pie="{afirma} promesas, {ataca} ataques"),
         contacto=dict(h=["¿Cuál te quedó", "sin respuesta?"], p="Ese suele ser un buen lugar para empezar. Con dos líneas alcanza.",
                       datos=["Agustín Lanza", "En remoto, desde la Patagonia", "También hago Meta Racing, un juego en VR"])),
 }
@@ -185,9 +185,9 @@ def zarpa(c, movil):
     y = p.parrafo(x, y + 10, c["p"], 37 if movil else 35)
     if movil:
         codigo(p, 20, y + 28, 14, 25)
-        p.texto(20, y + 258, c["pie"], 17, "a", True)
+        p.texto(20, y + 258, c["pie"].format(**CUENTA), 17, "a", True)
         return p.svg(y + 284, (390, 60, 130), " ".join(c["h"]))
-    p.texto(x, y + 28, c["pie"], 17, "a", True)
+    p.texto(x, y + 28, c["pie"].format(**CUENTA), 17, "a", True)
     codigo(p, 474, 100, 15, 32)
     return p.svg(380, (440, 380, 150), " ".join(c["h"]))
 
@@ -219,10 +219,13 @@ def contacto(c, movil):
 SECCIONES = dict(peso=peso, metodo=metodo, preguntas=preguntas, zarpa=zarpa, contacto=contacto)
 
 
+FUENTE = (Path(__file__).resolve().parent.parent / "sitio" / "sitio.zarpa").read_text(encoding="utf-8")
+CUENTA = {k: len(re.findall(rf"^{k} ", FUENTE, re.M)) for k in ("afirma", "ataca")}
+
+
 def comprobar():
     """El fragmento de Zarpa que se muestra tiene que existir en el programa real."""
-    fuente = (Path(__file__).resolve().parent.parent / "sitio" / "sitio.zarpa").read_text(encoding="utf-8").replace("codigo", "código")
-    fuente = re.sub(r"\s+", " ", fuente)
+    fuente = re.sub(r"\s+", " ", FUENTE.replace("codigo", "código"))
     for trozo in re.sub(r"\s+", " ", "\n".join(a + b for a, b in ZARPA)).split(" afirma "):
         if trozo.strip().removeprefix("afirma ") not in fuente:
             raise SystemExit("El código de ejemplo ya no coincide con sitio.zarpa.")

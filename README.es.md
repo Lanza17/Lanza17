@@ -44,7 +44,7 @@
       <source media="(max-width: 640px) and (scripting: enabled)" srcset=".github/assets/zarpa-es-mobile.svg">
       <source media="(max-width: 640px)" srcset=".github/assets/zarpa-es-mobile.png">
       <source media="(scripting: enabled)" srcset=".github/assets/zarpa-es.svg">
-      <img src=".github/assets/zarpa-es.png" width="920" alt="Un sitio que se ataca a sí mismo. Lo escribí en Zarpa, un lenguaje chico que hice para eso. Cada promesa necesita un ataque que la rompa. Sin ataque, no compila. 9 promesas, 15 ataques.">
+      <img src=".github/assets/zarpa-es.png" width="920" alt="Un sitio que se ataca a sí mismo. Lo escribí en Zarpa, un lenguaje chico que hice para eso. Cada promesa necesita un ataque que la rompa. Sin ataque, no compila. 10 promesas, 16 ataques.">
     </picture>
   </a>
   <a href="mailto:agus.lanza.tae@gmail.com">

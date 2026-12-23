@@ -44,7 +44,7 @@
       <source media="(max-width: 640px) and (scripting: enabled)" srcset=".github/assets/zarpa-en-mobile.svg">
       <source media="(max-width: 640px)" srcset=".github/assets/zarpa-en-mobile.png">
       <source media="(scripting: enabled)" srcset=".github/assets/zarpa-en.svg">
-      <img src=".github/assets/zarpa-en.png" width="920" alt="A site that attacks itself. I wrote it in Zarpa, a small language I made for it. Every promise needs an attack that breaks it. No attack, no compile. 9 promises, 15 attacks.">
+      <img src=".github/assets/zarpa-en.png" width="920" alt="A site that attacks itself. I wrote it in Zarpa, a small language I made for it. Every promise needs an attack that breaks it. No attack, no compile. 10 promises, 16 attacks.">
     </picture>
   </a>
   <a href="mailto:agus.lanza.tae@gmail.com">
