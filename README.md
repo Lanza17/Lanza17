@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="scripts/leopardo.py">
+  <a href="https://lanza17.github.io/Lanza17/en/">
     <picture>
       <source media="(max-width: 640px) and (scripting: enabled)" srcset=".github/assets/hero-en-mobile.svg">
       <source media="(max-width: 640px)" srcset=".github/assets/hero-en-mobile.png">
@@ -9,7 +9,8 @@
     </picture>
   </a>
   <br>
-  <b><a href="scripts/leopardo.py">See how it is built</a></b> &nbsp;·&nbsp;
+  <b><a href="https://lanza17.github.io/Lanza17/en/">Visit my site</a></b> &nbsp;·&nbsp;
+  <a href="scripts/leopardo.py">See how it is built</a> &nbsp;·&nbsp;
   <b><a href="mailto:agus.lanza.tae@gmail.com">Write to me</a></b> &nbsp;·&nbsp;
   <a href="README.es.md">Español</a>
 </div>
