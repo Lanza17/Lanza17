@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.2.0, 2026-12-23
+
+- Una palabra cifrada con una libreta de un solo uso. La clave no está en la página: se marca a mano y descifra solo con CSS.
+
 ## 1.1.0, 2026-12-23
 
 - Un sumador dibujado en ASCII que funciona en la página, con la demostración de que no se puede hacer con menos piezas.
