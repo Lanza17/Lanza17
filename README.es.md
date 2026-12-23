@@ -47,6 +47,14 @@
       <img src=".github/assets/estado-es.png" width="920" alt="Sin estado, por diseño. Si todo pasa por un centro, el centro es el blanco. Saco el nodo con más conexiones de cada red y cuento los pares que todavía se comunican. Con estado: 0 / 276. Sin estado: 276 / 276. Sin centro. Sin pedir permiso.">
     </picture>
   </a>
+  <a href="https://lanza17.github.io/Lanza17/#silicio">
+    <picture>
+      <source media="(max-width: 640px) and (scripting: enabled)" srcset=".github/assets/silicio-es-mobile.svg">
+      <source media="(max-width: 640px)" srcset=".github/assets/silicio-es-mobile.png">
+      <source media="(scripting: enabled)" srcset=".github/assets/silicio-es.svg">
+      <img src=".github/assets/silicio-es.png" width="920" alt="Un chip hecho de letras. Suma tres bits con 5 piezas. Con 4 no se puede: la demostración está en el repo y cualquiera la puede revisar. En mi sitio lo podés prender. Dibujo: un sumador de cinco piezas en ASCII.">
+    </picture>
+  </a>
   <a href="mailto:agus.lanza.tae@gmail.com">
     <picture>
       <source media="(max-width: 640px) and (scripting: enabled)" srcset=".github/assets/contacto-es-mobile.svg">
@@ -60,5 +68,7 @@
   <a href="https://x.com/Lanza1717">X</a> &nbsp;·&nbsp;
   <a href="scripts/leopardo.py">Código del leopardo</a> &nbsp;·&nbsp;
   <a href="sitio/zarpa.py">Zarpa</a> &nbsp;·&nbsp;
+  <a href="silicio/">Chips</a> &nbsp;·&nbsp;
+  <a href="https://lanza17.github.io/Lanza17/#cifra">Palabra cifrada</a> &nbsp;·&nbsp;
   <a href="sitio/">Código del sitio</a>
 </div>

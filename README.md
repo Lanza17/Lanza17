@@ -47,6 +47,14 @@
       <img src=".github/assets/estado-en.png" width="920" alt="Stateless by design. If everything goes through one center, the center is the target. I take the most connected node out of each network and count the pairs that can still talk. With a state: 0 / 276. Stateless: 276 / 276. No center. No permission.">
     </picture>
   </a>
+  <a href="https://lanza17.github.io/Lanza17/en/#silicio">
+    <picture>
+      <source media="(max-width: 640px) and (scripting: enabled)" srcset=".github/assets/silicio-en-mobile.svg">
+      <source media="(max-width: 640px)" srcset=".github/assets/silicio-en-mobile.png">
+      <source media="(scripting: enabled)" srcset=".github/assets/silicio-en.svg">
+      <img src=".github/assets/silicio-en.png" width="920" alt="A chip made of letters. It adds three bits with 5 gates. It cannot be done with 4: the proof is in the repo, and anyone can check it. On my site you can switch it on. Drawing: a five-gate adder in ASCII.">
+    </picture>
+  </a>
   <a href="mailto:agus.lanza.tae@gmail.com">
     <picture>
       <source media="(max-width: 640px) and (scripting: enabled)" srcset=".github/assets/contacto-en-mobile.svg">
@@ -60,5 +68,7 @@
   <a href="https://x.com/Lanza1717">X</a> &nbsp;·&nbsp;
   <a href="scripts/leopardo.py">Leopard code</a> &nbsp;·&nbsp;
   <a href="sitio/zarpa.py">Zarpa</a> &nbsp;·&nbsp;
+  <a href="silicio/">Chips</a> &nbsp;·&nbsp;
+  <a href="https://lanza17.github.io/Lanza17/en/#cifra">Encrypted word</a> &nbsp;·&nbsp;
   <a href="sitio/">Site source</a>
 </div>

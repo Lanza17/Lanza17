@@ -3,6 +3,8 @@
 Todo es texto. Las barras están a escala y las cifras de las redes salen de red.py.
 """
 import html
+import re
+from pathlib import Path
 from textwrap import wrap
 
 import leopardo
@@ -32,6 +34,9 @@ COPY = {
         estado=dict(h="Stateless by design.",
                     p="If everything goes through one center, the center is the target. I take the most connected node out of each network and count the pairs that can still talk.",
                     redes=["With a state", "Stateless"], pares="pairs still talk", pie="No center. No permission."),
+        silicio=dict(h="A chip made of letters.",
+                     p="It adds three bits with 5 gates. It cannot be done with 4: the proof is in the repo, and anyone can check it.",
+                     pie="On my site you can switch it on."),
         contacto=dict(h=["Which one had", "no answer?"], p="That is usually a good place to start. Two lines are enough.",
                       datos=["Agustín Lanza", "Remote, from Patagonia, Argentina", "Also making Meta Racing, a VR game"])),
     "es": dict(
@@ -48,6 +53,9 @@ COPY = {
         estado=dict(h="Sin estado, por diseño.",
                     p="Si todo pasa por un centro, el centro es el blanco. Saco el nodo con más conexiones de cada red y cuento los pares que todavía se comunican.",
                     redes=["Con estado", "Sin estado"], pares="pares siguen", pie="Sin centro. Sin pedir permiso."),
+        silicio=dict(h="Un chip hecho de letras.",
+                     p="Suma tres bits con 5 piezas. Con 4 no se puede: la demostración está en el repo y cualquiera la puede revisar.",
+                     pie="En mi sitio lo podés prender."),
         contacto=dict(h=["¿Cuál te quedó", "sin respuesta?"], p="Ese suele ser un buen lugar para empezar. Con dos líneas alcanza.",
                       datos=["Agustín Lanza", "En remoto, desde la Patagonia", "También hago Meta Racing, un juego en VR"])),
 }
@@ -232,6 +240,36 @@ def sin_estado(c, movil):
     return p.svg(y + (28 if movil else 36), (390, 60, 130) if movil else (880, 40, 150), c["h"], css)
 
 
+def circuito():
+    """El dibujo de silicio/sumador.zarpa, tal cual: es el programa, no una ilustración."""
+    fuente = (Path(__file__).resolve().parent.parent / "silicio" / "sumador.zarpa").read_text(encoding="utf-8")
+    dibujo = fuente.split("circuito sumador", 1)[1].split("afirma", 1)[0].strip("\n").rstrip()
+    return [fila[4:] for fila in dibujo.splitlines()]
+
+
+def silicio(c, movil):
+    p = Panel(420 if movil else 920)
+    x, y = (20, 44) if movil else (40, 84)
+    for linea in wrap(c["h"], 20):
+        p.texto(x, y, linea, 30 if movil else 34, "b", True)
+        y += 40 if movil else 44
+    y = p.parrafo(x, y + 6, c["p"], 37 if movil else 34) + 16
+    p.texto(x, y, c["pie"], 17, "a", True)
+    filas = circuito()
+    ancho = max(map(len, filas))
+    cw, ch = (380 / ancho, 14) if movil else (9, 19)
+    # Las piezas van en dorado; los cables y las letras de entrada y salida, en el tono de las líneas.
+    pieza = [re.sub(r"\[.\]|(.)", lambda m: " " if m[1] else m[0], f) for f in filas]
+    resto = [re.sub(r"\[.\]", "   ", f) for f in filas]
+    capas = "".join(f'<g class="{k}" font-size="{cw / .6:.2f}"{n}>{leopardo.renglones(t, cw, ch, 14)}</g>'
+                    for t, k, n in ((resto, "m", ""), (pieza, "a", ' font-weight="700"')))
+    alto = len(filas) * ch + 6
+    dx, dy = (20, y + 30) if movil else (880 - ancho * cw, 58)
+    p.tira(dx, dy, round(ancho * cw), alto, capas)
+    fin = dy + alto if movil else max(y, dy + alto)
+    return p.svg(fin + 34, (390, 60, 130) if movil else (440, 300, 150), c["h"])
+
+
 def contacto(c, movil):
     p = Panel(420 if movil else 920)
     x, y = (20, 44) if movil else (40, 84)
@@ -255,7 +293,7 @@ def contacto(c, movil):
     return p.svg(fin + 20, (400, 60, 120) if movil else (60, 420, 150), " ".join(c["h"]), css)
 
 
-SECCIONES = dict(peso=peso, metodo=metodo, preguntas=preguntas, estado=sin_estado, contacto=contacto)
+SECCIONES = dict(peso=peso, metodo=metodo, preguntas=preguntas, estado=sin_estado, silicio=silicio, contacto=contacto)
 
 
 def todas():
