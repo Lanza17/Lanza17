@@ -85,6 +85,15 @@ pagina es
   frase_t: Una frase que calcula el circuito
   frase_p: El HTML no sabe qu\'e dice esa frase. Tiene 16 lugares vac\'ios, y este circuito de {piezas_f} piezas calcula cada letra. Busc\'ala en el c\'odigo fuente: no est\'a. Pas\'a por una letra para ver qu\'e cables la prenden.
   silicio_link: Ver los circuitos y sus demostraciones
+  cifra_h: Todas las palabras a la vez
+  cifra_p: Ac\'a hay una palabra cifrada. Mientras no tengas la clave, puede ser cualquiera de ocho letras. Ni una computadora cu\'antica puede saber cu\'al es.
+  cifra_letra: Letra
+  claves:
+    - Sin clave
+    - Clave A
+    - Clave B
+  cifra_uso: Prob\'a las dos claves: el mismo texto cifrado dice dos cosas distintas, y las dos son falsas. La clave verdadera no est\'a en esta p\'agina ni en su c\'odigo. Si la ten\'es, marcala arriba.
+  cifra_limite: No usa f\'isica cu\'antica. Es una libreta de un solo uso: Claude Shannon demostr\'o en 1949 que no deja pistas, si la clave es al azar, secreta y se usa una sola vez.
   ataque_h: Esta p\'agina se ataca a s\'i misma
   ataque_p: La escrib\'i en Zarpa, un lenguaje chico hecho para este sitio. Si una promesa no tiene un ataque que la rompa, no compila.
   otro: English
@@ -175,6 +184,15 @@ pagina en
   frase_t: A sentence computed by the circuit
   frase_p: The HTML does not know what that sentence says. It holds 16 empty slots, and this {piezas_f}-gate circuit computes each letter. Look for it in the source code: it is not there. Point at a letter to see which wires light it.
   silicio_link: See the circuits and their proofs
+  cifra_h: Every word at once
+  cifra_p: There is an encrypted word here. Until you have the key, it could be any word of eight letters. Not even a quantum computer can tell which one.
+  cifra_letra: Letter
+  claves:
+    - No key
+    - Key A
+    - Key B
+  cifra_uso: Try both keys: the same encrypted text says two different things, and both are false. The real key is not on this page or in its code. If you have it, mark it above.
+  cifra_limite: It uses no quantum physics. It is a one-time pad: in 1949 Claude Shannon proved that it leaves no clues, as long as the key is random, secret and used only once.
   ataque_h: This page attacks itself
   ataque_p: I wrote it in Zarpa, a small language made for this site. If a promise has no attack that breaks it, it does not compile.
   otro: Espa\~nol
@@ -225,8 +243,9 @@ ataca tranquila cambia "</style>" por "b{animation:ver 1s infinite}</style>"
 ataca tranquila cambia "prefers-reduced-motion:reduce" por "width:0"
 
 afirma muda el HTML no contiene la frase que muestra
-  prohibe-texto "no entiendo nada" "i cannot read me"
+  prohibe-texto "no entiendo nada" "i cannot read me" "silencio" "tormenta" "snowfall" "patience"
 ataca muda cambia "</main>" por "no entiendo nada</main>"
+ataca muda cambia "</main>" por "tormenta</main>"
 
 afirma completa no quedan datos sin completar
   prohibe-texto "{peso" "{leo}" "{gif}" "{veces}" "{ataques}" "{pasos}" "{piezas"

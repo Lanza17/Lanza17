@@ -105,6 +105,25 @@ def cumple(c, afirmacion):
     return next((bits for _, bits in casos(c) if valor(a, bits) != valor(b, bits)), None)
 
 
+def secreto(c, prefijo):
+    """Secreto perfecto (Shannon, 1949): con una clave al azar, lo que sale no depende del mensaje.
+
+    Para cada mensaje se prueban todas las claves y se cuenta cuántas dan cada resultado.
+    Las cuentas tienen que ser iguales para todos los mensajes: ver el resultado no dice nada.
+    """
+    clave = [n for n in c.entradas if n.startswith(prefijo)]
+    if not clave or len(clave) == len(c.entradas):
+        raise Error("hace falta una clave y un mensaje")
+    por_mensaje = {}
+    for _, bits in casos(c):
+        mensaje = tuple(bits[n] for n in c.entradas if n not in clave)
+        sale = tuple(bits[s] for s, _ in c.salidas)
+        cuenta = por_mensaje.setdefault(mensaje, {})
+        cuenta[sale] = cuenta.get(sale, 0) + 1
+    primera, *otras = por_mensaje.values()
+    return all(o == primera for o in otras)
+
+
 def sin_pieza(c, i):
     """El circuito con la pieza i reemplazada por un cable: por el de la izquierda y por el de arriba."""
     n = len(c.entradas)
@@ -118,7 +137,8 @@ def verificar(ruta, pruebas=AQUI / "pruebas"):
     texto = ruta.read_text("ascii")
     c, afirma = abrir(texto)
     informe = [f"{len(c.piezas)} piezas"]
-    cuentas = [a for a in afirma if a != "minimo"]
+    claves = [a.split()[1] for a in afirma if re.fullmatch(r"secreto [a-z]+", a)]
+    cuentas = [a for a in afirma if a != "minimo" and not a.startswith("secreto ")]
     if not cuentas:
         raise Error("falta decir qué calcula")
     for a in cuentas:
@@ -132,6 +152,10 @@ def verificar(ruta, pruebas=AQUI / "pruebas"):
                 raise Error(f"la pieza {i + 1} sobra")
             ataques += 1
     informe.append(f"{ataques} ataques detectados")
+    for k in claves:
+        if not secreto(c, k):
+            raise Error(f"lo que sale da pistas del mensaje aunque no se sepa {k}")
+        informe.append("sin la clave no da pistas")
     if "minimo" in afirma:
         # La cuenta tiene que fijar las salidas: si dejara elegir, el mínimo podría ser otro.
         salidas = [t for _, t in sorted(c.salida().items())]

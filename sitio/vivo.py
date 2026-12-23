@@ -80,3 +80,40 @@ def css_frase(c, letras):
     return (variables(c, "f") + f".frase i,.dice .plano{{{cuentas(c, 'f')}}}.dice:not(:has(.frase i:hover)) .plano{{--f0:1;--f2:1}}" + lugar
             + prende(c, "f") + f"@counter-style letra{{system:fixed 0;symbols:{simbolos}}}"
             + f".frase i::before{{counter-reset:n {numero(c, 'f', {s: 1 << i for i, (s, _) in enumerate(c.salidas)})};content:counter(n,letra)}}")
+
+
+# Una libreta de un solo uso (Vernam, 1919). La clave se sacó al azar, se usó una vez y no está en este repositorio.
+# Con 32 signos, toda clave da un texto válido: por eso el texto cifrado contiene todas las palabras de ocho letras.
+SIGNOS = "abcdefghijklmnopqrstuvwxyz .,?!-"
+CIFRADO = "!cpm.nf-"
+BITS = 5
+
+
+def css_cifra(muestras):
+    """La clave se marca a mano: el HTML nunca la tiene. muestras son palabras falsas, cada una con su clave."""
+    c, _, _ = abrir("cifra")
+    if any(s != "^" for s, _, _ in c.piezas) or len(c.piezas) != BITS:
+        raise verificar.Error("la página descifra con cinco piezas [^]")
+    o = lambda a, b: f"calc({CUENTA['^'].format(a=f'var(--{a})', b=f'var(--{b})')})"
+    bits = lambda n, v: ";".join(f"--{v}{b}:1" for b in range(BITS) if n >> b & 1)
+    reglas = [f'@property --{v}{b}{{syntax:"<integer>";inherits:true;initial-value:0}}' for v in "cptkm" for b in range(BITS)]
+    reglas.append(".col{" + ";".join(f"--k{b}:{o(f'p{b}', f't{b}')};--m{b}:{o(f'c{b}', f'k{b}')}" for b in range(BITS)) + "}")
+    reglas += [f".col:has(.t{b}:checked){{--t{b}:1}}.t{b}+label{{--v:var(--k{b})}}" for b in range(BITS)]
+    for j, x in enumerate(CIFRADO, 1):
+        n = SIGNOS.index(x)
+        reglas.append(f".col:nth-child({j}){{{bits(n, 'c')}}}")
+        for q, palabra in enumerate(muestras, 1):
+            reglas.append(f".caja:has(#q{q}:checked) .col:nth-child({j}){{{bits(n ^ SIGNOS.index(palabra[j - 1]), 'p')}}}")
+    numero_ = " + ".join(f"{1 << b}*var(--m{b})" for b in range(BITS))
+    simbolos = " ".join(f'"{x}"' if x != " " else '"\\a0"' for x in SIGNOS)
+    reglas.append(f'@counter-style signo{{system:fixed 0;symbols:{simbolos}}}@counter-style marca{{system:fixed 0;symbols:"\\a0" "x"}}'
+                  f".col i::before{{counter-reset:n calc({numero_});content:counter(n,signo)}}"
+                  '.col input+label::before,.col input:checked+label::before{counter-reset:v var(--v);content:"[" counter(v,marca) "]"}')
+    return "".join(reglas)
+
+
+def columnas(nombre):
+    """Ocho lugares vacíos, cada uno con los cinco interruptores de su clave."""
+    return "".join('<div class="col"><i></i>' + "".join(
+        f'<input type="checkbox" class="t{b}" id="k{j}{b}" aria-label="{nombre} {j}, {1 << b}"><label for="k{j}{b}"></label>'
+        for b in reversed(range(BITS))) + "</div>" for j in range(1, len(CIFRADO) + 1))

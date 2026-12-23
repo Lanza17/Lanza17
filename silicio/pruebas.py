@@ -65,6 +65,18 @@ class Verificador(unittest.TestCase):
         with self.assertRaisesRegex(Error, "no fija"):
             verificar.unica(c, "0*c + 0*s = 0")
 
+    def test_rechaza_cifrados_que_dan_pistas(self):
+        """Cambiar cualquier pieza de la cifra, o usar un solo bit de clave para dos, deja pistas."""
+        c, _ = verificar.abrir((AQUI / "cifra.zarpa").read_text("ascii"))
+        self.assertTrue(verificar.secreto(c, "k"))
+        for i in range(len(c.piezas)):
+            for signo in "&|>":
+                piezas = list(c.piezas)
+                piezas[i] = (signo, *piezas[i][1:])
+                self.assertFalse(verificar.secreto(circuito.Circuito(c.entradas, tuple(piezas), c.salidas), "k"))
+        repetida = circuito.Circuito(("k0", "m0", "m1"), (("^", 0, 1), ("^", 0, 2)), (("c0", 3), ("c1", 4)))
+        self.assertFalse(verificar.secreto(repetida, "k"))
+
     def test_rechaza_demostraciones_rotas(self):
         c, _ = verificar.abrir(SUMADOR)
         cl, _ = minimo.clausulas(3, [t for _, t in sorted(c.salida().items())], 4)

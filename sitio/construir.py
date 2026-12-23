@@ -31,6 +31,12 @@ MUESTRA = ("nativa", "entera", "cifrada")  # las promesas de sitio.zarpa que se 
 SITIO = "https://lanza17.github.io/Lanza17/"  # cambiar acá si el sitio va a otro dominio
 GIF = 1209186  # bytes de assets/ascii-hero.gif, en github.com/Lanza17/Lanza17
 ANCHO = 40  # caracteres de cada barra
+CIFRA = """\
+clave ---+
+         |
+cifra --[^]-- letra
+"""
+MUESTRAS = {"es": ("silencio", "tormenta"), "en": ("snowfall", "patience")}  # palabras falsas para probar la cifra
 PISTA = r"""
             .   :   .
 -----------/    :    \-----------
@@ -40,7 +46,7 @@ PISTA = r"""
    /                         \
  /              :              \
 """
-ROMANOS = ["I", "II", "III", "IV", "V", "VI"]
+ROMANOS = ["I", "II", "III", "IV", "V", "VI", "VII"]
 FAVICON = ("data:image/svg+xml," + quote(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#0b0906" d="M0 0h32v32H0z"/>'
     '<text x="16" y="24" text-anchor="middle" font-family="monospace" font-weight="700" font-size="24" fill="#f5a524">L</text></svg>'))
@@ -136,7 +142,7 @@ def chips(lang):
     texto, letras = re.fullmatch(r'dice "(.+)" con "(.+)"', afirma[0]).groups()
     dibujos = {n: f'<pre class="plano" aria-hidden="true" style="--c:{ancho}">{dibujo}</pre>'
                for n, (dibujo, ancho) in (("suma", vivo.plano(suma, "s")), ("frase", vivo.plano(frase, "f")))}
-    return dict(css=vivo.css_suma(suma) + vivo.css_frase(frase, letras), **dibujos, lugares="<i></i>" * len(texto),
+    return dict(css=vivo.css_suma(suma) + vivo.css_frase(frase, letras) + vivo.css_cifra(MUESTRAS[lang]), **dibujos, lugares="<i></i>" * len(texto),
                 entradas="".join(f'<input type="checkbox" id="e{i}"{" checked" if i else ""}><label for="e{i}">{e}</label>' for i, e in enumerate(suma.entradas)),
                 cuenta=" + ".join(suma.entradas),
                 cifras=dict(piezas=len(suma.piezas), menos=len(suma.piezas) - 1, piezas_f=len(frase.piezas),
@@ -168,6 +174,7 @@ def pagina(lang, t, leo, sello, cifras, codigo, chip):
     preguntas = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in t["preguntas"])
     opciones = "".join(f'<input type="radio" name="apuesta" id="a{i}"><label for="a{i}">{a}</label>'
                        for i, (a, _) in enumerate(t["apuestas"], 1))
+    claves = "".join(f'<input type="radio" name="clave" id="q{i}"{"" if i else " checked"}><label for="q{i}">{x}</label>' for i, x in enumerate(t["claves"]))
     replicas = "".join(f'<span class="r{i}">{b}</span>' for i, (_, b) in enumerate(t["apuestas"], 1))
     return ascii_puro(f"""<!DOCTYPE html>
 {retrato_en_codigo(t)}
@@ -236,6 +243,13 @@ def pagina(lang, t, leo, sello, cifras, codigo, chip):
 <div class="m dice"><p class="t">frase-{lang}.zarpa</p><i></i><p class="frase" role="img" aria-label="{t['frase_t']}">{chip['lugares']}</p>
 <div class="par2">{chip['frase']}<p>{f(t['frase_p'])}</p></div><i></i></div>
 <p class="mas"><a href="{CHIPS}">{t['silicio_link']}</a></p>
+</section>
+
+<section id="cifra" class="w">
+{cabecera(t['cifra_h'], t['cifra_p'])}
+<div class="m caja"><p class="t">cifra.zarpa</p><i></i><div class="cols">{vivo.columnas(t['cifra_letra'])}</div>
+<div class="claves">{claves}</div>
+<div class="par2"><div><p>{t['cifra_uso']}</p><p>{t['cifra_limite']}</p></div><pre class="plano" aria-hidden="true" style="--c:20">{CIFRA}</pre></div><i></i></div>
 </section>
 
 <section id="ataque" class="w">

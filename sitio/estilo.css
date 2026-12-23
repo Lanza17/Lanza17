@@ -208,4 +208,14 @@ footer{padding-block:4rem 2.5rem;text-align:center;color:#8f7f60;font-size:.875r
 .frase i{font-style:normal;pointer-events:auto}
 .frase i:hover{color:var(--gold)}
 .mas{margin-top:2.2rem}
+/* Cifra: cada columna es una letra y los cinco bits de su clave */
+.caja{container-type:inline-size}
+.cols{display:grid;grid-template-columns:repeat(8,1fr);text-align:center;padding-top:1rem}
+.col i{display:block;font-style:normal;font-size:min(5rem,11cqw);line-height:1.5;font-weight:700;color:var(--strong)}
+.col label{display:block;padding-block:.15rem;color:var(--soft);white-space:nowrap}
+.col label:hover{color:var(--gold)}
+.claves{display:flex;flex-wrap:wrap;gap:.4rem 2.4ch;margin:2rem 0}
+.claves input:checked+label{color:var(--gold)}
+.caja .par2{align-items:center}
+.caja .par2 p+p{margin-top:1.2rem;color:var(--soft)}
 @media (max-width:60rem){.banco,.par2{--k:1;grid-template-columns:minmax(0,1fr)}}
