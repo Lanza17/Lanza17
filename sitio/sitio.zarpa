@@ -15,6 +15,17 @@ pagina es
     - Despu\'es mido lo que entregan.
   intro: Soy Agust\'in Lanza, desarrollador y t\'ecnico en IT. Trabajo en remoto, desde la Patagonia, con equipos que quieren usar agentes de IA sin resignar calidad.
   cta: Escribime
+  suena_titulo: Toc\'a el leopardo. Agust\'in Lanza
+  suena_descripcion: Un leopardo hecho de texto que se mueve como agua, te sigue con los ojos y suena. La m\'usica la calcula un chip dibujado en ASCII.
+  suena_h: Toc\'a el leopardo
+  suena_p: Hac\'e clic y mov\'e el mouse. La melod\'ia la calcula un chip de 11 piezas, y vos le cambi\'as los bits. Si arrastr\'as, es un arpa. Tambi\'en suena con las teclas A a L.
+  suena_sin: Sin JavaScript el leopardo se queda quieto. El resto del sitio funciona igual.
+  suena_mudo: Silencio
+  suena_volver: Volver al chip
+  suena_pausa: Pausa
+  suena_cancion: Usar una canci\'on m\'ia
+  suena_error: No pude leer ese archivo. Prob\'a con un MP3.
+  suena_link: Tocalo y suena
   kilo_p: Despu\'es mido lo que entregan. Agust\'in Lanza, IT en la Patagonia. Esto pesa menos de 1 KB.
   kilo_mas: Sitio completo
   kilo_link: Ver este sitio en 1 KB
@@ -118,6 +129,17 @@ pagina en
     - Then I measure what they ship.
   intro: I'm Agust\'in Lanza, a developer and IT technician. I work remotely, from Patagonia, with teams that want to use AI agents without giving up quality.
   cta: Write to me
+  suena_titulo: Play the leopard. Agust\'in Lanza
+  suena_descripcion: A leopard made of text that moves like water, follows you with its eyes and makes music. The melody is worked out by a chip drawn in ASCII.
+  suena_h: Play the leopard
+  suena_p: Click and move the mouse. An 11-gate chip works out the melody, and you change its bits. Drag, and it is a harp. Keys A to L play too.
+  suena_sin: Without JavaScript the leopard stays still. The rest of the site works the same.
+  suena_mudo: Mute
+  suena_volver: Back to the chip
+  suena_pausa: Pause
+  suena_cancion: Use my own song
+  suena_error: I could not read that file. Try an MP3.
+  suena_link: Touch it and it plays
   kilo_p: Then I measure what they deliver. Agust\'in Lanza, IT in Patagonia. This page weighs under 1 KB.
   kilo_mas: Full site
   kilo_link: See this site in 1 KB

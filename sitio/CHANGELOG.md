@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.5.0, 2026-12-23
+
+- `/vivo/` y `/en/vivo/`: un leopardo de texto que se mueve como agua con el mouse, sigue con los ojos y suena. La melodía la calcula el circuito de `silicio/contador.zarpa`.
+- Es la única página con JavaScript. No pide permisos, no usa bibliotecas y no se puede conectar a ningún lado. Las demás siguen sin JavaScript.
+
 ## 1.4.0, 2026-12-23
 
 - Una versión del sitio que entra en 1 KB: `/1k/` y `/en/1k/`. Si pasa de 1.024 bytes, el sitio no compila.

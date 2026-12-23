@@ -2,6 +2,7 @@
 import unittest
 
 import construir
+import suena
 import zarpa
 
 BUENO = r"""
@@ -75,6 +76,27 @@ class Sitio(unittest.TestCase):
                 construir.armar(veneno=True)
         finally:
             zarpa.envenenar = original
+
+
+class Sonora(unittest.TestCase):
+    """La única página con JavaScript también tiene promesas, y también se atacan."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.pagina = (construir.DESTINO / "vivo/index.html").read_text("ascii")
+
+    def test_cumple(self):
+        self.assertIsNone(suena.revisar(self.pagina))
+
+    def test_ataques(self):
+        for ataque in ("navigator.mediaDevices.getUserMedia({audio:true})", "fetch('https://x.test')", "eval('1')"):
+            self.assertIsNotNone(suena.revisar(self.pagina.replace("</script>", ataque + "</script>")), ataque)
+        self.assertIsNotNone(suena.revisar(self.pagina.replace("default-src 'none'", "default-src *")))
+        self.assertIsNotNone(suena.revisar(self.pagina + " " * suena.LIMITE))
+
+    def test_la_huella_es_la_del_programa(self):
+        programa = self.pagina[self.pagina.index("<script>") + 8:self.pagina.index("</script>")]
+        self.assertIn(f"script-src {suena.huella(programa)};", self.pagina)
 
 
 if __name__ == "__main__":

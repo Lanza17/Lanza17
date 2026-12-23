@@ -18,6 +18,7 @@ import chip
 import kilo
 import leopardo
 import pelaje
+import suena
 import vivo
 import zarpa
 
@@ -204,7 +205,7 @@ def pagina(lang, t, leo, sello, cifras, codigo, chip):
 <p class="cta"><a class="boton" href="{correo}">{t['cta']}</a><a href="#caso">{t['cta2']}</a></p>
 </div>
 <figure>{arte('leo', leo[1], capas.COLUMNAS, t['retrato'])}
-<figcaption><span>{f(t['pie'])}</span><span><input type="checkbox" id="pausa"><label for="pausa">{t['pausa']}</label></span></figcaption></figure>
+<figcaption><span>{f(t['pie'])} <a href="vivo/index.html">{t['suena_link']}</a></span><span><input type="checkbox" id="pausa"><label for="pausa">{t['pausa']}</label></span></figcaption></figure>
 </div>
 <div class="pads w" aria-hidden="true"></div>
 
@@ -299,6 +300,10 @@ def armar(veneno=False):
         if len(breve) > kilo.LIMITE:
             raise zarpa.Error(0, f"la versión de 1 KB en {lang} pesa {len(breve)} bytes")
         breves[ruta.replace("index.html", "1k/index.html")] = breve
+        sonora = ascii_puro(suena.pagina(lang, t, SITIO))
+        if motivo := suena.revisar(sonora):
+            raise zarpa.Error(0, f"la página que suena en {lang} {motivo}")
+        breves[ruta.replace("index.html", "vivo/index.html")] = sonora.encode("ascii")
     if veneno:
         for ruta, datos in paginas.items():
             if "sola" in zarpa.rotas(afirmaciones, datos):
