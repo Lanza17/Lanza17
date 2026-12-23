@@ -1,14 +1,12 @@
-"""El leopardo de ascii-hero.gif como texto SVG, con animación suave y liviana.
+"""El leopardo de ascii-hero.gif como texto SVG: un byte por carácter.
 
-Cada celda de la grilla de 120x60 es un carácter real. La respiración es un
-fundido entre dos estados del retrato (tenue y brillante) que baja por franjas,
-así que hacen falta pocas animaciones y casi no hay texto repetido. El fundido
-avanza en 26 pasos: se ve continuo y el navegador redibuja mucho menos.
+La grilla de 120x60 se escribe como texto corrido, sin guardar colores ni una
+posición por letra. La luz sale del propio ASCII: un filtro mide lo tupidos que
+están los caracteres alrededor de cada uno y con eso decide su brillo.
 """
 import base64
 import html
 import zlib
-from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -16,8 +14,7 @@ import numpy as np
 COLS, ROWS, CW, CH = 120, 60, 5, 7
 RAMP = " .:-=+*#%@"
 LEVELS = 9
-BAND = 4        # filas por franja
-BREATH = 2.6    # segundos de ida; la vuelta dura lo mismo
+BREATH = 2.6    # segundos que tarda la sombra en cruzar medio retrato
 
 gx, gy = np.meshgrid(np.arange(COLS, dtype=float), np.arange(ROWS, dtype=float))
 _raw = zlib.decompress(base64.b85decode((Path(__file__).parent / "retrato.b85").read_text().strip()))
@@ -43,60 +40,54 @@ def state(gain):
     return np.where(FG, glyph, 0), level
 
 
-def chars(cells):
-    """Un <text> por nivel de brillo; cada carácter lleva su x y su y."""
-    levels = defaultdict(list)
-    for y, x, g, lv in cells:
-        if g:
-            levels[lv].append((y, x, g))
-    return "".join(
-        '<text class="l{}" x="{}" y="{}">{}</text>'.format(
-            lv, " ".join(str(x * CW) for _, x, _ in c), " ".join(str(y * CH + 6) for y, _, _ in c),
-            html.escape("".join(RAMP[g] for _, _, g in c)))
-        for lv, c in sorted(levels.items(), key=lambda item: str(item[0])))
+# Cuánta luz recibe un carácter según lo tupidos que están sus vecinos. Ajustada contra
+# el retrato de nueve capas de brillo: a escala de un carácter coinciden en r = 0,99.
+CURVA = ".19 .25 .58 .77 .93 .97 .97 .97 .97 .97 .97"
+LUZ = ('<filter id="z"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2"/><feComponentTransfer>'
+       f'<feFuncA type="table" tableValues="{CURVA}"/></feComponentTransfer><feComposite in="SourceGraphic" operator="in"/></filter>')
 
 
-def body():
-    (g0, l0), (g1, l1) = state(0.88), state(1.10)
-    still, eyes, low, high = [], [], defaultdict(list), defaultdict(list)
-    for y, x in np.argwhere(FG):
-        dim, lit = (y, x, g0[y, x], l0[y, x]), (y, x, g1[y, x], l1[y, x])
-        if EYES[y, x]:
-            eyes.append((y, x, g1[y, x], "e" if IRIS[y, x] else l1[y, x]))
-        elif dim == lit:
-            still.append(dim)
-        else:
-            low[y // BAND].append(dim)
-            high[y // BAND].append(lit)
-    out = ['<g class="leo" font-size="8">', chars(still)]
-    for band in sorted(low):
-        delay = f'style="animation-delay:{band * 0.17 - 2 * BREATH:.2f}s"'
-        out.append(f'<g class="lo" {delay}>{chars(low[band])}</g><g class="hi" {delay}>{chars(high[band])}</g>')
-    out.append(f'<g class="blink">{chars(eyes)}</g></g>')
-    return "\n".join(out)
+def renglones(filas, cw=CW, ch=CH, base=6):
+    """Texto corrido: un byte por carácter y una sola posición por renglón."""
+    out = []
+    for y, fila in enumerate(filas):
+        t = fila.strip()
+        if t:
+            x, largo = (len(fila) - len(fila.lstrip())) * cw, f' textLength="{len(t) * cw:g}"' if len(t) > 1 else ""
+            out.append(f'<text x="{x:g}" y="{y * ch + base:g}"{largo}>{html.escape(t, quote=False)}</text>')
+    return "".join(out)
+
+
+def dibujar(glyph, mask):
+    return renglones("".join(RAMP[g] if m else " " for g, m in zip(*fila)) for fila in zip(glyph, mask))
+
+
+def body(fondo="#000"):
+    glyph, _ = state(1.10)
+    return (f'<defs>{LUZ}<linearGradient id="o" x2="0" y2="1"><stop stop-color="{fondo}" stop-opacity="0"/><stop offset=".5" stop-color="{fondo}" stop-opacity=".45"/>'
+            f'<stop offset="1" stop-color="{fondo}" stop-opacity="0"/></linearGradient></defs><g class="leo">'
+            f'<g filter="url(#z)">{dibujar(glyph, ~EYES)}</g><rect class="ola" y="-240" width="{COLS * CW}" height="240" fill="url(#o)"/>'
+            f'<g class="blink"><g filter="url(#z)">{dibujar(glyph, EYES & ~IRIS)}</g><g class="le">{dibujar(glyph, IRIS)}</g></g></g>')
+
+
+LETRA = ("text{white-space:pre}.leo{font:700 8px Consolas,'DejaVu Sans Mono',Menlo,'Liberation Mono',monospace}")
 
 
 def css():
-    rules = []
-    for i in range(LEVELS):
-        v = min(255, 310 * (i / (LEVELS - 1)) ** 1.3)
-        bold = ";font-weight:700" if i >= 5 else ""
-        rules.append(f".l{i}{{fill:rgb({v * .95:.0f},{v * .99:.0f},{v:.0f}){bold}}}")
-    return "".join(rules) + (
-        ".le{fill:#22d3ee;font-weight:700}.crt{fill:#000}"
-        ".leo{font-family:Consolas,'DejaVu Sans Mono',Menlo,'Liberation Mono',monospace}"
-        "@keyframes fade{from{opacity:0}to{opacity:1}}"
-        f".hi{{opacity:0;animation:fade {BREATH}s steps(26) infinite alternate}}"
-        f".lo{{animation:fade {BREATH}s steps(26) infinite alternate-reverse}}"
+    return LETRA + (
+        ".leo{fill:#f0faff}.le{fill:#4ade80}"
+        # Una sombra baja por el retrato: una sola pieza en movimiento para todo el pelaje.
+        f"@keyframes ola{{0%{{opacity:1}}to{{opacity:1;transform:translateY({ROWS * CH + 240}px)}}}}"
+        f".ola{{opacity:0;animation:ola {2 * BREATH}s steps(52) 5}}"
         "@keyframes blink{0%,93%,100%{opacity:1}95.5%,96.5%{opacity:.08}}"
-        ".blink{animation:blink 6.5s ease-in-out infinite}")
+        ".blink{animation:blink 6.5s steps(5) 4}")
 
 
 def standalone():
     w, h = COLS * CW, ROWS * CH
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" '
             f'aria-label="Leopardo de las nieves en ASCII"><style>{css()}{REDUCED}</style>'
-            f'<rect width="{w}" height="{h}" class="crt"/>{body()}</svg>')
+            f'<rect width="{w}" height="{h}"/>{body()}</svg>')
 
 
 REDUCED = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
