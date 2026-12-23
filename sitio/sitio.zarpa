@@ -1,0 +1,215 @@
+; El sitio entero, escrito en Zarpa. Se compila con: python construir.py
+
+pagina es
+  titulo: Agust\'in Lanza. Dirijo agentes de IA y mido lo que entregan
+  descripcion: Desarrollador y t\'ecnico en IT en la Patagonia. Dirijo agentes de IA, mido el resultado y publico el c\'odigo. Abierto a trabajo remoto.
+  saltar: Ir al contenido
+  menu:
+    - caso | Caso
+    - metodo | M\'etodo
+    - preguntas | Preguntas
+    - contacto | Contacto
+  h1:
+    - Dirijo agentes de IA.
+    - Despu\'es mido lo que entregan.
+  intro: Soy Agust\'in Lanza, desarrollador y t\'ecnico en IT. Trabajo en remoto, desde la Patagonia, con equipos que quieren usar agentes de IA sin resignar calidad.
+  cta: Escribime
+  cta2: Ver un caso completo
+  retrato: Leopardo de las nieves dibujado con caracteres de texto
+  pie: No es un video. Si lo dej\'as solo, se duerme.
+  pausa: Pausar animaci\'on
+  caso_h: \?Cu\'anto pesa este leopardo?
+  caso_p: Es el retrato con el que abr\'ia mi perfil de GitHub. Lo rehice dirigiendo agentes de IA. Antes de seguir, apost\'a.
+  apuestas:
+    - M\'as de 1.000 KB | Eso pesaba el original.
+    - Unos 300 KB | Bastante menos.
+    - Menos de 50 KB | Buen ojo.
+  respuesta: Pesa {leo} KB. El original era un GIF de {gif} KB: {veces} veces m\'as, para el mismo retrato.
+  barras_t: Peso del archivo
+  barras:
+    - GIF original
+    - SVG del perfil
+    - HTML de esta p\'agina
+  decisiones:
+    - Rechac\'e la primera soluci\'on | Un dibujo simplificado era el camino corto, pero perd\'ia definici\'on. Si el resultado se ve peor, no es una mejora.
+    - Guard\'e dos estados, no cada cuadro | El retrato tiene 120 columnas por 60 filas. El c\'odigo funde un estado tenue con uno brillante, fila por fila, y eso parece una respiraci\'on.
+    - Lo prob\'e con casi todo apagado | Sin JavaScript y sin SVG, el leopardo de esta p\'agina sigue respirando. Es texto y CSS.
+  caso_link: Leer el c\'odigo del SVG
+  metodo_h: Primero el n\'umero, despu\'es el agente
+  metodo_p: Un agente puede entregar mucho en poco tiempo. Mi trabajo es que eso sirva, y poder demostrarlo.
+  metodo_t: M\'etodo
+  recibis: Te queda
+  pasos:
+    - Defino | Acordamos qu\'e tiene que mejorar y con qu\'e n\'umero lo vamos a saber. | Un objetivo escrito y la medici\'on inicial
+    - Dirijo | Reparto el trabajo entre agentes y reviso cada entrega. Lo que no cumple se corrige o se descarta. | C\'odigo revisado, sin cajas negras
+    - Mido | Repito la misma prueba en las mismas condiciones, antes y despu\'es. | La comparaci\'on, para que la repitas
+    - Publico | Entrego el resultado con sus l\'imites, incluido lo que no mejor\'o. | El c\'odigo y una nota clara de qu\'e falta
+  preguntas_h: Tres preguntas antes de confiar en un agente
+  preguntas_p: Llev\'atelas: sirven con cualquier equipo.
+  preguntas:
+    - \?Qu\'e n\'umero tiene que moverse? | Si nadie lo sabe antes de empezar, al final decide la opini\'on de alguien.
+    - \?Qui\'en puede decir que no? | Un agente siempre entrega algo. Hace falta una persona que pueda rechazarlo.
+    - \?C\'omo se vuelve atr\'as? | Se decide antes de publicar, cuando todav\'ia nadie est\'a apurado.
+  juego_t: Meta Racing
+  juego_h: Tambi\'en hago un juego de carreras en VR
+  juego_p: Est\'a en desarrollo y todav\'ia no hay una versi\'on p\'ublica. Cuando se pueda jugar, el enlace va a estar ac\'a.
+  medida_t: Esta p\'agina
+  medida:
+    - Peso | {peso} KB
+    - Comprimida | {peso_gz} KB
+    - Archivos | 1
+    - JavaScript | 0
+    - C\'odigo fuente | ASCII puro
+    - Ataques que detecta | {ataques}
+    - Animaci\'on en reposo | 0
+  medida_p: El compilador mide la p\'agina y escribe estas cifras. Mov\'e el mouse por el fondo: abajo del pelaje hay un chip.
+  contacto_h: \?Cu\'al te qued\'o sin respuesta?
+  contacto_p: Ese suele ser un buen lugar para empezar. Con dos l\'ineas alcanza.
+  asunto: Una pregunta sin respuesta
+  datos:
+    - Lugar | Patagonia, Argentina
+    - Hora | UTC-3
+    - Modalidad | Remoto, todo el mundo
+    - Idioma | Espa\~nol
+  sello: Grabado en ASCII: una serpiente que se muerde la cola alrededor de un tri\'angulo y un sol
+  oculto: medilo
+  codigo: Miraste el codigo antes de creerme. Yo hubiera hecho lo mismo.
+  og:
+    - Dirijo agentes de IA.
+    - Despu\'es mido
+    - lo que entregan.
+  ataque_h: Esta p\'agina se ataca a s\'i misma
+  ataque_p: La escrib\'i en Zarpa, un lenguaje chico hecho para este sitio. Si una promesa no tiene un ataque que la rompa, no compila.
+  otro: English
+  limite_t: Qu\'e no dice el gr\'afico
+  limite_p: Compara archivos en disco. Comprimidos para viajar por la red, el SVG baja a {svg_gz} KB y el HTML a {leo_gz} KB. El GIF casi no baja.
+
+pagina en
+  titulo: Agust\'in Lanza. I direct AI agents and measure what they ship
+  descripcion: Developer and IT technician in Patagonia. I direct AI agents, measure the result and publish the code. Open to remote work.
+  saltar: Skip to content
+  menu:
+    - caso | Case
+    - metodo | Method
+    - preguntas | Questions
+    - contacto | Contact
+  h1:
+    - I direct AI agents.
+    - Then I measure what they ship.
+  intro: I'm Agust\'in Lanza, a developer and IT technician. I work remotely, from Patagonia, with teams that want to use AI agents without giving up quality.
+  cta: Write to me
+  cta2: See a full case
+  retrato: Snow leopard drawn with text characters
+  pie: This is not a video. Leave it alone and it falls asleep.
+  pausa: Pause animation
+  caso_h: How much does this leopard weigh?
+  caso_p: It is the portrait my GitHub profile used to open with. I rebuilt it by directing AI agents. Before you read on, take a guess.
+  apuestas:
+    - Over 1,000 KB | That was the original.
+    - About 300 KB | Quite a bit less.
+    - Under 50 KB | Good eye.
+  respuesta: It weighs {leo} KB. The original was a {gif} KB GIF: {veces} times more, for the same portrait.
+  barras_t: File size
+  barras:
+    - Original GIF
+    - Profile SVG
+    - HTML on this page
+  decisiones:
+    - I rejected the first solution | A simplified drawing was the shortcut, but it lost detail. If the result looks worse, it isn't an improvement.
+    - I stored two states, not every frame | The portrait is 120 columns by 60 rows. The code fades a dim state into a bright one, row by row, and that reads as breathing.
+    - I tested it with almost everything off | With no JavaScript and no SVG, the leopard on this page still breathes. It is text and CSS.
+  caso_link: Read the SVG code
+  metodo_h: First the number, then the agent
+  metodo_p: An agent can ship a lot in very little time. My job is to make that useful, and to be able to prove it.
+  metodo_t: Method
+  recibis: You keep
+  pasos:
+    - Define | We agree on what has to improve and which number will tell us it did. | A written goal and the starting measurement
+    - Direct | I split the work between agents and review everything they ship. What falls short is fixed or dropped. | Reviewed code, no black boxes
+    - Measure | I run the same test under the same conditions, before and after. | The comparison, so you can repeat it
+    - Publish | I hand over the result with its limits, including what did not improve. | The code and a clear note on what is missing
+  preguntas_h: Three questions before you trust an agent
+  preguntas_p: Take them with you: they work with any team.
+  preguntas:
+    - Which number has to move? | If nobody knows before the start, someone's opinion decides at the end.
+    - Who can say no? | An agent always ships something. You need a person who can turn it down.
+    - How do you roll it back? | Decide before you publish, while nobody is in a hurry.
+  juego_t: Meta Racing
+  juego_h: I'm also making a VR racing game
+  juego_p: It is in development and there is no public version yet. When you can play it, the link will be here.
+  medida_t: This page
+  medida:
+    - Weight | {peso} KB
+    - Compressed | {peso_gz} KB
+    - Files | 1
+    - JavaScript | 0
+    - Source code | Pure ASCII
+    - Attacks it catches | {ataques}
+    - Animation at rest | 0
+  medida_p: The compiler measures the page and writes these figures. Move the mouse over the background: there is a chip under the fur.
+  contacto_h: Which one had no answer?
+  contacto_p: That is usually a good place to start. Two lines are enough.
+  asunto: A question with no answer
+  datos:
+    - Place | Patagonia, Argentina
+    - Time | UTC-3
+    - Work | Remote, worldwide
+  sello: ASCII engraving: a serpent biting its tail around a triangle and a sun
+  oculto: measure it
+  codigo: You read the source before believing me. I would have done the same.
+  og:
+    - I direct AI agents.
+    - Then I measure
+    - what they ship.
+  ataque_h: This page attacks itself
+  ataque_p: I wrote it in Zarpa, a small language made for this site. If a promise has no attack that breaks it, it does not compile.
+  otro: Espa\~nol
+  limite_t: What the chart leaves out
+  limite_p: It compares files on disk. Compressed for the network, the SVG drops to {svg_gz} KB and the HTML to {leo_gz} KB. The GIF barely shrinks.
+
+; Promesas y ataques. Una promesa sin ataque no compila.
+
+afirma sola no carga nada mas
+  prohibe-etiqueta script img iframe video audio source object embed svg
+  prohibe-atributo on
+  prohibe-texto "url(" "@import" "rel=\"stylesheet\"" "rel=\"preload\""
+ataca sola cambia "</main>" por "<script>1</script></main>"
+ataca sola cambia "<main " por "<main onclick=1 "
+ataca sola cambia "</main>" por "<img src=//ejemplo.com/p.gif></main>"
+ataca sola cambia "</style>" por "b{background:url(//ejemplo.com)}</style>"
+ataca sola cambia "</head>" por "<link rel=\"stylesheet\" href=//ejemplo.com></head>"
+
+afirma cerrada la politica del HTML bloquea todo lo externo
+  exige-texto "content=\"default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'\""
+ataca cerrada cambia "default-src 'none'" por "default-src *"
+ataca cerrada cambia "default-src 'none';" por "default-src 'none'; script-src *;"
+
+afirma nativa el codigo fuente es ASCII puro
+  exige-ascii
+ataca nativa cambia "&#241;" por "\~n"
+
+afirma honesta dice su peso real
+  exige-peso-real
+ataca honesta cambia " KB</dd>" por "0 KB</dd>"
+
+afirma liviana pesa menos de 32 KB comprimida
+  limita-comprimida 32000
+ataca liviana ruido 40000
+
+afirma entera los enlaces internos existen
+  exige-anclas
+ataca entera cambia "href=\"#caso\"" por "href=\"#nada\""
+
+afirma cifrada no hay enlaces sin cifrar
+  prohibe-texto "href=\"http:"
+ataca cifrada cambia "href=\"https://x.com" por "href=\"http://x.com"
+
+afirma tranquila las animaciones terminan solas y respetan a quien las desactiva
+  prohibe-texto "infinite"
+  exige-texto "prefers-reduced-motion:reduce"
+ataca tranquila cambia "</style>" por "b{animation:ver 1s infinite}</style>"
+ataca tranquila cambia "prefers-reduced-motion:reduce" por "width:0"
+
+afirma completa no quedan datos sin completar
+  prohibe-texto "{peso" "{leo}" "{gif}" "{veces}" "{ataques}"
+ataca completa cambia "</main>" por "{peso} KB</main>"

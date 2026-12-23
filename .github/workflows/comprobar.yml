@@ -1,0 +1,40 @@
+name: comprobar
+
+on:
+  push:
+    branches: [main]
+    paths: ["sitio/**", ".github/workflows/comprobar.yml"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  sitio:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: sitio
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      # Fijadas por commit: una etiqueta se puede mover, un commit no.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Dependencias fijadas
+        run: 'python -m pip install --only-binary=:all: -r requirements.txt'
+      - name: Compila, resiste los ataques y coincide con docs/ byte por byte
+        run: python construir.py --comprobar
+      - name: El lenguaje rechaza los programas malos
+        run: python pruebas.py
+      - name: Los archivos coinciden con SHA256SUMS
+        run: python lanzar.py --comprobar

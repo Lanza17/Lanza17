@@ -1,0 +1,295 @@
+"""Compila sitio.zarpa y arma el sitio en docs/. Si un ataque no rompe su promesa, no escribe nada.
+
+  python construir.py              arma el sitio
+  python construir.py --comprobar  lo arma en memoria y falla si docs/ no es idéntico
+
+Mide lo que construye y escribe esas cifras en la página, así el texto nunca
+dice un número que nadie comprobó.
+"""
+import gzip
+import html
+import re
+import sys
+from pathlib import Path
+from urllib.parse import quote
+
+import capas
+import chip
+import leopardo
+import pelaje
+import zarpa
+
+RAIZ = Path(__file__).resolve().parent
+DESTINO = RAIZ / "docs"
+CORREO = "agus.lanza.tae@gmail.com"
+GITHUB = "https://github.com/Lanza17"
+CODIGO = "https://github.com/Lanza17/Lanza17/blob/main/scripts/leopardo.py"
+X = "https://x.com/Lanza1717"
+MUESTRA = ("nativa", "entera", "cifrada")  # las promesas de sitio.zarpa que se muestran en la página
+SITIO = "https://lanza17.github.io/Lanza17/"  # cambiar acá si el sitio va a otro dominio
+GIF = 1209186  # bytes de assets/ascii-hero.gif, en github.com/Lanza17/Lanza17
+ANCHO = 40  # caracteres de cada barra
+PISTA = r"""
+            .   :   .
+-----------/    :    \-----------
+         /             \
+       /        :        \
+     /          :          \
+   /                         \
+ /              :              \
+"""
+ROMANOS = ["I", "II", "III", "IV", "V"]
+FAVICON = ("data:image/svg+xml," + quote(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#0b0906" d="M0 0h32v32H0z"/>'
+    '<text x="16" y="24" text-anchor="middle" font-family="monospace" font-weight="700" font-size="24" fill="#f5a524">L</text></svg>'))
+
+
+def kb(datos):
+    return round(len(datos) / 1000)
+
+
+def comprimir(texto):
+    return gzip.compress(texto.encode(), 6, mtime=0)
+
+
+def colores():
+    """Los mismos nueve grises del retrato original, más el celeste de los ojos y el dorado."""
+    reglas = []
+    for i in range(leopardo.LEVELS):
+        v = min(255, 310 * (i / (leopardo.LEVELS - 1)) ** 1.3)
+        reglas.append(f".arte .l{i}{{color:rgb({v * .95:.0f},{v * .99:.0f},{v:.0f}){';font-weight:700' if i >= 5 else ''}}}")
+    return "".join(reglas) + ".arte .le{color:#22d3ee;font-weight:700}.arte .lg{color:var(--gold);font-weight:700}"
+
+
+def css():
+    texto = re.sub(r"/\*.*?\*/", "", (RAIZ / "estilo.css").read_text(encoding="utf-8"), flags=re.S)
+    return re.sub(r"\n\s*", "", texto) + colores()
+
+
+CELDAS_X, CELDAS_Y = 16, 9
+
+
+def fondo():
+    """La grilla que detecta el mouse, el pelaje y la lente que deja ver el chip."""
+    celdas = ("<u>" + "<b></b>" * CELDAS_X + "</u>") * CELDAS_Y
+    piel = "<p><i></i><i></i><i></i><i></i></p>" * 3
+    return (f'<div class="fondo" aria-hidden="true"><div class="celdas">{celdas}</div>'
+            f'<div class="piel">{piel}</div><div class="lente"><div class="piel chip">{piel}</div></div></div>')
+
+
+def css_fondo(oculto):
+    x = "".join(f".celdas:has(b:nth-child({i + 1}):hover)~.lente{{--x:{(i + .5) / CELDAS_X * 100:.4g}vw}}" for i in range(CELDAS_X))
+    y = "".join(f".celdas:has(u:nth-child({i + 1}):hover)~.lente{{--y:{(i + .5) / CELDAS_Y * 100:.4g}vh}}" for i in range(CELDAS_Y))
+    lineas = (f'--raya:"{"-" * 200}";--esquina:"+{"-" * 200}";--lado:"|{chr(92)}A|' + f"{chr(92)}A|" * 58 + '";'
+              f'--pads:"{"|| " * 90}";--laser:"{"-=+*#%@%#*+=" * 14}"')
+    return f":root{{--piel:{pelaje.css()};--chip:{chip.css(oculto)};{lineas}}}{x}{y}"
+
+
+def ascii_puro(texto):
+    """Tildes y signos pasan a entidades: el archivo queda en ASCII y se lee igual."""
+    return texto.encode("ascii", "xmlcharrefreplace").decode()
+
+
+def retrato_en_codigo(t):
+    """El leopardo como texto plano, para quien abra el código fuente."""
+    glifos, _ = leopardo.state(1.1)
+    filas = ["".join(leopardo.RAMP[g] for g in f).rstrip() for f in glifos[:, capas.IZQUIERDA:]]
+    return "<!--\n" + "\n".join(filas).strip("\n") + f"\n\n{t['codigo']}\n{CORREO}\n-->"
+
+
+def arte(contenido, columnas, etiqueta):
+    return (f'<div class="arte" role="img" aria-label="{html.escape(etiqueta)}">'
+            f'<pre aria-hidden="true" style="--c:{columnas}">{contenido}</pre></div>')
+
+
+def muestra(fuente):
+    """Un pedazo real de sitio.zarpa, sin retocar."""
+    lineas = fuente.split("\n")
+    trozos = []
+    for nombre in MUESTRA:
+        trozos.append("\n".join(x for x in lineas if x.startswith((f"afirma {nombre} ", f"ataca {nombre} "))
+                                or (x.startswith("  ") and lineas[lineas.index(x) - 1].startswith(f"afirma {nombre} "))))
+    texto = html.escape("\n\n".join(trozos))
+    return '<pre class="codigo">' + re.sub(r"^(afirma|ataca)", r"<b>\1</b>", texto, flags=re.M) + "</pre>"
+
+
+def marco(titulo, contenido, etiqueta="p"):
+    return f'<div class="m"><{etiqueta} class="t">{titulo}</{etiqueta}><i></i>{contenido}<i></i></div>'
+
+
+def barra(nombre, bytes_, numero):
+    llenos = max(1, round(bytes_ / GIF * ANCHO))
+    return (f'<li><p><span>{nombre}</span><strong>{numero(round(bytes_ / 1000))} KB</strong></p>'
+            f'<span class="b" aria-hidden="true">[<span>{"#" * llenos}</span>{"." * (ANCHO - llenos)}]</span></li>')
+
+
+def lista(pares):
+    return "<dl>" + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in pares) + "</dl>"
+
+
+def pagina(lang, t, leo, sello, cifras, codigo):
+    es = lang == "es"
+
+    def numero(n):
+        return f"{n:,}".replace(",", "." if es else ",")
+
+    def f(texto):
+        return texto.format(**{k: numero(v) if isinstance(v, int) else v for k, v in cifras.items()})
+
+    seccion = iter(ROMANOS)
+
+    def cabecera(titulo, texto=""):
+        return (f'<div class="cab"><h2><span aria-hidden="true">{next(seccion)}</span>{f(titulo)}</h2>'
+                + (f"<p>{texto}</p>" if texto else "") + "</div>")
+
+    propia = SITIO if es else SITIO + "en/"
+    correo = f"mailto:{CORREO}?subject={quote(html.unescape(t['asunto']))}"
+    menu = "".join(f'<a href="#{a}">{b}</a>' for a, b in t["menu"])
+    barras = "".join(barra(n, b, numero) for n, b in zip(t["barras"], (GIF, cifras["svg_b"], cifras["leo_b"])))
+    decisiones = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in t["decisiones"])
+    pasos = "".join(f'<li><span>{i}</span><h3>{a}</h3><p>{b}</p><p><small>{t["recibis"]}</small>{c}</p></li>'
+                    for i, (a, b, c) in enumerate(t["pasos"], 1))
+    preguntas = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in t["preguntas"])
+    opciones = "".join(f'<input type="radio" name="apuesta" id="a{i}"><label for="a{i}">{a}</label>'
+                       for i, (a, _) in enumerate(t["apuestas"], 1))
+    replicas = "".join(f'<span class="r{i}">{b}</span>' for i, (_, b) in enumerate(t["apuestas"], 1))
+    return ascii_puro(f"""<!DOCTYPE html>
+{retrato_en_codigo(t)}
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{t['titulo']}</title>
+<meta name="description" content="{t['descripcion']}">
+<meta name="author" content="Agustín Lanza">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0906">
+<link rel="canonical" href="{propia}">
+<link rel="alternate" hreflang="es" href="{SITIO}">
+<link rel="alternate" hreflang="en" href="{SITIO}en/">
+<link rel="icon" href="{FAVICON}">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{t['titulo']}">
+<meta property="og:description" content="{t['descripcion']}">
+<meta property="og:url" content="{propia}">
+<meta property="og:image" content="{SITIO}tarjeta-{lang}.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>{css()}{css_fondo(t['oculto'])}</style>
+</head>
+<body>
+{fondo()}
+<a class="salto" href="#inicio">{t['saltar']}</a>
+<header class="top w"><a href="#inicio">LANZA17</a><nav>{menu}</nav><a href="{'en/index.html' if es else '../index.html'}" hreflang="{'en' if es else 'es'}" lang="{'en' if es else 'es'}">{t['otro']}</a></header>
+<main id="inicio">
+<div class="hero w">
+<div>
+<h1>{" ".join(f"<span>{x}</span>" for x in t['h1'])}</h1>
+<p class="intro">{t['intro']}</p>
+<p class="cta"><a class="boton" href="{correo}">{t['cta']}</a><a href="#caso">{t['cta2']}</a></p>
+</div>
+<figure>{arte(leo, capas.COLUMNAS, t['retrato'])}
+<figcaption><span>{f(t['pie'])}</span><span><input type="checkbox" id="pausa"><label for="pausa">{t['pausa']}</label></span></figcaption></figure>
+</div>
+<div class="pads w" aria-hidden="true"></div>
+
+<section id="caso" class="w">
+{cabecera(t['caso_h'], t['caso_p'])}
+<div class="dos">
+<div class="apuesta">{opciones}
+<div class="rta"><p>{replicas} {f(t['respuesta'])}</p>
+{marco(t['barras_t'], f'<ul class="barras">{barras}</ul>')}
+<p class="nota"><strong>{t['limite_t']}</strong>{f(t['limite_p'])}</p></div></div>
+<div><ul class="dec">{decisiones}</ul><p style="margin-top:2.2rem"><a href="{CODIGO}">{t['caso_link']}</a></p></div>
+</div>
+</section>
+
+<section id="metodo" class="w">
+{cabecera(t['metodo_h'], t['metodo_p'])}
+{marco(t['metodo_t'], f'<ol class="pasos">{pasos}</ol>')}
+</section>
+
+<section id="preguntas" class="w">
+{cabecera(t['preguntas_h'], t['preguntas_p'])}
+<ul class="ayuda">{preguntas}</ul>
+</section>
+
+<section id="ataque" class="w">
+{cabecera(t['ataque_h'], t['ataque_p'])}
+<div class="dos par">
+{marco('sitio.zarpa', codigo)}
+{marco(t['medida_t'], f"{lista((a, f(b)) for a, b in t['medida'])}<p>{t['medida_p']}</p>")}
+</div>
+<div class="m juego"><p class="t">{t['juego_t']}</p><i></i><div class="ancho"><div><h2>{t['juego_h']}</h2><p>{t['juego_p']}</p></div><pre class="pista" aria-hidden="true">{PISTA}</pre></div><i></i></div>
+</section>
+
+<section id="contacto" class="w">
+<div class="fin">
+<div><p class="num" aria-hidden="true">{next(seccion)}</p><h2>{t['contacto_h']}</h2><p>{t['contacto_p']}</p>
+<a class="correo" href="{correo}">{CORREO}</a>
+<p class="redes"><a rel="me" href="{GITHUB}">GitHub</a><a rel="me" href="{X}">X</a></p>
+{lista(t['datos'])}</div>
+{arte(sello, capas.sello.COLS, t['sello'])}
+</div>
+</section>
+</main>
+<div class="pads w" aria-hidden="true"></div>
+<footer class="w">azoth gemini orpimentum rubedo antimonium</footer>
+</body>
+</html>
+""")
+
+
+def armar(veneno=False):
+    """Compila el programa. Devuelve las páginas como {ruta: bytes} y las cifras medidas."""
+    fuente = (RAIZ / "sitio.zarpa").read_bytes().decode("utf-8").replace("\r\n", "\n")
+    textos, afirmaciones, ataques = zarpa.leer(fuente)
+    leo, visibles = capas.leopardo_html()
+    sello = capas.sello_html()
+    svg = leopardo.standalone()
+    base = dict(chars=visibles, svg_b=len(svg.encode()), leo_b=len(leo.encode()), veces=GIF // len(leo.encode()),
+                leo=kb(leo.encode()), gif=round(GIF / 1000), svg_gz=kb(comprimir(svg)), leo_gz=kb(comprimir(leo)),
+                ataques=len(ataques))
+    if base["leo"] >= 50:
+        raise zarpa.Error(0, "la apuesta dice que el leopardo pesa menos de 50 KB")
+    paginas, medidas = {}, {}
+    for lang, t in textos.items():
+        ruta = "index.html" if lang == "es" else f"{lang}/index.html"
+        cifras = dict(base, peso=0, peso_gz=0)
+        while True:  # la página contiene su propio peso: se repite hasta que coincide
+            texto = pagina(lang, zarpa.envenenar(t) if veneno else t, leo, sello, cifras, muestra(fuente))
+            medido = dict(cifras, peso=kb(texto.encode()), peso_gz=kb(comprimir(texto)))
+            if medido == cifras:
+                break
+            cifras = medido
+        paginas[ruta], medidas[ruta] = texto.encode("ascii"), cifras
+    if veneno:
+        for ruta, datos in paginas.items():
+            if "sola" in zarpa.rotas(afirmaciones, datos):
+                raise zarpa.Error(0, f"un texto hostil llega como HTML a {ruta}")
+    else:
+        zarpa.atacar(afirmaciones, ataques, paginas)
+    return paginas, medidas
+
+
+def main():
+    try:
+        paginas, medidas = armar()
+        armar(veneno=True)
+    except zarpa.Error as e:
+        sys.exit(f"No compila. {e}")
+    if "--comprobar" in sys.argv[1:]:
+        distintas = [r for r, b in paginas.items() if not (DESTINO / r).exists() or (DESTINO / r).read_bytes() != b]
+        if distintas:
+            sys.exit(f"docs/ no coincide con el código: {', '.join(distintas)}. Corré python construir.py")
+        print("docs/ es idéntico, byte por byte, a lo que arma el código.")
+        return
+    for ruta, datos in paginas.items():
+        (DESTINO / ruta).parent.mkdir(parents=True, exist_ok=True)
+        (DESTINO / ruta).write_bytes(datos)
+        print(ruta, medidas[ruta])
+    (DESTINO / ".nojekyll").touch()
+
+
+if __name__ == "__main__":
+    main()

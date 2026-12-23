@@ -1,0 +1,81 @@
+"""Ataca al lenguaje: programas que Zarpa tiene que rechazar. Uso: python pruebas.py"""
+import unittest
+
+import construir
+import zarpa
+
+BUENO = r"""
+pagina es
+  titulo: Dise\~no
+  lista:
+    - uno | dos
+afirma nativa es ASCII
+  exige-ascii
+ataca nativa cambia "<p>" por "\~n"
+"""
+
+
+def compilar(programa, pagina=b"<p>hola</p>"):
+    _, afirmaciones, ataques = zarpa.leer(programa)
+    zarpa.atacar(afirmaciones, ataques, {"p.html": pagina})
+
+
+class Lenguaje(unittest.TestCase):
+    def rechaza(self, programa, motivo, **extra):
+        with self.assertRaisesRegex(zarpa.Error, motivo):
+            compilar(programa, **extra)
+
+    def test_un_programa_correcto_compila(self):
+        compilar(BUENO)
+        self.assertEqual(zarpa.leer(BUENO)[0]["es"], {"titulo": "Diseño", "lista": [("uno", "dos")]})
+
+    def test_promesa_sin_ataque(self):
+        self.rechaza(BUENO[:BUENO.index("ataca")], "nadie ataca")
+
+    def test_ataque_que_no_rompe_nada(self):
+        self.rechaza(BUENO.replace(r'por "\~n"', 'por "<b>"'), "no rompe nativa")
+
+    def test_ataque_a_algo_que_no_esta(self):
+        self.rechaza(BUENO.replace('cambia "<p>"', 'cambia "<h9>"'), "no encontre")
+
+    def test_ataque_a_una_promesa_inexistente(self):
+        self.rechaza(BUENO + 'ataca otra cambia "a" por "b"', "nadie afirma")
+
+    def test_pagina_que_no_cumple(self):
+        self.rechaza(BUENO, "no cumple nativa", pagina="<p>ñ</p>".encode())
+
+    def test_promesa_vacia(self):
+        self.rechaza(BUENO.replace("  exige-ascii\n", ""), "ninguna regla")
+
+    def test_caracter_fuera_de_ascii(self):
+        self.rechaza(BUENO.replace("uno", "ñ"), "linea 5: hay un caracter fuera de ASCII")
+
+    def test_ordenes_y_reglas_desconocidas(self):
+        self.rechaza(BUENO + "borra todo", "no conozco la orden borra")
+        self.rechaza(BUENO.replace("exige-ascii", "exige-magia"), "no conozco la regla")
+        self.rechaza(BUENO.replace(r"\~n" + "o", r"\qo"), "no conozco la letra")
+
+    def test_paginas_con_claves_distintas(self):
+        self.rechaza(BUENO + "pagina en\n  titulo: a\n", "mismas claves: lista")
+
+    def test_el_html_en_un_texto_sale_escapado(self):
+        paginas, _, _ = zarpa.leer("pagina es\n  a: <script>1</script>\n")
+        self.assertEqual(paginas["es"]["a"], "&lt;script&gt;1&lt;/script&gt;")
+
+
+class Sitio(unittest.TestCase):
+    def test_texto_hostil_en_todos_los_campos(self):
+        construir.armar(veneno=True)
+
+    def test_la_prueba_de_veneno_detecta_un_texto_sin_escapar(self):
+        original = zarpa.envenenar
+        zarpa.envenenar = lambda p: dict(p, intro=zarpa.VENENO)
+        try:
+            with self.assertRaisesRegex(zarpa.Error, "llega como HTML"):
+                construir.armar(veneno=True)
+        finally:
+            zarpa.envenenar = original
+
+
+if __name__ == "__main__":
+    unittest.main()
