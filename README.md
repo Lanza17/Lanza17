@@ -4,14 +4,14 @@
       <source media="(max-width: 640px) and (scripting: enabled)" srcset=".github/assets/hero-en-mobile.svg">
       <source media="(max-width: 640px)" srcset=".github/assets/hero-en-mobile.png">
       <source media="(scripting: enabled)" srcset=".github/assets/hero-en.svg">
-      <img src=".github/assets/hero-en.png" width="920" alt="Agustín Lanza. I direct AI agents. Then I measure what they ship. A snow leopard made of text, over a chip.">
+      <img src=".github/assets/hero-en.png" width="920" alt="Agust&#237;n Lanza. I direct AI agents. Then I measure what they ship. A snow leopard made of text, over a chip.">
     </picture>
   </a>
   <br>
-  <b><a href="https://lanza17.github.io/Lanza17/en/">Visit my site</a></b> &nbsp;·&nbsp;
-  <a href="scripts/leopardo.py">See how it is built</a> &nbsp;·&nbsp;
-  <b><a href="mailto:agus.lanza.tae@gmail.com">Write to me</a></b> &nbsp;·&nbsp;
-  <a href="README.es.md">Español</a>
+  <b><a href="https://lanza17.github.io/Lanza17/en/">Visit my site</a></b> &nbsp;&#183;&nbsp;
+  <a href="scripts/leopardo.py">See how it is built</a> &nbsp;&#183;&nbsp;
+  <b><a href="mailto:agus.lanza.tae@gmail.com">Write to me</a></b> &nbsp;&#183;&nbsp;
+  <a href="README.es.md">Espa&#241;ol</a>
 </div>
 
 <!-- reactivo -->
@@ -37,7 +37,7 @@
       <source media="(max-width: 640px) and (scripting: enabled)" srcset=".github/assets/peso-en-mobile.svg">
       <source media="(max-width: 640px)" srcset=".github/assets/peso-en-mobile.png">
       <source media="(scripting: enabled)" srcset=".github/assets/peso-en.svg">
-      <img src=".github/assets/peso-en.png" width="920" alt="How much does this leopard weigh? Original GIF: 1209 KB. This profile, SVG: 7 KB. My site, HTML: 4 KB. 297 times lighter on my site, 177 here. Same 120×60 portrait: one byte per character, and the light comes from the characters themselves.">
+      <img src=".github/assets/peso-en.png" width="920" alt="How much does this leopard weigh? Original GIF: 1209 KB. This profile, SVG: 7 KB. My site, HTML: 4 KB. 297 times lighter on my site, 177 here. Same 120&#215;60 portrait: one byte per character, and the light comes from the characters themselves.">
     </picture>
   </a>
   <a href="https://lanza17.github.io/Lanza17/en/#metodo">
@@ -77,15 +77,15 @@
       <source media="(max-width: 640px) and (scripting: enabled)" srcset=".github/assets/contacto-en-mobile.svg">
       <source media="(max-width: 640px)" srcset=".github/assets/contacto-en-mobile.png">
       <source media="(scripting: enabled)" srcset=".github/assets/contacto-en.svg">
-      <img src=".github/assets/contacto-en.png" width="920" alt="Which one had no answer? That is usually a good place to start. Two lines are enough. agus.lanza.tae@gmail.com. Agustín Lanza. Remote, from Patagonia, Argentina. Also making Meta Racing, a VR game. ASCII engraving: a serpent biting its tail around a triangle and a sun.">
+      <img src=".github/assets/contacto-en.png" width="920" alt="Which one had no answer? That is usually a good place to start. Two lines are enough. agus.lanza.tae@gmail.com. Agust&#237;n Lanza. Remote, from Patagonia, Argentina. Also making Meta Racing, a VR game. ASCII engraving: a serpent biting its tail around a triangle and a sun.">
     </picture>
   </a>
   <br>
-  <b><a href="mailto:agus.lanza.tae@gmail.com">agus.lanza.tae@gmail.com</a></b> &nbsp;·&nbsp;
-  <a href="https://x.com/Lanza1717">X</a> &nbsp;·&nbsp;
-  <a href="scripts/leopardo.py">Leopard code</a> &nbsp;·&nbsp;
-  <a href="sitio/zarpa.py">Zarpa</a> &nbsp;·&nbsp;
-  <a href="silicio/">Chips</a> &nbsp;·&nbsp;
-  <a href="https://lanza17.github.io/Lanza17/en/#cifra">Encrypted word</a> &nbsp;·&nbsp;
+  <b><a href="mailto:agus.lanza.tae@gmail.com">agus.lanza.tae@gmail.com</a></b> &nbsp;&#183;&nbsp;
+  <a href="https://x.com/Lanza1717">X</a> &nbsp;&#183;&nbsp;
+  <a href="scripts/leopardo.py">Leopard code</a> &nbsp;&#183;&nbsp;
+  <a href="sitio/zarpa.py">Zarpa</a> &nbsp;&#183;&nbsp;
+  <a href="silicio/">Chips</a> &nbsp;&#183;&nbsp;
+  <a href="https://lanza17.github.io/Lanza17/en/#cifra">Encrypted word</a> &nbsp;&#183;&nbsp;
   <a href="sitio/">Site source</a>
 </div>

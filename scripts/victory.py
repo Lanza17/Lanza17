@@ -1,6 +1,6 @@
-"""Paneles del README de VIctory-GTX1060-ES: una parodia con dibujo y texto propios, en inglés y en primera persona.
+"""Paneles del README de VIctory-GTX1060-ES: una parodia con dibujo y texto propios, en ingles y en primera persona.
 
-Las imágenes viven acá porque aquel repositorio no admite archivos de imagen.
+Las imagenes viven aca porque aquel repositorio no admite archivos de imagen.
 """
 from textwrap import wrap
 
@@ -12,7 +12,7 @@ from lienzo import PALETTES, words
 from secciones import BG, Panel
 
 COLS, ROWS, CW, CH = 100, 40, 5, 7
-FAN, ASPAS, CUADROS = (69, 20, 96), 7, 6  # centro en celdas y radio en píxeles; cuadros por aspa
+FAN, ASPAS, CUADROS = (69, 20, 96), 7, 6  # centro en celdas y radio en pixeles; cuadros por aspa
 YO = "agustin@lanza17:~$ "
 EQUIPO = [("MY GPU", "GTX 1060 6 GB", "From 2016. Everyone called it dead. It didn't get the message"),
           ("MY CPU", "Core i5-8400", "Six cores. All of them working, none of them paying taxes"),
@@ -29,7 +29,7 @@ BAJADA = ["Running this on my 1060 is literally the definition of brute force",
 AVISO = "Unofficial parody. My GPU did not consent"
 FIN = "Ok now serious"
 
-# Letra propia de 5x7. Cada número es un renglón; cada bit, un punto.
+# Letra propia de 5x7. Cada numero es un renglon; cada bit, un punto.
 LETRAS = dict(B=(30, 17, 17, 30, 17, 17, 30), F=(31, 16, 16, 30, 16, 16, 16), K=(17, 18, 20, 24, 20, 18, 17), M=(17, 27, 21, 21, 17, 17, 17),
               N=(17, 25, 21, 19, 17, 17, 17), Q=(14, 17, 17, 17, 21, 18, 13), W=(17, 17, 17, 21, 21, 27, 17), Y=(17, 17, 10, 4, 4, 4, 4),
               Z=(31, 1, 2, 4, 8, 16, 31), A=(14, 17, 17, 31, 17, 17, 17), C=(15, 16, 16, 16, 16, 16, 15), E=(31, 16, 16, 30, 16, 16, 31), G=(15, 16, 16, 19, 17, 17, 15),
@@ -39,7 +39,7 @@ LETRAS = dict(B=(30, 17, 17, 30, 17, 17, 30), F=(31, 16, 16, 30, 16, 16, 16), K=
 
 
 def cartel(texto, x, y, k, color, grosor=2):
-    """Un título hecho de caracteres. Con grosor 2, cada punto son 2x2 letras y lleva sombra."""
+    """Un titulo hecho de caracteres. Con grosor 2, cada punto son 2x2 letras y lleva sombra."""
     puntos = np.array([[b for c in texto for b in [LETRAS[c][f] >> (4 - i) & 1 for i in range(5)] + [0]] for f in range(7)], bool)
     m = puntos.repeat(grosor, 0).repeat(grosor, 1)
     m = np.pad(m, ((0, 1), (0, 2)))
@@ -77,7 +77,7 @@ def placa():
     m = np.where(rr < r + 5, aro, m)
     cuadros = []
     for q in range(CUADROS):
-        # Aspas anchas con el borde de ataque brillante y un hueco negro entre una y otra: así el giro se nota.
+        # Aspas anchas con el borde de ataque brillante y un hueco negro entre una y otra: asi el giro se nota.
         fase = (ASPAS * th / (2 * np.pi) - q / CUADROS + rr / 95) % 1
         aspa = np.where(fase < .66, .3 + .7 * (fase / .66) ** 1.6, 0)
         f = np.where(rr < 24, np.clip(1.05 - rr / 44, 0, 1), np.where(rr < 29, 0, aspa * (.7 + .3 * rr / r)))
@@ -101,15 +101,15 @@ def dibujo(x, y, k):
             f'<svg x="{x0}" y="{y0}" width="{w}" height="{h}"><g class="aspas">{aspas}</g></svg></g></svg>')
 
 
-# Gira siempre, a pedido: el README está debajo de la lista de archivos y un giro corto termina antes de verse.
+# Gira siempre, a pedido: el README esta debajo de la lista de archivos y un giro corto termina antes de verse.
 CSS = leopardo.LETRA + (f".leo{{fill:#b5a488}}.aspas{{fill:#efe6d6}}.aspas{{animation:gira .72s steps({CUADROS}) infinite}}"
                         f"@keyframes gira{{to{{transform:translateY(-{CUADROS * 36 * CH}px)}}}}"
-                       # El chip ya se desvaneció a los 14 s: se saca del dibujo para no repintarlo con cada cuadro del ventilador.
+                       # El chip ya se desvanecio a los 14 s: se saca del dibujo para no repintarlo con cada cuadro del ventilador.
                        "g[mask]{animation:fuera .1s 14s forwards}@keyframes fuera{to{visibility:hidden;display:none}}")
 
 
 def titular(p, x, y, orden, texto, movil):
-    """La orden de terminal y, debajo, el título en caracteres. En el celular entra partido."""
+    """La orden de terminal y, debajo, el titulo en caracteres. En el celular entra partido."""
     p.texto(x, y + 6, YO + orden, 14, "m")
     y += 26
     for t in wrap(texto.upper(), 11 if movil else 30):
@@ -173,7 +173,7 @@ def legal(movil):
     lado, sx, sy = (300, 60, y) if movil else (310, 570, 112)
     p.partes.append(f'<svg x="{sx}" y="{sy}" width="{lado}" height="{lado}" viewBox="0 0 {sello.SIZE} {sello.SIZE}">{sello.body(BG)}</svg>')
     p.sombras.append((sx + 10, sy + 10, lado - 20, lado - 20))
-    lema = "azoth · gemini · orpimentum · rubedo · antimonium"
+    lema = "azoth \xb7 gemini \xb7 orpimentum \xb7 rubedo \xb7 antimonium"
     fin = max(y, sy + lado) + 26
     p.texto(round((p.w - len(lema) * 7.5) / 2), fin, lema, 12.5, "m")
     return p.svg(fin + 20, (390, 60, 120) if movil else (60, 440, 140), FIN, sello.css(PALETTES["dark"]["b"], PALETTES["dark"]["a"]))
@@ -186,7 +186,7 @@ def todas():
 
 
 def readme():
-    """El README completo de aquel repositorio. Todo el texto de los paneles va también en el alt."""
+    """El README completo de aquel repositorio. Todo el texto de los paneles va tambien en el alt."""
     base = "https://raw.githubusercontent.com/Lanza17/Lanza17/main/.github/assets/victory-en-"
     alt = dict(cover=" ".join(TITULO) + ". " + ". ".join(BAJADA + [AVISO]) + ". Drawing: a graphics card in ASCII with its fan spinning.",
                rig="My rig. " + " ".join(f"{a}, {b}: {c}." for a, b, c in EQUIPO),
@@ -196,9 +196,9 @@ def readme():
         f'<picture>\n  <source media="(max-width: 640px) and (scripting: enabled)" srcset="{base}{n}-mobile.svg">\n'
         f'  <source media="(max-width: 640px)" srcset="{base}{n}-mobile.png">\n  <source media="(scripting: enabled)" srcset="{base}{n}.svg">\n'
         f'  <img src="{base}{n}.png" width="920" alt="{t}">\n</picture>' for n, t in alt.items())
-    return (f'<div align="center">\n\n{fotos}\n\n<br>\nUnofficial parody. Not affiliated with Take-Two Interactive or Rockstar Games.<br>\n<a href="LICENSE">License</a> &nbsp;·&nbsp; <a href="docs/asset-policy.md">What never goes in this repo</a>'
-            f' &nbsp;·&nbsp; <a href="https://github.com/Lanza17">Lanza17</a>\n\n</div>\n')
+    return (f'<div align="center">\n\n{fotos}\n\n<br>\nUnofficial parody. Not affiliated with Take-Two Interactive or Rockstar Games.<br>\n<a href="LICENSE">License</a> &nbsp;\xb7&nbsp; <a href="docs/asset-policy.md">What never goes in this repo</a>'
+            f' &nbsp;\xb7&nbsp; <a href="https://github.com/Lanza17">Lanza17</a>\n\n</div>\n')
 
 
 if __name__ == "__main__":
-    print(readme(), end="")
+    print(readme().encode("ascii", "xmlcharrefreplace").decode(), end="")

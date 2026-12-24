@@ -1,6 +1,6 @@
 """Las secciones del perfil: un panel ancho y uno de celular por idioma.
 
-Todo es texto. Las barras están a escala y las cifras de las redes salen de red.py.
+Todo es texto. Las barras estan a escala y las cifras de las redes salen de red.py.
 """
 import html
 import re
@@ -22,7 +22,7 @@ CORREO = "agus.lanza.tae@gmail.com"
 COPY = {
     "en": dict(
         peso=dict(h="How much does this leopard weigh?", filas=["Original GIF", "This profile, SVG", "My site, HTML"],
-                  pie=f"{GIF // SITIO} times lighter on my site, {GIF // AHORA} here. Same 120×60 portrait: one byte per character, and the light comes from the characters themselves."),
+                  pie=f"{GIF // SITIO} times lighter on my site, {GIF // AHORA} here. Same 120\xd760 portrait: one byte per character, and the light comes from the characters themselves."),
         metodo=dict(h="First the number, then the agent.",
                     p="An agent can ship a lot in very little time. My job is to make that useful, and to be able to prove it.",
                     pasos=[("Define", "What has to improve, and the number that will tell."), ("Direct", "Agents build. I review it all and drop what fails."),
@@ -38,31 +38,31 @@ COPY = {
                      p="It adds three bits with 5 gates. It cannot be done with 4: the proof is in the repo, and anyone can check it.",
                      pie="On my site you can switch it on."),
         contacto=dict(h=["Which one had", "no answer?"], p="That is usually a good place to start. Two lines are enough.",
-                      datos=["Agustín Lanza", "Remote, from Patagonia, Argentina", "Also making Meta Racing, a VR game"])),
+                      datos=["Agust\xedn Lanza", "Remote, from Patagonia, Argentina", "Also making Meta Racing, a VR game"])),
     "es": dict(
-        peso=dict(h="¿Cuánto pesa este leopardo?", filas=["GIF original", "Este perfil, SVG", "Mi sitio, HTML"],
-                  pie=f"{GIF // SITIO} veces menos en mi sitio y {GIF // AHORA} acá. El mismo retrato de 120×60: un byte por letra, y la luz sale de las propias letras."),
-        metodo=dict(h="Primero el número, después el agente.",
+        peso=dict(h="\xbfCu\xe1nto pesa este leopardo?", filas=["GIF original", "Este perfil, SVG", "Mi sitio, HTML"],
+                  pie=f"{GIF // SITIO} veces menos en mi sitio y {GIF // AHORA} ac\xe1. El mismo retrato de 120\xd760: un byte por letra, y la luz sale de las propias letras."),
+        metodo=dict(h="Primero el n\xfamero, despu\xe9s el agente.",
                     p="Un agente puede entregar mucho en poco tiempo. Mi trabajo es que eso sirva, y poder demostrarlo.",
-                    pasos=[("Defino", "Qué tiene que mejorar y con qué número se va a saber."), ("Dirijo", "Los agentes hacen. Reviso todo y descarto lo que falla."),
-                           ("Mido", "La misma prueba, antes y después."), ("Publico", "El resultado, y también lo que no mejoró.")]),
+                    pasos=[("Defino", "Qu\xe9 tiene que mejorar y con qu\xe9 n\xfamero se va a saber."), ("Dirijo", "Los agentes hacen. Reviso todo y descarto lo que falla."),
+                           ("Mido", "La misma prueba, antes y despu\xe9s."), ("Publico", "El resultado, y tambi\xe9n lo que no mejor\xf3.")]),
         preguntas=dict(h="Tres preguntas antes de confiar en un agente.",
-                       filas=[("¿Qué número se tiene que mover?", "Si nadie lo sabe antes de empezar, al final decide la opinión de alguien."),
-                              ("¿Quién puede decir que no?", "Un agente siempre entrega algo. Hace falta una persona que pueda rechazarlo."),
-                              ("¿Cómo se vuelve atrás?", "Se decide antes de publicar, cuando todavía nadie está apurado.")]),
-        estado=dict(h="Sin estado, por diseño.",
-                    p="Si todo pasa por un centro, el centro es el blanco. Saco el nodo con más conexiones de cada red y cuento los pares que todavía se comunican.",
+                       filas=[("\xbfQu\xe9 n\xfamero se tiene que mover?", "Si nadie lo sabe antes de empezar, al final decide la opini\xf3n de alguien."),
+                              ("\xbfQui\xe9n puede decir que no?", "Un agente siempre entrega algo. Hace falta una persona que pueda rechazarlo."),
+                              ("\xbfC\xf3mo se vuelve atr\xe1s?", "Se decide antes de publicar, cuando todav\xeda nadie est\xe1 apurado.")]),
+        estado=dict(h="Sin estado, por dise\xf1o.",
+                    p="Si todo pasa por un centro, el centro es el blanco. Saco el nodo con m\xe1s conexiones de cada red y cuento los pares que todav\xeda se comunican.",
                     redes=["Con estado", "Sin estado"], pares="pares siguen", pie="Sin centro. Sin pedir permiso."),
         silicio=dict(h="Un chip hecho de letras.",
-                     p="Suma tres bits con 5 piezas. Con 4 no se puede: la demostración está en el repo y cualquiera la puede revisar.",
-                     pie="En mi sitio lo podés prender."),
-        contacto=dict(h=["¿Cuál te quedó", "sin respuesta?"], p="Ese suele ser un buen lugar para empezar. Con dos líneas alcanza.",
-                      datos=["Agustín Lanza", "En remoto, desde la Patagonia", "También hago Meta Racing, un juego en VR"])),
+                     p="Suma tres bits con 5 piezas. Con 4 no se puede: la demostraci\xf3n est\xe1 en el repo y cualquiera la puede revisar.",
+                     pie="En mi sitio lo pod\xe9s prender."),
+        contacto=dict(h=["\xbfCu\xe1l te qued\xf3", "sin respuesta?"], p="Ese suele ser un buen lugar para empezar. Con dos l\xedneas alcanza.",
+                      datos=["Agust\xedn Lanza", "En remoto, desde la Patagonia", "Tambi\xe9n hago Meta Racing, un juego en VR"])),
 }
 
 
 class Panel:
-    """Pelaje de fondo, una ventana al chip y textos que apagan lo que tienen detrás."""
+    """Pelaje de fondo, una ventana al chip y textos que apagan lo que tienen detras."""
 
     def __init__(self, w):
         self.w, self.sombras, self.partes = w, [], []
@@ -94,7 +94,7 @@ class Panel:
                 f'{shade(self.sombras)}<g font-family="{FONT}">{"".join(self.partes)}</g></g></svg>\n')
 
     def tira(self, x, y, w, h, dibujo):
-        """Se descubre de izquierda a derecha una sola vez; sin animación queda completa."""
+        """Se descubre de izquierda a derecha una sola vez; sin animacion queda completa."""
         self.sombras.append((x - 8, y - 4, w + 16, h + 8))
         self.partes.append(f'<svg x="{x}" y="{y}" width="{w}" height="{h}">{dibujo}<rect class="tapa" width="100%" height="100%" fill="{BG}"/></svg>')
 
@@ -173,11 +173,11 @@ def preguntas(c, movil):
     return p.svg(y + 4, (400, 40, 130) if movil else (890, 20, 130), c["h"])
 
 
-PX, PY, SALTO_X, SALTO_Y = 8.4, 15, 10, 4  # tamaño de un carácter y distancia entre nodos
+PX, PY, SALTO_X, SALTO_Y = 8.4, 15, 10, 4  # tamano de un caracter y distancia entre nodos
 
 
 def trazo(a, b):
-    """Los caracteres de una línea entre dos nodos, sin pisar los nodos."""
+    """Los caracteres de una linea entre dos nodos, sin pisar los nodos."""
     (x0, y0), (x1, y1) = ((n[0] * SALTO_X, n[1] * SALTO_Y) for n in (a, b))
     pasos = max(abs(x1 - x0), abs(y1 - y0))
     dx, dy = x1 - x0, y1 - y0
@@ -193,7 +193,7 @@ def signos(celdas, color, clase=""):
 
 
 def dibujo(lineas, centrada):
-    """La red antes (.antes) y después (.luego) de perder el nodo central."""
+    """La red antes (.antes) y despues (.luego) de perder el nodo central."""
     c = red.CENTRO
     nodo = lambda ns, t="o": {(n[0] * SALTO_X, n[1] * SALTO_Y): t for n in ns}  # noqa: E731
     une = lambda es: {q: t for e in es for q, t in trazo(*e).items() if q not in nodo(red.NODOS)}  # noqa: E731
@@ -226,7 +226,7 @@ def sin_estado(c, movil):
         p.sombras.append((rx - 6, y + 18, ancho + 12, alto))
         p.partes.append(f'<svg x="{rx}" y="{y + 20}" width="{ancho}" height="{alto}">{dibujo(lineas, centrada)}</svg>')
         p.texto(rx, y + alto + 52, f"{n} / {red.POSIBLES}", 28, "a" if not centrada else "t", True)
-        if n < red.POSIBLES:  # el número cae junto con el centro
+        if n < red.POSIBLES:  # el numero cae junto con el centro
             antes = words(rx, y + alto + 52, f"{red.POSIBLES} / {red.POSIBLES}", 28, "t")
             p.partes[-1] = f'<g class="antes">{antes}</g><g class="luego">{p.partes[-1]}</g>'
         p.texto(rx + 172, y + alto + 50, c["pares"], 15, "t")
@@ -234,14 +234,14 @@ def sin_estado(c, movil):
             y += alto + 106
     y += 10 if movil else alto + 106
     p.texto(x, y, c["pie"], 19 if movil else 22, "b", True)
-    # Tres caídas y queda el resultado final, igual que en la imagen fija.
+    # Tres caidas y queda el resultado final, igual que en la imagen fija.
     css = (".antes{opacity:0;animation:cae 5s 3}.luego{animation:queda 5s 3}"
            "@keyframes cae{0%,38%{opacity:1}46%,100%{opacity:0}}@keyframes queda{0%,44%{opacity:0}54%,100%{opacity:1}}")
     return p.svg(y + (28 if movil else 36), (390, 60, 130) if movil else (880, 40, 150), c["h"], css)
 
 
 def circuito():
-    """El dibujo de silicio/sumador.zarpa, tal cual: es el programa, no una ilustración."""
+    """El dibujo de silicio/sumador.zarpa, tal cual: es el programa, no una ilustracion."""
     fuente = (Path(__file__).resolve().parent.parent / "silicio" / "sumador.zarpa").read_text(encoding="utf-8")
     dibujo = fuente.split("circuito sumador", 1)[1].split("afirma", 1)[0].strip("\n").rstrip()
     return [fila[4:] for fila in dibujo.splitlines()]
@@ -258,7 +258,7 @@ def silicio(c, movil):
     filas = circuito()
     ancho = max(map(len, filas))
     cw, ch = (380 / ancho, 14) if movil else (9, 19)
-    # Las piezas van en dorado; los cables y las letras de entrada y salida, en el tono de las líneas.
+    # Las piezas van en dorado; los cables y las letras de entrada y salida, en el tono de las lineas.
     pieza = [re.sub(r"\[.\]|(.)", lambda m: " " if m[1] else m[0], f) for f in filas]
     resto = [re.sub(r"\[.\]", "   ", f) for f in filas]
     capas = "".join(f'<g class="{k}" font-size="{cw / .6:.2f}"{n}>{leopardo.renglones(t, cw, ch, 14)}</g>'
@@ -285,7 +285,7 @@ def contacto(c, movil):
     lado, sx, sy = (320, 50, y + 4) if movil else (360, 524, 36)
     p.sombras.append((sx + 10, sy + 10, lado - 20, lado - 20))
     p.partes.append(f'<svg x="{sx}" y="{sy}" width="{lado}" height="{lado}" viewBox="0 0 {sello.SIZE} {sello.SIZE}">{sello.body(BG)}</svg>')
-    lema = "azoth · gemini · orpimentum · rubedo · antimonium"
+    lema = "azoth \xb7 gemini \xb7 orpimentum \xb7 rubedo \xb7 antimonium"
     fin = sy + lado + 26 if movil else 440
     size = 12.5
     p.texto(round((p.w - len(lema) * size * .6) / 2), fin, lema, size, "m")
