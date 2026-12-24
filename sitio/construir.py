@@ -304,6 +304,7 @@ def armar(veneno=False):
         if motivo := suena.revisar(sonora):
             raise zarpa.Error(0, f"la pagina que suena en {lang} {motivo}")
         breves[ruta.replace("index.html", "vivo/index.html")] = sonora.encode("ascii")
+        breves[ruta.replace("index.html", "vivo/letras/index.html")] = ascii_puro(suena.letras(lang, t, sonora)).encode("ascii")
     if veneno:
         for ruta, datos in paginas.items():
             if "sola" in zarpa.rotas(afirmaciones, datos):

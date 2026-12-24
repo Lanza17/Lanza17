@@ -3,7 +3,7 @@
 ## 1.6.0, 2026-12-24
 
 - Ninguna página usa JavaScript. El leopardo que suena, en `/vivo/`, está hecho de nuevo solo con HTML y CSS: sigue al mouse, tiene seis teclas y toca la canción del circuito.
-- El sonido va escrito como letras dentro del código, y esas letras dibujan al leopardo.
+- El sonido va escrito como letras dentro del código, y esas letras dibujan al leopardo. Se ven en `/vivo/letras/`.
 - Ya no escucha el micrófono ni la compu, y no se puede elegir otra canción: sin JavaScript no es posible.
 - Los programas que arman el sitio también son ASCII puro, y una prueba lo comprueba.
 

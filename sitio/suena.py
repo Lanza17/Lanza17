@@ -18,7 +18,7 @@ import pelaje
 import tocar
 
 RAIZ = Path(__file__).parent
-LIMITE = 160_000
+LIMITE = 200_000
 CODIGO = "https://github.com/Lanza17/Lanza17/blob/main/sitio/docs/"
 CELDAS_X, CELDAS_Y = 12, 7
 # Lo que tarda cada vuelta de la cancion, medido: Chrome hace una pausa cortita al volver a empezar.
@@ -35,20 +35,33 @@ def guardado():
     return d
 
 
-def retrato_de(letras, lleno=.48):
+def borroso(a, veces=8):
+    for _ in range(veces):
+        p = np.pad(a, 1, mode="edge")
+        a = (2 * a + p[:-2, 1:-1] + p[2:, 1:-1] + p[1:-1, :-2] + p[1:-1, 2:]) / 6
+    return a
+
+
+def retrato_de(letras, lleno=.34):
     """Acomoda las letras, en orden, sobre las partes claras del retrato. Entran todas y ninguna sobra."""
     alto = int(np.ceil((len(letras) / lleno / 1.88) ** .5))
     ancho = int(np.ceil(alto * 1.88))
-    luz = np.where(leopardo.FG, leopardo.LIFTED, -1)[CORTE]
-    luz = np.where(leopardo.IRIS[CORTE], -1, luz)
+    piel, luz = leopardo.FG[CORTE], leopardo.LIFTED[CORTE]
+    # Se resta una copia borrosa para que resalten las manchas, y se estira el contraste. Los ojos quedan vacios.
+    luz = np.where(piel, luz, np.median(luz[piel]))
+    luz = luz + 2 * (luz - borroso(luz))
+    bajo, claro = np.quantile(luz[piel], [.06, .97])
+    luz = np.where(piel & ~leopardo.IRIS[CORTE], np.clip((luz - bajo) / (claro - bajo), 0, 1), -2)
     y = (np.arange(alto) + .5) / alto * luz.shape[0] - .5
     x = (np.arange(ancho) + .5) / ancho * luz.shape[1] - .5
     j, i = np.clip(y.astype(int), 0, luz.shape[0] - 2), np.clip(x.astype(int), 0, luz.shape[1] - 2)
     a, b = np.clip(x - i, 0, 1), np.clip(y - j, 0, 1)[:, None]
     fino = (luz[j][:, i] * (1 - a) + luz[j][:, i + 1] * a) * (1 - b) + (luz[j + 1][:, i] * (1 - a) + luz[j + 1][:, i + 1] * a) * b
-    # Trama ordenada: reparte los huecos en lugar de cortar de golpe entre claro y oscuro.
-    trama = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16
-    puntaje = np.round(fino + .3 * np.tile(trama, (alto // 4 + 1, ancho // 4 + 1))[:alto, :ancho], 6)
+    # Trama ordenada de Bayer, de 8 por 8: cuanto mas clara la zona, mas letras.
+    trama = np.zeros((1, 1))
+    for _ in range(3):
+        trama = np.block([[4 * trama, 4 * trama + 2], [4 * trama + 3, 4 * trama + 1]])
+    puntaje = np.round(fino - .6 * np.tile(trama / 64, (alto // 8 + 1, ancho // 8 + 1))[:alto, :ancho], 6)
     elegidas = np.zeros(alto * ancho, bool)
     elegidas[np.argsort(-puntaje.ravel(), kind="stable")[:len(letras)]] = True
     una = iter(letras)
@@ -135,7 +148,7 @@ def pagina(lang, t, sitio):
     celdas = ("<u>" + "<b></b>" * CELDAS_X + "</u>") * CELDAS_Y
     propia, otra = ("vivo/", "en/vivo/") if es else ("en/vivo/", "vivo/")
     otro = "en" if es else "es"
-    html = f"""<!DOCTYPE html>
+    return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
@@ -165,7 +178,7 @@ def pagina(lang, t, sitio):
 <main>
 <h1>{t['suena_h']}</h1>
 <p class="ayuda">{t['suena_p']}</p>
-<p class="ayuda">{t['suena_letras']} <a href="{CODIGO}{propia}index.html#L@LINEA@">{t['suena_ver']}</a></p>
+<p class="ayuda">{t['suena_letras']} <a href="letras/index.html">{t['suena_ver']}</a></p>
 <p class="vieja">{t['suena_viejo']}</p>
 <div class="teclado">
 <!-- {t['suena_codigo']} -->
@@ -176,7 +189,37 @@ def pagina(lang, t, sitio):
 </body>
 </html>
 """
-    return html.replace("@LINEA@", str(html[:html.index('id="cancion"')].count("\n") + 1))
+
+
+def letras(lang, t, sonora):
+    """Las letras de la cancion, a la vista: de lejos son el leopardo, de cerca son el archivo de sonido."""
+    dibujo = retrato_de(guardado()["cancion"])
+    ancho, alto = max(map(len, dibujo.split("\n"))), dibujo.count("\n") + 1
+    linea = sonora[:sonora.index('id="cancion"')].count("\n") + 1
+    codigo = f"{CODIGO}{'' if lang == 'es' else 'en/'}vivo/index.html#L{linea}"
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{t['letras_titulo']}</title>
+<meta name="theme-color" content="#0b0906">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<style>:root{{color-scheme:dark}}*{{margin:0;box-sizing:border-box}}body{{background:#0b0906;color:#efe6d6;font:1rem/1.6 Consolas,'DejaVu Sans Mono',Menlo,'Liberation Mono',monospace;padding:1.2rem clamp(1.2rem,4vw,3.5rem)}}
+a,label{{color:#f5a524}}label{{cursor:pointer;font-weight:700}}input{{position:absolute;opacity:0}}input:focus-visible~label{{outline:2px solid;outline-offset:.2rem}}p{{margin-bottom:1rem;max-width:70ch}}
+pre{{font:min(92vw/{ancho}/.6025,(100svh - 13rem)/{alto}/1.205)/2ch Consolas,'DejaVu Sans Mono',Menlo,'Liberation Mono',monospace;width:max-content;margin:1rem auto;color:#fff;font-weight:700;-webkit-text-stroke:.03em;filter:blur(.4px) brightness(2.4)}}
+input:checked~pre{{font-size:.8rem;margin-left:-95ch;font-weight:400;-webkit-text-stroke:0;filter:none}}</style>
+</head>
+<body>
+<p><a href="../index.html">{t['suena_h']}</a></p>
+<p>{t['letras_p']} <a href="{codigo}">{t['letras_codigo']}</a></p>
+<input type="checkbox" id="cerca"><label for="cerca">[ {t['letras_cerca']} ]</label>
+<pre aria-hidden="true">{dibujo}</pre>
+</body>
+</html>
+"""
 
 
 def revisar(texto):

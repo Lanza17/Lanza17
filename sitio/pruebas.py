@@ -101,6 +101,8 @@ class Sonora(unittest.TestCase):
         dibujo = dibujo[dibujo.index("base64,") + 7:]
         letras = "".join(dibujo[:dibujo.index('"')].split())
         self.assertEqual(letras, suena.guardado()["cancion"])
+        a_la_vista = (construir.DESTINO / "vivo/letras/index.html").read_text("ascii")
+        self.assertEqual("".join(a_la_vista[a_la_vista.index("<pre"):a_la_vista.index("</pre>")].partition(">")[2].split()), letras)
         self.assertTrue(base64.b64decode(letras, validate=True).startswith(b"\x1aE\xdf\xa3"))  # la firma de un archivo WebM
 
 
@@ -113,6 +115,8 @@ class Codigo(unittest.TestCase):
         for f in archivos:
             self.assertTrue(f.read_bytes().isascii(), f"{f} tiene letras que no son ASCII")
             self.assertNotIn(f.suffix, (".js", ".mjs"), f"{f} es JavaScript")
+            if f.suffix == ".html":
+                self.assertNotRegex(f.read_text("ascii"), r"(?i)<script|javascript:|\son\w+\s*=", f"{f} tiene JavaScript")
 
 
 if __name__ == "__main__":
