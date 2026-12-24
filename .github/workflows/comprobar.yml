@@ -32,7 +32,7 @@ jobs:
           python-version: "3.13"
       - name: Dependencias fijadas
         run: 'python -m pip install --only-binary=:all: -r requirements.txt'
-      - name: Cada circuito cumple lo que afirma, con su demostración
+      - name: Cada circuito cumple lo que afirma, con su demostracion
         run: python ../silicio/verificar.py
       - name: El verificador rechaza circuitos y demostraciones falsas
         run: |

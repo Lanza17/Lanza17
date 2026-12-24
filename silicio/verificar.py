@@ -1,4 +1,4 @@
-"""Revisa cada circuito y cada demostración sin confiar en quien los propuso. No usa nada fuera de Python.
+"""Revisa cada circuito y cada demostracion sin confiar en quien los propuso. No usa nada fuera de Python.
 
   python verificar.py                 todos los circuitos
   python verificar.py sumador.zarpa   uno solo
@@ -16,10 +16,10 @@ Error = circuito.Error
 
 
 def revisar(clausulas, demostracion):
-    """Comprueba, paso por paso, que las cláusulas se contradicen. Devuelve cuántos pasos hubo.
+    """Comprueba, paso por paso, que las clausulas se contradicen. Devuelve cuantos pasos hubo.
 
-    Cada paso agrega una cláusula y dice qué cláusulas anteriores la obligan. Se supone lo contrario
-    y se siguen esas pistas: cada una tiene que forzar un valor y la última tiene que chocar.
+    Cada paso agrega una clausula y dice que clausulas anteriores la obligan. Se supone lo contrario
+    y se siguen esas pistas: cada una tiene que forzar un valor y la ultima tiene que chocar.
     """
     saben = dict(enumerate(clausulas, 1))
     pasos = 0
@@ -42,16 +42,16 @@ def revisar(clausulas, demostracion):
                 raise Error(f"paso {i}: la pista {p} no alcanza")
             cierto |= quedan
         else:
-            raise Error(f"paso {i}: no llega a una contradicción")
+            raise Error(f"paso {i}: no llega a una contradiccion")
         saben[i] = nueva
         pasos += 1
         if not nueva:
             return pasos
-    raise Error("la demostración no termina")
+    raise Error("la demostracion no termina")
 
 
 def valor(cuenta, bits):
-    """Cuentas con sumas, productos, números y nombres: 2*c + s"""
+    """Cuentas con sumas, productos, numeros y nombres: 2*c + s"""
     if not re.fullmatch(r"\s*\w+(\s*[*+]\s*\w+)*\s*", cuenta):
         raise Error(f"no entiendo la cuenta {cuenta.strip()!r}")
     total = 0
@@ -108,7 +108,7 @@ def cumple(c, afirmacion):
 def secreto(c, prefijo):
     """Secreto perfecto (Shannon, 1949): con una clave al azar, lo que sale no depende del mensaje.
 
-    Para cada mensaje se prueban todas las claves y se cuenta cuántas dan cada resultado.
+    Para cada mensaje se prueban todas las claves y se cuenta cuantas dan cada resultado.
     Las cuentas tienen que ser iguales para todos los mensajes: ver el resultado no dice nada.
     """
     clave = [n for n in c.entradas if n.startswith(prefijo)]
@@ -140,7 +140,7 @@ def verificar(ruta, pruebas=AQUI / "pruebas"):
     claves = [a.split()[1] for a in afirma if re.fullmatch(r"secreto [a-z]+", a)]
     cuentas = [a for a in afirma if a != "minimo" and not a.startswith("secreto ")]
     if not cuentas:
-        raise Error("falta decir qué calcula")
+        raise Error("falta decir que calcula")
     for a in cuentas:
         if mal := cumple(c, a):
             raise Error(f"{a}: falla con {', '.join(f'{k}={v}' for k, v in mal.items())}")
@@ -157,7 +157,7 @@ def verificar(ruta, pruebas=AQUI / "pruebas"):
             raise Error(f"lo que sale da pistas del mensaje aunque no se sepa {k}")
         informe.append("sin la clave no da pistas")
     if "minimo" in afirma:
-        # La cuenta tiene que fijar las salidas: si dejara elegir, el mínimo podría ser otro.
+        # La cuenta tiene que fijar las salidas: si dejara elegir, el minimo podria ser otro.
         salidas = [t for _, t in sorted(c.salida().items())]
         for a in cuentas:
             unica(c, a)
@@ -165,7 +165,7 @@ def verificar(ruta, pruebas=AQUI / "pruebas"):
         for r in range(1, len(c.piezas)):
             archivo = pruebas / f"{ruta.stem}-{r}.lrat.xz"
             if not archivo.exists():
-                raise Error(f"dice que es mínimo, pero falta demostrar que no alcanza con {r}")
+                raise Error(f"dice que es minimo, pero falta demostrar que no alcanza con {r}")
             cl, _ = minimo.clausulas(len(c.entradas), salidas, r)
             pasos += revisar(cl, lzma.decompress(archivo.read_bytes()).decode("ascii"))
         informe.append(f"imposible con menos piezas, {pasos} pasos revisados")
@@ -173,7 +173,7 @@ def verificar(ruta, pruebas=AQUI / "pruebas"):
 
 
 def unica(c, afirmacion):
-    """Falla si para algún caso hay dos respuestas distintas que cumplen la cuenta."""
+    """Falla si para algun caso hay dos respuestas distintas que cumplen la cuenta."""
     a, b = afirmacion.split("=")
     nombres = [s for s, _ in c.salidas]
     for _, bits in casos(c):

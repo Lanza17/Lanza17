@@ -1,6 +1,6 @@
-"""Pelaje de leopardo de las nieves en ASCII, para el fondo de la página.
+"""Pelaje de leopardo de las nieves en ASCII, para el fondo de la pagina.
 
-Es un mosaico: los bordes coinciden, así se repite sin costuras. Usa la misma
+Es un mosaico: los bordes coinciden, asi se repite sin costuras. Usa la misma
 rampa de caracteres que el retrato. Las rosetas son anillos rotos e irregulares
 y entre ellas hay pelo corto y manchas chicas.
 """
@@ -9,7 +9,7 @@ import numpy as np
 import leopardo
 
 COLUMNAS, FILAS = 96, 48
-CW, CH = 5, 8.6  # proporción de cada carácter en la página
+CW, CH = 5, 8.6  # proporcion de cada caracter en la pagina
 ANCHO, ALTO = COLUMNAS * CW, FILAS * CH
 
 
@@ -23,7 +23,7 @@ def ruido(rng, x, y, ondas, escala):
 
 
 def centros(rng, cantidad):
-    """Puntos separados entre sí, también a través de los bordes."""
+    """Puntos separados entre si, tambien a traves de los bordes."""
     puntos = []
     for _ in range(cantidad):
         mejores = rng.uniform((0, 0), (ANCHO, ALTO), (60, 2))

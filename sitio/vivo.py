@@ -17,7 +17,7 @@ CUENTA = {"&": "{a}*{b}", "|": "{a} + {b} - {a}*{b}", "^": "{a} + {b} - 2*{a}*{b
 
 
 def abrir(nombre):
-    """El circuito, solo si pasa la verificación completa."""
+    """El circuito, solo si pasa la verificacion completa."""
     ruta = SILICIO / f"{nombre}.zarpa"
     informe = verificar.verificar(ruta)
     c, afirma = verificar.abrir(ruta.read_text("ascii"))
@@ -37,7 +37,7 @@ def cuentas(c, letra):
 
 
 def numero(c, letra, pesos):
-    """La cuenta que junta las salidas en un número."""
+    """La cuenta que junta las salidas en un numero."""
     return "calc(" + " + ".join(f"{pesos[s]}*var(--{letra}{w})" for s, w in c.salidas) + ")"
 
 
@@ -69,10 +69,10 @@ def css_suma(c):
 
 
 def css_frase(c, letras):
-    """Cada lugar vacío sabe solo en qué posición está. La letra sale del circuito."""
+    """Cada lugar vacio sabe solo en que posicion esta. La letra sale del circuito."""
     n = len(c.entradas)
     simbolos = " ".join(f'"{x}"' if x != " " else '"\\a0"' for x in letras)
-    # Los lugares cuya posición tiene prendido el bit i.
+    # Los lugares cuya posicion tiene prendido el bit i.
     def bit(i):
         p = 1 << i
         return ",".join(f":nth-child({2 * p}n + {k})" for k in range(p + 1, 2 * p + 1))
@@ -82,8 +82,8 @@ def css_frase(c, letras):
             + f".frase i::before{{counter-reset:n {numero(c, 'f', {s: 1 << i for i, (s, _) in enumerate(c.salidas)})};content:counter(n,letra)}}")
 
 
-# Una libreta de un solo uso (Vernam, 1919). La clave se sacó al azar, se usó una vez y no está en este repositorio.
-# Con 32 signos, toda clave da un texto válido: por eso el texto cifrado contiene todas las palabras de ocho letras.
+# Una libreta de un solo uso (Vernam, 1919). La clave se saco al azar, se uso una vez y no esta en este repositorio.
+# Con 32 signos, toda clave da un texto valido: por eso el texto cifrado contiene todas las palabras de ocho letras.
 SIGNOS = "abcdefghijklmnopqrstuvwxyz .,?!-"
 CIFRADO = "!cpm.nf-"
 BITS = 5
@@ -93,7 +93,7 @@ def css_cifra(muestras):
     """La clave se marca a mano: el HTML nunca la tiene. muestras son palabras falsas, cada una con su clave."""
     c, _, _ = abrir("cifra")
     if any(s != "^" for s, _, _ in c.piezas) or len(c.piezas) != BITS:
-        raise verificar.Error("la página descifra con cinco piezas [^]")
+        raise verificar.Error("la pagina descifra con cinco piezas [^]")
     o = lambda a, b: f"calc({CUENTA['^'].format(a=f'var(--{a})', b=f'var(--{b})')})"
     bits = lambda n, v: ";".join(f"--{v}{b}:1" for b in range(BITS) if n >> b & 1)
     reglas = [f'@property --{v}{b}{{syntax:"<integer>";inherits:true;initial-value:0}}' for v in "cptkm" for b in range(BITS)]
@@ -113,7 +113,7 @@ def css_cifra(muestras):
 
 
 def columnas(nombre):
-    """Ocho lugares vacíos, cada uno con los cinco interruptores de su clave."""
+    """Ocho lugares vacios, cada uno con los cinco interruptores de su clave."""
     return "".join('<div class="col"><i></i>' + "".join(
         f'<input type="checkbox" class="t{b}" id="k{j}{b}" aria-label="{nombre} {j}, {1 << b}"><label for="k{j}{b}"></label>'
         for b in reversed(range(BITS))) + "</div>" for j in range(1, len(CIFRADO) + 1))

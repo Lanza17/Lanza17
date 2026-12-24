@@ -1,15 +1,15 @@
-"""Convierte "existe un circuito de r piezas que hace esto" en una lista de cláusulas.
+"""Convierte "existe un circuito de r piezas que hace esto" en una lista de clausulas.
 
-Si las cláusulas no se pueden cumplir, ese circuito no existe. No usa nada fuera de Python.
+Si las clausulas no se pueden cumplir, ese circuito no existe. No usa nada fuera de Python.
 
 Alcanza con mirar piezas que dan 0 cuando reciben (0, 0): si todas las salidas valen 0 en
-el caso cero, negar las piezas que ahí valen 1 deja un circuito del mismo tamaño que hace lo mismo.
+el caso cero, negar las piezas que ahi valen 1 deja un circuito del mismo tamano que hace lo mismo.
 
-Un circuito con la menor cantidad de piezas cumple además tres cosas, y por eso se piden:
-  - toda pieza depende de sus dos cables (si no, se podría sacar);
-  - toda pieza se usa (ídem);
+Un circuito con la menor cantidad de piezas cumple ademas tres cosas, y por eso se piden:
+  - toda pieza depende de sus dos cables (si no, se podria sacar);
+  - toda pieza se usa (idem);
   - si una pieza no usa a la anterior, su par de cables no es menor (si no, se intercambian).
-Como eso vale para el mínimo, hay que descartar 1, 2, ... r piezas, una cantidad por vez.
+Como eso vale para el minimo, hay que descartar 1, 2, ... r piezas, una cantidad por vez.
 """
 from itertools import count
 
@@ -19,7 +19,7 @@ def pares(i):
 
 
 def clausulas(n, salidas, r):
-    """salidas: tablas de verdad como enteros. Devuelve (cláusulas, variables)."""
+    """salidas: tablas de verdad como enteros. Devuelve (clausulas, variables)."""
     entradas = [sum(1 << t for t in range(1 << n) if t >> i & 1) for i in range(n)]
     if any(s & 1 for s in salidas):
         raise ValueError("alguna salida vale 1 en el caso cero")
@@ -28,7 +28,7 @@ def clausulas(n, salidas, r):
     nueva, casos, piezas = count(1), range(1, 1 << n), range(n, n + r)
     x = {(i, t): next(nueva) for i in piezas for t in casos}                 # valor de la pieza i en el caso t
     s = {(i, *p): next(nueva) for i in piezas for p in pares(i)}             # la pieza i mira los cables p
-    f = {(i, v): next(nueva) for i in piezas for v in (1, 2, 3)}             # qué da la pieza i con (1,0) (0,1) (1,1)
+    f = {(i, v): next(nueva) for i in piezas for v in (1, 2, 3)}             # que da la pieza i con (1,0) (0,1) (1,1)
     g = {(h, i): next(nueva) for h in range(len(salidas)) for i in piezas}   # la salida h es la pieza i
     out = []
     for i in piezas:

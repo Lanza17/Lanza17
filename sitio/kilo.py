@@ -1,4 +1,4 @@
-"""El sitio en 1 KB: una página completa por idioma que nunca pasa de 1.024 bytes en disco.
+"""El sitio en 1 KB: una pagina completa por idioma que nunca pasa de 1.024 bytes en disco.
 
 Incluye el leopardo, reducido del mismo retrato. Si un texto nuevo no entra, no compila.
 """

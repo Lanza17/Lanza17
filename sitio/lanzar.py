@@ -1,9 +1,9 @@
 """Escribe RELEASE.nfo con cifras medidas y SHA256SUMS con la huella de cada archivo.
 
   python lanzar.py              escribe los dos
-  python lanzar.py --comprobar  falla si algún archivo cambió
+  python lanzar.py --comprobar  falla si algun archivo cambio
 
-En Linux también sirve: sha256sum -c SHA256SUMS
+En Linux tambien sirve: sha256sum -c SHA256SUMS
 """
 import gzip
 import hashlib
@@ -12,7 +12,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
 SUMAS = RAIZ / "SHA256SUMS"
-VERSION = "1.5.0"
+VERSION = "1.6.0"
 AFUERA = {".git", "__pycache__", ".venv", "SHA256SUMS"}
 
 

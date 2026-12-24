@@ -1,13 +1,13 @@
-"""Zarpa: un lenguaje chico para escribir páginas que se atacan a sí mismas.
+"""Zarpa: un lenguaje chico para escribir paginas que se atacan a si mismas.
 
 Un programa .zarpa tiene tres clases de bloque:
 
-  pagina    los textos de una página
-  afirma    algo que la página promete, con las reglas que lo comprueban
+  pagina    los textos de una pagina
+  afirma    algo que la pagina promete, con las reglas que lo comprueban
   ataca     un cambio que tiene que romper una promesa
 
 Si una promesa no tiene un ataque que la rompa, no compila. Si el ataque no la
-rompe, tampoco. El programa es ASCII: las letras del español se escriben con una
+rompe, tampoco. El programa es ASCII: las letras del espanol se escriben con una
 barra, como \\'a, \\~n o \\?. Todo texto sale escapado: no se puede colar HTML.
 """
 import gzip
@@ -17,12 +17,12 @@ import re
 import shlex
 from html.parser import HTMLParser
 
-LETRAS = {"\\'" + a: b for a, b in zip("aeiouAEIOU", "áéíóúÁÉÍÓÚ")} | {"\\~n": "ñ", "\\~N": "Ñ", "\\?": "¿", "\\!": "¡"}
+LETRAS = {"\\'" + a: b for a, b in zip("aeiouAEIOU", "\u00e1\u00e9\u00ed\u00f3\u00fa\u00c1\u00c9\u00cd\u00d3\u00da")} | {"\\~n": "\u00f1", "\\~N": "\u00d1", "\\?": "\u00bf", "\\!": "\u00a1"}
 VENENO = "--></style>\"'><script>1</script><img src=x onerror=1>"
 
 
 class Error(Exception):
-    """Un programa que no compila. Dice en qué línea."""
+    """Un programa que no compila. Dice en que linea."""
 
     def __init__(self, linea, mensaje):
         super().__init__(f"linea {linea}: {mensaje}" if linea else mensaje)
@@ -41,7 +41,7 @@ def texto(crudo, linea):
 
 
 def leer(fuente):
-    """Devuelve (páginas, afirmaciones, ataques)."""
+    """Devuelve (paginas, afirmaciones, ataques)."""
     paginas, afirmaciones, ataques = {}, {}, []
     bloque = lista = None
     for n, cruda in enumerate(fuente.split("\n"), 1):
@@ -124,7 +124,7 @@ def comprimida(datos):
 
 
 def dice_su_peso(pagina, datos):
-    # Otra versión de zlib puede variar unos bytes: se acepta 1 KB de diferencia.
+    # Otra version de zlib puede variar unos bytes: se acepta 1 KB de diferencia.
     kb, gz = round(len(datos) / 1000), round(comprimida(datos) / 1000)
     return f">{kb} KB<" in pagina and any(f">{gz + d} KB<" in pagina for d in (-1, 0, 1))
 
@@ -150,7 +150,7 @@ def rotas(afirmaciones, datos):
 
 
 def atacar(afirmaciones, ataques, paginas):
-    """Exige que la página real cumpla todo y que cada ataque rompa lo que dice romper."""
+    """Exige que la pagina real cumpla todo y que cada ataque rompa lo que dice romper."""
     for nombre, (linea, _, reglas) in afirmaciones.items():
         if not reglas:
             raise Error(linea, f"{nombre} no tiene ninguna regla")
@@ -173,7 +173,7 @@ def atacar(afirmaciones, ataques, paginas):
 
 
 def envenenar(pagina):
-    """La misma página con HTML hostil en cada texto, como si alguien lo hubiera escrito en el programa."""
+    """La misma pagina con HTML hostil en cada texto, como si alguien lo hubiera escrito en el programa."""
     malo = html.escape(VENENO)
     def v(x):
         return malo if isinstance(x, str) else [v(i) for i in x] if isinstance(x, list) else tuple(v(i) for i in x)

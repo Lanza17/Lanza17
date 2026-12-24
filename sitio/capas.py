@@ -1,8 +1,8 @@
-"""Convierte un retrato en texto corrido: un carácter, un byte, una sola vez.
+"""Convierte un retrato en texto corrido: un caracter, un byte, una sola vez.
 
-El brillo no se guarda. Lo calcula el navegador: multiplica el texto por una copia borrosa de sí
-mismo, así donde hay muchos caracteres densos queda claro y donde hay pocos queda oscuro.
-La posición la da la tipografía monoespaciada. No necesita SVG, imágenes ni JavaScript.
+El brillo no se guarda. Lo calcula el navegador: multiplica el texto por una copia borrosa de si
+mismo, asi donde hay muchos caracteres densos queda claro y donde hay pocos queda oscuro.
+La posicion la da la tipografia monoespaciada. No necesita SVG, imagenes ni JavaScript.
 """
 import html
 
@@ -12,7 +12,7 @@ import leopardo
 import sello
 
 RAMP = leopardo.RAMP
-# El retrato del leopardo tiene columnas vacías a los costados: se recortan.
+# El retrato del leopardo tiene columnas vacias a los costados: se recortan.
 _usadas = np.flatnonzero(leopardo.FG.any(axis=0))
 IZQUIERDA, COLUMNAS = int(_usadas[0]), int(_usadas[-1] - _usadas[0] + 1)
 
@@ -22,7 +22,7 @@ def texto(glifos, donde):
 
 
 def tinta(filas):
-    """El texto como valor de CSS: se escribe una vez y se usa dos, nítido y borroso."""
+    """El texto como valor de CSS: se escribe una vez y se usa dos, nitido y borroso."""
     return '"' + "\\A ".join(filas) + '"'
 
 

@@ -25,7 +25,7 @@ class Error(Exception):
 class Circuito:
     entradas: tuple   # nombres; el cable i es la entrada i
     piezas: tuple     # (signo, izquierda, arriba); la pieza i maneja el cable len(entradas) + i
-    salidas: tuple    # (nombre, cable), por orden alfabético
+    salidas: tuple    # (nombre, cable), por orden alfabetico
 
     def __post_init__(self):
         for i, (signo, a, b) in enumerate(self.piezas, len(self.entradas)):
@@ -36,7 +36,7 @@ class Circuito:
         """La tabla completa de cada cable: el bit t es su valor en el caso t."""
         n = len(self.entradas)
         if n > 20:
-            raise Error("con más de 20 entradas no se prueban todos los casos")
+            raise Error("con mas de 20 entradas no se prueban todos los casos")
         todo = (1 << (1 << n)) - 1
         cables = [sum(1 << t for t in range(1 << n) if t >> i & 1) for i in range(n)]
         for signo, a, b in self.piezas:
@@ -50,7 +50,7 @@ class Circuito:
 
 
 def leer(dibujo):
-    """Del dibujo al circuito. Todo cable suelto, corto o en círculo es un error."""
+    """Del dibujo al circuito. Todo cable suelto, corto o en circulo es un error."""
     filas = dibujo.split("\n")
     ancho = max(map(len, filas))
     m = [f.ljust(ancho) for f in filas]
@@ -126,7 +126,7 @@ def leer(dibujo):
                     raise Error(f"{lugar(f, c)}: cable suelto")
                 unidas.append((f, c, d))
             if ver(f, c) == "+" and len(unidas) < 2:
-                raise Error(f"{lugar(f, c)}: unión suelta")
+                raise Error(f"{lugar(f, c)}: union suelta")
             grupos = ((IZQ, DER), (ARR, ABA)) if ver(f, c) == ")" else (PUNTAS[ver(f, c)],)
             for g in grupos:
                 puntas = [u for u in unidas if u[2] in g]
@@ -146,13 +146,13 @@ def leer(dibujo):
         for q in quienes:
             llega[q] = fuente[raiz(punta)]
 
-    # Se numeran las piezas en orden: cada una después de las que necesita.
+    # Se numeran las piezas en orden: cada una despues de las que necesita.
     numero = {("entrada", n): i for i, n in enumerate(entradas)}
     armadas, faltan = [], list(range(len(piezas)))
     while faltan:
         k = next((k for k in faltan if llega["izquierda", k] in numero and llega["arriba", k] in numero), None)
         if k is None:
-            raise Error("hay piezas que se esperan en círculo")
+            raise Error("hay piezas que se esperan en circulo")
         faltan.remove(k)
         numero["pieza", k] = len(entradas) + len(armadas)
         armadas.append((piezas[k][0], numero[llega["izquierda", k]], numero[llega["arriba", k]]))
@@ -160,7 +160,7 @@ def leer(dibujo):
 
 
 def dibujar(c, con_cables=False):
-    """Del circuito al dibujo, en escalera. Con con_cables, también dice qué cable pasa por cada lugar."""
+    """Del circuito al dibujo, en escalera. Con con_cables, tambien dice que cable pasa por cada lugar."""
     n = len(c.entradas)
     margen = max(map(len, c.entradas)) + 3
     columna = [margen + 2 * i for i in range(n)] + [margen + 2 * n + 1 + 6 * i + 5 for i in range(len(c.piezas))]

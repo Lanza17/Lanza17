@@ -1,10 +1,10 @@
 """Compila sitio.zarpa y arma el sitio en docs/. Si un ataque no rompe su promesa, no escribe nada.
 
   python construir.py              arma el sitio
-  python construir.py --comprobar  lo arma en memoria y falla si docs/ no es idéntico
+  python construir.py --comprobar  lo arma en memoria y falla si docs/ no es identico
 
-Mide lo que construye y escribe esas cifras en la página, así el texto nunca
-dice un número que nadie comprobó.
+Mide lo que construye y escribe esas cifras en la pagina, asi el texto nunca
+dice un numero que nadie comprobo.
 """
 import gzip
 import html
@@ -29,8 +29,8 @@ GITHUB = "https://github.com/Lanza17"
 CODIGO = "https://github.com/Lanza17/Lanza17/blob/main/sitio/capas.py"
 CHIPS = "https://github.com/Lanza17/Lanza17/tree/main/silicio"
 X = "https://x.com/Lanza1717"
-MUESTRA = ("nativa", "entera", "cifrada")  # las promesas de sitio.zarpa que se muestran en la página
-SITIO = "https://lanza17.github.io/Lanza17/"  # cambiar acá si el sitio va a otro dominio
+MUESTRA = ("nativa", "entera", "cifrada")  # las promesas de sitio.zarpa que se muestran en la pagina
+SITIO = "https://lanza17.github.io/Lanza17/"  # cambiar aca si el sitio va a otro dominio
 GIF = 1209186  # bytes de assets/ascii-hero.gif, en github.com/Lanza17/Lanza17
 ANCHO = 40  # caracteres de cada barra
 CIFRA = """\
@@ -92,7 +92,7 @@ def ascii_puro(texto):
 
 
 def retrato_en_codigo(t):
-    """El leopardo como texto plano, para quien abra el código fuente."""
+    """El leopardo como texto plano, para quien abra el codigo fuente."""
     glifos, _ = leopardo.state(1.1)
     filas = ["".join(leopardo.RAMP[g] for g in f).rstrip() for f in glifos[:, capas.IZQUIERDA:]]
     return "<!--\n" + "\n".join(filas).strip("\n") + f"\n\n{t['codigo']}\n{CORREO}\n-->"
@@ -178,7 +178,7 @@ def pagina(lang, t, leo, sello, cifras, codigo, chip):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{t['titulo']}</title>
 <meta name="description" content="{t['descripcion']}">
-<meta name="author" content="Agustín Lanza">
+<meta name="author" content="Agust\u00edn Lanza">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0b0906">
 <link rel="canonical" href="{propia}">
@@ -272,7 +272,7 @@ def pagina(lang, t, leo, sello, cifras, codigo, chip):
 
 
 def armar(veneno=False):
-    """Compila el programa. Devuelve las páginas como {ruta: bytes} y las cifras medidas."""
+    """Compila el programa. Devuelve las paginas como {ruta: bytes} y las cifras medidas."""
     fuente = (RAIZ / "sitio.zarpa").read_bytes().decode("utf-8").replace("\r\n", "\n")
     textos, afirmaciones, ataques = zarpa.leer(fuente)
     *leo, visibles = capas.leopardo_partes()
@@ -289,7 +289,7 @@ def armar(veneno=False):
         ruta = "index.html" if lang == "es" else f"{lang}/index.html"
         chip = chips(lang)
         cifras = dict(base, **chip["cifras"], peso=0, peso_gz=0)
-        while True:  # la página contiene su propio peso: se repite hasta que coincide
+        while True:  # la pagina contiene su propio peso: se repite hasta que coincide
             texto = pagina(lang, zarpa.envenenar(t) if veneno else t, leo, sello, cifras, muestra(fuente), chip)
             medido = dict(cifras, peso=kb(texto.encode()), peso_gz=kb(comprimir(texto)))
             if medido == cifras:
@@ -298,11 +298,11 @@ def armar(veneno=False):
         paginas[ruta], medidas[ruta] = texto.encode("ascii"), cifras
         breve = ascii_puro(kilo.pagina(lang, t, CORREO)).encode("ascii")
         if len(breve) > kilo.LIMITE:
-            raise zarpa.Error(0, f"la versión de 1 KB en {lang} pesa {len(breve)} bytes")
+            raise zarpa.Error(0, f"la version de 1 KB en {lang} pesa {len(breve)} bytes")
         breves[ruta.replace("index.html", "1k/index.html")] = breve
         sonora = ascii_puro(suena.pagina(lang, t, SITIO))
         if motivo := suena.revisar(sonora):
-            raise zarpa.Error(0, f"la página que suena en {lang} {motivo}")
+            raise zarpa.Error(0, f"la pagina que suena en {lang} {motivo}")
         breves[ruta.replace("index.html", "vivo/index.html")] = sonora.encode("ascii")
     if veneno:
         for ruta, datos in paginas.items():
@@ -322,8 +322,8 @@ def main():
     if "--comprobar" in sys.argv[1:]:
         distintas = [r for r, b in paginas.items() if not (DESTINO / r).exists() or (DESTINO / r).read_bytes() != b]
         if distintas:
-            sys.exit(f"docs/ no coincide con el código: {', '.join(distintas)}. Corré python construir.py")
-        print("docs/ es idéntico, byte por byte, a lo que arma el código.")
+            sys.exit(f"docs/ no coincide con el codigo: {', '.join(distintas)}. Corre python construir.py")
+        print("docs/ es identico, byte por byte, a lo que arma el codigo.")
         return
     for ruta, datos in paginas.items():
         (DESTINO / ruta).parent.mkdir(parents=True, exist_ok=True)

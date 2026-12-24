@@ -2,7 +2,7 @@
 
 **[Ver el sitio](https://lanza17.github.io/Lanza17/)**
 
-Sitio personal de Agustín Lanza. Un leopardo de las nieves hecho de texto, HTML y CSS, sin JavaScript. Aparte, en `/vivo/`, el mismo leopardo suena y responde al mouse.
+Sitio personal de Agustín Lanza. Un leopardo de las nieves hecho de texto, HTML y CSS, sin JavaScript en ninguna página. En [`/vivo/`](https://lanza17.github.io/Lanza17/vivo/) el mismo leopardo suena y responde al mouse.
 
 *[Read this in English](#english)*
 
@@ -11,7 +11,7 @@ Sitio personal de Agustín Lanza. Un leopardo de las nieves hecho de texto, HTML
 |                          |
 | ARCHIVOS    1            |
 | JAVASCRIPT  0            |
-| COMPRIMIDA  25 KB        |
+| COMPRIMIDA  17 KB        |
 |                          |
 +--------------------------+
 ```
@@ -56,7 +56,8 @@ GitHub Actions corre lo mismo en Linux y en Windows. La versión de referencia e
 | `estilo.css` | El diseño |
 | `construir.py` | La estructura de la página |
 | `capas.py` | Convierte los retratos en texto corrido, un byte por carácter |
-| `suena.py`, `suena.js`, `suena.css` | El leopardo que suena, en `/vivo/`. Es la única página con JavaScript |
+| `suena.py`, `suena.css` | El leopardo que suena, en `/vivo/`, solo con HTML y CSS |
+| `tocar.py`, `suena.json` | Hace la música con el circuito `contador` y la guarda como letras. Solo hace falta para cambiarla: necesita ffmpeg |
 | `kilo.py` | Arma la versión del sitio que entra en 1 KB |
 | `pelaje.py` y `chip.py` | Generan las texturas ASCII del fondo |
 | `vivo.py` | Hace funcionar en la página los circuitos de [`silicio/`](../silicio), solo con CSS |
@@ -68,7 +69,8 @@ GitHub Actions corre lo mismo en Linux y en Windows. La versión de referencia e
 - **El retrato es texto.** Se mueve con CSS, también con JavaScript y SVG desactivados.
 - **La lente sigue al mouse solo con CSS.** Una grilla invisible detecta la posición con `:hover` y `:has()`. La lente y el chip se mueven en sentidos opuestos, así nada se redibuja.
 - **En reposo no gasta.** Las animaciones terminan solas y el leopardo se duerme. Se despierta con el mouse.
-- **El código fuente es ASCII puro.** Las tildes van como entidades HTML, y el leopardo aparece al abrir el código.
+- **El código fuente es ASCII puro**, también el de los programas que arman el sitio. Una prueba falla si aparece otra letra. Las tildes van como entidades HTML, y el leopardo aparece al abrir el código.
+- **La música son letras.** En `/vivo/` el sonido va escrito en el HTML, y esas letras están acomodadas para dibujar al leopardo. El dibujo sigue a la música con `:playing`, que en CSS dice si un audio está sonando. Sin JavaScript no se puede escuchar un micrófono ni usar otra canción.
 - **La animación se puede pausar** y queda quieta si tu sistema pide menos movimiento.
 
 - **Hay una frase que el HTML no contiene.** La calcula un circuito mientras se muestra. Tiene un costo: un lector de pantalla y un buscador tampoco la leen. Por eso el resto del texto sigue siendo texto.
@@ -94,7 +96,7 @@ Guarda un respaldo antes de empezar y no borra historia.
 
 ### English
 
-Agustín Lanza's personal site: a snow leopard made of text, HTML and CSS, with no JavaScript. Only `/en/vivo/`, where the leopard plays music, uses it. Run `python construir.py` to build it into `docs/`. The site is written in Zarpa, a small language where a promise without an attack that breaks it does not compile.
+Agustín Lanza's personal site: a snow leopard made of text, HTML and CSS, with no JavaScript on any page. At [`/en/vivo/`](https://lanza17.github.io/Lanza17/en/vivo/) the leopard plays music: the sound is written in the HTML as letters, and those letters draw the leopard. Run `python construir.py` to build it into `docs/`. The site is written in Zarpa, a small language where a promise without an attack that breaks it does not compile.
 
 ### Licencia
 

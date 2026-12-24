@@ -34,7 +34,7 @@ def proponer(entradas, salidas, r):
 
 
 def demostrar(cl):
-    """Demostración de que cl no se puede cumplir, con los pasos justificados (formato LRAT)."""
+    """Demostracion de que cl no se puede cumplir, con los pasos justificados (formato LRAT)."""
     with Solver("cadical195", bootstrap_with=cl, with_proof=True) as b:
         if b.solve():
             raise ValueError("se puede cumplir")
@@ -112,7 +112,7 @@ def demostrar(cl):
                 k += 1
         if choque is None:
             raise ValueError("un paso no se justifica solo")
-        # Solo las cláusulas que llevan al choque, en el orden en que se usan.
+        # Solo las clausulas que llevan al choque, en el orden en que se usan.
         hacen_falta, pistas = {-l for l in base[choque]}, [choque]
         for l in reversed(orden):
             if l in hacen_falta:
@@ -123,7 +123,7 @@ def demostrar(cl):
         if not lits:
             break
         sumar(sigue, lits)
-    # De atrás para adelante, quedan solo los pasos que sirven.
+    # De atras para adelante, quedan solo los pasos que sirven.
     sirven = {sigue}
     for i in range(sigue, len(cl), -1):
         if i in sirven:
@@ -147,7 +147,7 @@ def entero(tabla):
 
 
 def frase(texto, letras, bits):
-    """Las tablas que convierten cada posición de la frase en el número de su letra."""
+    """Las tablas que convierten cada posicion de la frase en el numero de su letra."""
     return {f"n{h}": entero(letras.index(l) >> h & 1 for l in texto) for h in range(bits)}
 
 

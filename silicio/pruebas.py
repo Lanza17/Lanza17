@@ -1,4 +1,4 @@
-"""Ataca al lenguaje, al verificador y a la traducción matemática. Uso: python pruebas.py"""
+"""Ataca al lenguaje, al verificador y a la traduccion matematica. Uso: python pruebas.py"""
 import lzma
 import random
 import unittest
@@ -40,7 +40,7 @@ class Dibujo(unittest.TestCase):
         self.assertEqual(c.salida(), {"s": 0b1000})
 
     def test_dibujos_rotos(self):
-        self.rechaza("a ---+\n\nb --[&]-- s", "unión suelta|falta el cable")
+        self.rechaza("a ---+\n\nb --[&]-- s", "union suelta|falta el cable")
         self.rechaza("a ---+\n     |\nb --[&]--", "cable suelto")
         self.rechaza("a ---+\n     |\nb --[?]-- s", "no conozco la pieza")
         self.rechaza("a ---+\n     |\nb --[&]-~ s", "no conozco el signo")
@@ -86,7 +86,7 @@ class Verificador(unittest.TestCase):
             verificar.revisar(cl, "\n".join(lineas[:-1]))
         with self.assertRaises(Error):
             verificar.revisar(cl, lineas[-1])
-        # Romper cualquier paso: sacar la primera pista o inventar una cláusula vacía.
+        # Romper cualquier paso: sacar la primera pista o inventar una clausula vacia.
         for i in random.Random(17).sample(range(len(lineas)), 60):
             numeros = lineas[i].split()
             corte = numeros.index("0", 1)
@@ -96,7 +96,7 @@ class Verificador(unittest.TestCase):
                         verificar.revisar(cl, "\n".join([*lineas[:i], " ".join(roto), *lineas[i + 1:]]))
 
     def test_no_demuestra_lo_que_es_falso(self):
-        """Con 5 piezas el sumador existe: la demostración de 4 no puede servir para 5."""
+        """Con 5 piezas el sumador existe: la demostracion de 4 no puede servir para 5."""
         c, _ = verificar.abrir(SUMADOR)
         cl, _ = minimo.clausulas(3, [t for _, t in sorted(c.salida().items())], 5)
         with self.assertRaises(Error):
@@ -104,7 +104,7 @@ class Verificador(unittest.TestCase):
 
 
 def tamanos(hasta):
-    """Por fuerza bruta: la menor cantidad de piezas para cada función de 3 bits, y para el sumador."""
+    """Por fuerza bruta: la menor cantidad de piezas para cada funcion de 3 bits, y para el sumador."""
     base = [0b10101010, 0b11001100, 0b11110000]
     menor, sumador = {}, None
 
@@ -128,7 +128,7 @@ def tamanos(hasta):
 
 
 class Matematica(unittest.TestCase):
-    """La traducción a cláusulas se compara con la fuerza bruta, que no usa nada de ella."""
+    """La traduccion a clausulas se compara con la fuerza bruta, que no usa nada de ella."""
 
     def test_el_sumador_no_sale_con_cuatro(self):
         self.assertIsNone(tamanos(4)[1])
@@ -145,7 +145,7 @@ class Matematica(unittest.TestCase):
                 continue
             for r in (1, 2, 3):
                 with Solver("cadical195", bootstrap_with=minimo.clausulas(3, [f], r)[0]) as b:
-                    # Con r piezas, todas necesarias, tiene que salir justo cuando r es el mínimo.
+                    # Con r piezas, todas necesarias, tiene que salir justo cuando r es el minimo.
                     if r <= menor.get(f, 4):
                         self.assertEqual(b.solve(), r == menor.get(f, 4), (f, r))
 

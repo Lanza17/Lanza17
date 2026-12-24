@@ -1,8 +1,8 @@
-"""El leopardo de ascii-hero.gif como texto SVG, con animación suave y liviana.
+"""El leopardo de ascii-hero.gif como texto SVG, con animacion suave y liviana.
 
-Cada celda de la grilla de 120x60 es un carácter real. La respiración es un
+Cada celda de la grilla de 120x60 es un caracter real. La respiracion es un
 fundido entre dos estados del retrato (tenue y brillante) que baja por franjas,
-así que hacen falta pocas animaciones y casi no hay texto repetido. El fundido
+asi que hacen falta pocas animaciones y casi no hay texto repetido. El fundido
 avanza en 26 pasos: se ve continuo y el navegador redibuja mucho menos.
 """
 import base64
@@ -44,7 +44,7 @@ def state(gain):
 
 
 def chars(cells):
-    """Un <text> por nivel de brillo; cada carácter lleva su x y su y."""
+    """Un <text> por nivel de brillo; cada caracter lleva su x y su y."""
     levels = defaultdict(list)
     for y, x, g, lv in cells:
         if g:

@@ -1,4 +1,4 @@
-"""El circuito que vive abajo del pelaje, en ASCII. También es un mosaico sin costuras.
+"""El circuito que vive abajo del pelaje, en ASCII. Tambien es un mosaico sin costuras.
 
 Se parte el plano en bloques, como en un chip real: entre bloque y bloque quedan
 canales con pistas, y cada bloque se llena con un tipo de celda.
@@ -14,7 +14,7 @@ CELDAS = ["[]", "::", "|:", "=-", "##", "||", "+-", "01", ".:"]
 
 
 def partir(rng, x, y, w, h):
-    """Divide un rectángulo dejando un canal de pistas entre las partes."""
+    """Divide un rectangulo dejando un canal de pistas entre las partes."""
     if w > 26 or (w > 14 and w > 2.6 * h):
         c = int(rng.integers(w // 3, 2 * w // 3))
         return partir(rng, x, y, c - 1, h) + partir(rng, x + c + 2, y, w - c - 2, h)
@@ -50,7 +50,7 @@ def mosaico(oculto=""):
             plano[y + h // 2, x + 1:x + w - 1] = "="
     if oculto:
         if not re.fullmatch(r"[a-z ]{1,16}", oculto):
-            raise ValueError("La palabra oculta lleva hasta 16 letras minúsculas sin acento.")
+            raise ValueError("La palabra oculta lleva hasta 16 letras minusculas sin acento.")
         x, y, w, h = max((b for b in bloques if b[2] > len(oculto) + 6), key=lambda b: (b[3], b[2]))
         c = x + (w - len(oculto) - 2) // 2
         plano[y + h // 2, c:c + len(oculto) + 2] = list(f" {oculto} ")

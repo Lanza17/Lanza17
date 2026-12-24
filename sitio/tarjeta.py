@@ -1,6 +1,6 @@
 """Genera la imagen que muestran LinkedIn, WhatsApp o X al compartir el enlace.
 
-La página no la carga: solo la piden esas redes. Uso: python tarjeta.py
+La pagina no la carga: solo la piden esas redes. Uso: python tarjeta.py
 Necesita Chrome, Chromium o Edge y Pillow.
 """
 import shutil
@@ -21,7 +21,7 @@ QUIETO = "*,::after{animation:none!important}"
 def main():
     chrome = next(filter(None, map(shutil.which, ("google-chrome", "chromium", "chrome", "msedge"))), None)
     if not chrome:
-        sys.exit("No encontré Chrome, Chromium ni Edge.")
+        sys.exit("No encontre Chrome, Chromium ni Edge.")
     leo, _ = capas.leopardo_html()
     textos, _, _ = zarpa.leer((construir.RAIZ / "sitio.zarpa").read_text("ascii"))
     for lang, t in textos.items():
@@ -30,7 +30,7 @@ body{{width:1200px;height:630px;overflow:hidden;position:relative}}
 .arte{{position:absolute;right:20px;top:12px;width:560px}}
 div.x{{position:absolute;left:64px;top:150px;font:700 50px/1.16 var(--mono);letter-spacing:-.045em;color:var(--strong)}}
 p{{position:absolute;left:64px;bottom:64px;font-size:24px;color:var(--gold);font-weight:700}}</style>
-<div class="x">{"<br>".join(t["og"])}</div><p>Agustín Lanza</p>{construir.arte(leo, capas.COLUMNAS, "")}"""
+<div class="x">{"<br>".join(t["og"])}</div><p>Agust\u00edn Lanza</p>{construir.arte(leo, capas.COLUMNAS, "")}"""
         with tempfile.TemporaryDirectory() as tmp:
             origen, foto = Path(tmp) / "a.html", Path(tmp) / "a.png"
             origen.write_text(cuerpo, encoding="utf-8")
