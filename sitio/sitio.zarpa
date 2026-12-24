@@ -16,19 +16,21 @@ pagina es
   intro: Soy Agust\'in Lanza, desarrollador y t\'ecnico en IT. Trabajo en remoto, desde la Patagonia, con equipos que quieren usar agentes de IA sin resignar calidad.
   cta: Escribime
   suena_titulo: Toc\'a el leopardo. Agust\'in Lanza
-  suena_descripcion: Un leopardo hecho de letras que te sigue con los ojos y suena, sin JavaScript. La m\'usica la calcula un chip dibujado en ASCII.
+  suena_descripcion: Un leopardo hecho de texto que se mueve como agua, te sigue con los ojos y suena. La m\'usica la calcula un chip dibujado en ASCII.
   suena_h: Toc\'a el leopardo
-  suena_p: Mov\'e el mouse: te sigue y deja olas. Toc\'a una tecla: suena.
-  suena_letras: Ac\'a no hay JavaScript. El sonido son letras escritas en el c\'odigo, y esas letras dibujan al leopardo. 
-  suena_ver: Miralas
-  letras_titulo: La canci\'on, letra por letra. Agust\'in Lanza
-  letras_p: Estas letras son la canci\'on entera, en el mismo orden en que est\'an en el c\'odigo. Los espacios no suenan: solo dibujan.
-  letras_codigo: Ver el c\'odigo
-  letras_cerca: Acercar o alejar
-  suena_cancion: Que toque el chip
-  suena_nota: Nota
-  suena_viejo: Tu navegador es viejo para esto: vas a escuchar la m\'usica, pero el dibujo no la va a seguir.
-  suena_codigo: Alejate hasta que las letras se junten. Esto es la canci\'on, y es el leopardo.
+  suena_p: Hac\'e clic y mov\'e el mouse. La melod\'ia la calcula un chip de 11 piezas, y vos le cambi\'as los bits. Si arrastr\'as, es un arpa. Tambi\'en suena con las teclas A a L.
+  suena_sin: Sin JavaScript el leopardo se queda quieto. El resto del sitio funciona igual.
+  suena_mudo: Silencio
+  suena_volver: Volver al chip
+  suena_mic: Que escuche mi micr\'ofono
+  suena_compu: Que escuche mi compu
+  suena_parar: Dejar de escuchar
+  suena_si: Escucho, pero no grabo. Nada sale de tu computadora.
+  suena_no: Sin permiso no escucho nada. Sigue tocando el chip.
+  suena_sinsonido: No lleg\'o sonido. Prob\'a de nuevo y activ\'a "compartir audio" en esa ventana.
+  suena_pausa: Pausa
+  suena_cancion: Usar una canci\'on m\'ia
+  suena_error: No pude leer ese archivo. Prob\'a con un MP3.
   suena_link: Tocalo y suena
   kilo_p: Despu\'es mido lo que entregan. Agust\'in Lanza, IT en la Patagonia. Esto pesa menos de 1 KB.
   kilo_mas: Sitio completo
@@ -134,19 +136,21 @@ pagina en
   intro: I'm Agust\'in Lanza, a developer and IT technician. I work remotely, from Patagonia, with teams that want to use AI agents without giving up quality.
   cta: Write to me
   suena_titulo: Play the leopard. Agust\'in Lanza
-  suena_descripcion: A leopard made of letters that follows you with its eyes and makes music, without JavaScript. The melody is worked out by a chip drawn in ASCII.
+  suena_descripcion: A leopard made of text that moves like water, follows you with its eyes and makes music. The melody is worked out by a chip drawn in ASCII.
   suena_h: Play the leopard
-  suena_p: Move the mouse: it follows you and leaves waves. Press a key: it plays.
-  suena_letras: There is no JavaScript here. The sound is letters written in the code, and those letters draw the leopard.
-  suena_ver: Look at them
-  letras_titulo: The song, letter by letter. Agust\'in Lanza
-  letras_p: These letters are the whole song, in the same order they have in the code. The spaces make no sound: they only draw.
-  letras_codigo: See the code
-  letras_cerca: Zoom in or out
-  suena_cancion: Let the chip play
-  suena_nota: Note
-  suena_viejo: Your browser is too old for this: you will hear the music, but the drawing won't follow it.
-  suena_codigo: Zoom out until the letters merge. This is the song, and it is the leopard.
+  suena_p: Click and move the mouse. An 11-gate chip works out the melody, and you change its bits. Drag, and it is a harp. Keys A to L play too.
+  suena_sin: Without JavaScript the leopard stays still. The rest of the site works the same.
+  suena_mudo: Mute
+  suena_volver: Back to the chip
+  suena_mic: Listen to my microphone
+  suena_compu: Listen to my computer
+  suena_parar: Stop listening
+  suena_si: I listen, but I don't record. Nothing leaves your computer.
+  suena_no: Without permission I hear nothing. The chip keeps playing.
+  suena_sinsonido: No sound came through. Try again and turn on "share audio" in that window.
+  suena_pausa: Pause
+  suena_cancion: Use my own song
+  suena_error: I could not read that file. Try an MP3.
   suena_link: Touch it and it plays
   kilo_p: Then I measure what they deliver. Agust\'in Lanza, IT in Patagonia. This page weighs under 1 KB.
   kilo_mas: Full site

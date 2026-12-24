@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.7.0, 2026-12-24
+
+- Vuelve el leopardo que se mueve como agua y hace música con el mouse, en `/vivo/`, tal como era en la 1.5.0. Es la única página con JavaScript.
+- Se saca la versión sin JavaScript de la 1.6.0, junto con `/vivo/letras/`. El código de los programas sigue siendo ASCII puro.
+
 ## 1.6.0, 2026-12-24
 
 - Ninguna página usa JavaScript. El leopardo que suena, en `/vivo/`, está hecho de nuevo solo con HTML y CSS: sigue al mouse, tiene seis teclas y toca la canción del circuito.

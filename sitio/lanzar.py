@@ -12,7 +12,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
 SUMAS = RAIZ / "SHA256SUMS"
-VERSION = "1.6.0"
+VERSION = "1.7.0"
 AFUERA = {".git", "__pycache__", ".venv", "SHA256SUMS"}
 
 

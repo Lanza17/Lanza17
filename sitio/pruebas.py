@@ -1,5 +1,4 @@
 """Ataca al lenguaje: programas que Zarpa tiene que rechazar. Uso: python pruebas.py"""
-import base64
 import unittest
 
 import construir
@@ -80,7 +79,7 @@ class Sitio(unittest.TestCase):
 
 
 class Sonora(unittest.TestCase):
-    """La pagina que suena promete no tener nada ejecutable. Tambien se ataca."""
+    """La unica pagina con JavaScript tambien tiene promesas, y tambien se atacan."""
 
     @classmethod
     def setUpClass(cls):
@@ -90,33 +89,27 @@ class Sonora(unittest.TestCase):
         self.assertIsNone(suena.revisar(self.pagina))
 
     def test_ataques(self):
-        for ataque in ("<script>1</script>", "<svg onload=1>", "<b onclick=1>", '<a href="javascript:1">', "<iframe>",
-                       '<audio src="https://x.test/a.webm">', "\u00f1", " " * suena.LIMITE):
-            self.assertIsNotNone(suena.revisar(self.pagina.replace("</main>", ataque + "</main>")), ataque[:30])
+        for ataque in ("new MediaRecorder(flujo)", "new RTCPeerConnection()", "fetch('https://x.test')", "eval('1')"):
+            self.assertIsNotNone(suena.revisar(self.pagina.replace("</script>", ataque + "</script>")), ataque)
         self.assertIsNotNone(suena.revisar(self.pagina.replace("default-src 'none'", "default-src *")))
-        self.assertIsNotNone(suena.revisar(self.pagina.replace("default-src 'none'", "default-src 'none'; script-src *")))
+        self.assertIsNotNone(suena.revisar(self.pagina + " " * suena.LIMITE))
 
-    def test_las_letras_que_dibujan_son_el_sonido(self):
-        dibujo = self.pagina[self.pagina.index('id="cancion"'):]
-        dibujo = dibujo[dibujo.index("base64,") + 7:]
-        letras = "".join(dibujo[:dibujo.index('"')].split())
-        self.assertEqual(letras, suena.guardado()["cancion"])
-        a_la_vista = (construir.DESTINO / "vivo/letras/index.html").read_text("ascii")
-        self.assertEqual("".join(a_la_vista[a_la_vista.index("<pre"):a_la_vista.index("</pre>")].partition(">")[2].split()), letras)
-        self.assertTrue(base64.b64decode(letras, validate=True).startswith(b"\x1aE\xdf\xa3"))  # la firma de un archivo WebM
+    def test_la_huella_es_la_del_programa(self):
+        programa = self.pagina[self.pagina.index("<script>") + 8:self.pagina.index("</script>")]
+        self.assertIn(f"script-src {suena.huella(programa)};", self.pagina)
 
 
 class Codigo(unittest.TestCase):
-    def test_todo_el_codigo_es_ascii_y_no_hay_javascript(self):
+    def test_todo_el_codigo_es_ascii_y_solo_el_leopardo_usa_javascript(self):
         raiz = construir.RAIZ.parent
         archivos = [f for carpeta in ("sitio", "silicio", ".github/workflows") for f in (raiz / carpeta).rglob("*")
                     if f.suffix in (".py", ".css", ".html", ".zarpa", ".json", ".ps1", ".yml", ".js", ".mjs")]
         self.assertGreater(len(archivos), 20)
         for f in archivos:
             self.assertTrue(f.read_bytes().isascii(), f"{f} tiene letras que no son ASCII")
-            self.assertNotIn(f.suffix, (".js", ".mjs"), f"{f} es JavaScript")
-            if f.suffix == ".html":
+            if f.suffix == ".html" and f.parent.name != "vivo":
                 self.assertNotRegex(f.read_text("ascii"), r"(?i)<script|javascript:|\son\w+\s*=", f"{f} tiene JavaScript")
+        self.assertEqual([f.name for f in archivos if f.suffix in (".js", ".mjs")], ["suena.js"])
 
 
 if __name__ == "__main__":
