@@ -21,7 +21,7 @@ SUAVE = ('<filter id="soft" color-interpolation-filters="sRGB" x="-30%" y="-30%"
          '<radialGradient id="g"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>')
 
 
-MEDIO = 24  # renglones que se escriben; el resto se arma corriéndolos media vuelta
+MEDIO = 24  # renglones que se escriben; el resto se arma corriendolos media vuelta
 
 
 def tiles(rows, w, h, cls):
@@ -35,7 +35,7 @@ def tiles(rows, w, h, cls):
 
 
 def shade(zonas):
-    """Apaga el fondo detrás de los textos para que siempre se lean. Un solo trazo y un solo desenfoque."""
+    """Apaga el fondo detras de los textos para que siempre se lean. Un solo trazo y un solo desenfoque."""
     d = "".join(f"M{x:g} {y:g}h{w:g}v{h:g}h-{w:g}z" for x, y, w, h in zonas)
     return f'<path d="{d}" fill="{PALETTES["dark"]["bg"]}" filter="url(#soft)"/>'
 

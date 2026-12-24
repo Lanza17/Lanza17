@@ -1,8 +1,8 @@
-"""El leopardo de ascii-hero.gif como texto SVG: un byte por carácter.
+"""El leopardo de ascii-hero.gif como texto SVG: un byte por caracter.
 
 La grilla de 120x60 se escribe como texto corrido, sin guardar colores ni una
-posición por letra. La luz sale del propio ASCII: un filtro mide lo tupidos que
-están los caracteres alrededor de cada uno y con eso decide su brillo.
+posicion por letra. La luz sale del propio ASCII: un filtro mide lo tupidos que
+estan los caracteres alrededor de cada uno y con eso decide su brillo.
 """
 import base64
 import html
@@ -40,15 +40,15 @@ def state(gain):
     return np.where(FG, glyph, 0), level
 
 
-# Cuánta luz recibe un carácter según lo tupidos que están sus vecinos. Ajustada contra
-# el retrato de nueve capas de brillo: a escala de un carácter coinciden en r = 0,99.
+# Cuanta luz recibe un caracter segun lo tupidos que estan sus vecinos. Ajustada contra
+# el retrato de nueve capas de brillo: a escala de un caracter coinciden en r = 0,99.
 CURVA = ".19 .25 .58 .77 .93 .97 .97 .97 .97 .97 .97"
 LUZ = ('<filter id="z"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2"/><feComponentTransfer>'
        f'<feFuncA type="table" tableValues="{CURVA}"/></feComponentTransfer><feComposite in="SourceGraphic" operator="in"/></filter>')
 
 
 def renglones(filas, cw=CW, ch=CH, base=6):
-    """Texto corrido: un byte por carácter y una sola posición por renglón."""
+    """Texto corrido: un byte por caracter y una sola posicion por renglon."""
     out = []
     for y, fila in enumerate(filas):
         t = fila.strip()

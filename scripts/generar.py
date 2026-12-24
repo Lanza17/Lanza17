@@ -1,7 +1,7 @@
 """Genera todos los SVG del perfil y los banners de repositorio.
 
   python generar.py                                   perfil completo en .github/assets
-  python generar.py banner mi-repo "Qué resuelve"     banner del repo, oscuro y claro
+  python generar.py banner mi-repo "Que resuelve"     banner del repo, oscuro y claro
 """
 import html
 import os
@@ -28,10 +28,10 @@ OUT = Path(__file__).resolve().parent.parent / ".github" / "assets"
 
 COPY = {
     "en": dict(hook=["I direct", "AI agents.", "Then I measure", "what they ship."],
-               who=["Agustín Lanza, developer and IT technician.", "Remote, from Patagonia."],
+               who=["Agust\xedn Lanza, developer and IT technician.", "Remote, from Patagonia."],
                cta="[ Visit my site ]", foot="This is not a video. It falls asleep on its own."),
-    "es": dict(hook=["Dirijo", "agentes de IA.", "Después mido", "lo que entregan."],
-               who=["Agustín Lanza, desarrollador y técnico en IT.", "En remoto, desde la Patagonia."],
+    "es": dict(hook=["Dirijo", "agentes de IA.", "Despu\xe9s mido", "lo que entregan."],
+               who=["Agust\xedn Lanza, desarrollador y t\xe9cnico en IT.", "En remoto, desde la Patagonia."],
                cta="[ Entrar a mi sitio ]", foot="No es un video. Se duerme solo."),
 }
 
@@ -71,12 +71,17 @@ class Sheet:
 
 HERO_CSS = (
     FONDO_CSS +
-    # Todo termina solo: la sombra pasa cinco veces, cierra los ojos y no se dibuja nada más.
+    # Todo termina solo: la sombra pasa cinco veces, cierra los ojos y no se dibuja nada mas.
     "@keyframes sleep{to{opacity:.08}}"
     ".blink{animation:blink 6.5s steps(5) 4,sleep 2s steps(16) 27s forwards}"
     ".laser{fill:#f5a524}@keyframes burn{from{transform:translateY(-380px)}}.burn{animation:burn 2.4s steps(60)}"
     "@keyframes tour{0%{transform:translate(var(--a))}33%{transform:translate(var(--b))}66%{transform:translate(var(--c))}}"
     ".lens{opacity:.5;animation:tour 27s steps(90),borra 27s steps(81)}@keyframes borra{0%,70%{opacity:1}}")
+
+
+def ascii_puro(texto):
+    """Cada archivo sale en ASCII: lo que no entra va como entidad y el navegador muestra lo mismo."""
+    return texto.encode("ascii", "xmlcharrefreplace")
 
 
 def leopard(x, y, k):
@@ -134,7 +139,7 @@ def seal_css(palette):
 
 def banner(name, tagline, palette):
     if len(name) > 44 or len(tagline) > 48:
-        raise SystemExit("Máximo: 44 caracteres para el nombre y 48 para la frase.")
+        raise SystemExit("M\xe1ximo: 44 caracteres para el nombre y 48 para la frase.")
     s = Sheet(92, 20, 20)
     s.box(0, 0, 92, 20, "LANZA17")
     s.out.append(f'<text x="{s.pad + 4 * CW}" y="{s.pad + 9 * LH + 4}" class="b" font-size="{FS * 1.6 if len(name) <= 28 else FS}">'
@@ -164,7 +169,7 @@ def tintas():
 
 
 def reducir(imagen):
-    """Cada píxel pasa a la tinta más cercana: medio byte por píxel, sin tramado."""
+    """Cada pixel pasa a la tinta mas cercana: medio byte por pixel, sin tramado."""
     px, paleta = np.asarray(imagen).astype(int), tintas()
     codigo = px[..., 0] << 16 | px[..., 1] << 8 | px[..., 2]
     colores, donde = np.unique(codigo, return_inverse=True)
@@ -177,17 +182,17 @@ def reducir(imagen):
 
 
 def still(svg, target):
-    """Imagen fija para navegadores que bloquean SVG, como Tor en el nivel Más seguro."""
+    """Imagen fija para navegadores que bloquean SVG, como Tor en el nivel Mas seguro."""
     browser = find_browser()
     if not browser:
-        print(f"Sin Chrome ni Edge: no se generó {target.name}")
+        print(f"Sin Chrome ni Edge: no se gener\xf3 {target.name}")
         return
     w, h = map(int, re.search(r'width="(\d+)" height="(\d+)"', svg).groups())
-    # Chrome recorta las ventanas muy chicas: se captura de más y se corta.
+    # Chrome recorta las ventanas muy chicas: se captura de mas y se corta.
     with tempfile.TemporaryDirectory() as tmp:
         source, shot = Path(tmp) / "a.svg", Path(tmp) / "a.png"
         svg = re.sub(r"<text[^>]*>(This is not a video|No es un video)[^<]*</text>", "", svg)
-        source.write_text(svg.replace("</style>", STILL + "</style>", 1), encoding="utf-8")
+        source.write_bytes(ascii_puro(svg.replace("</style>", STILL + "</style>", 1)))
         subprocess.run([browser, "--headless=new", "--hide-scrollbars", "--force-device-scale-factor=1.5",
                         "--default-background-color=00000000", f"--user-data-dir={tmp}/p", f"--window-size={max(w, 500)},{max(h, 500)}",
                         *(["--no-sandbox"] if sys.platform == "linux" else []),
@@ -199,7 +204,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     if len(sys.argv) == 4 and sys.argv[1] == "banner":
         for p in PALETTES:
-            (OUT / f"{sys.argv[2]}-{p}.svg").write_text(banner(sys.argv[2], sys.argv[3], p), encoding="utf-8")
+            (OUT / f"{sys.argv[2]}-{p}.svg").write_bytes(ascii_puro(banner(sys.argv[2], sys.argv[3], p)))
         still(banner(sys.argv[2], sys.argv[3], "dark"), OUT / f"{sys.argv[2]}.png")
         return
     files = {"leopardo.svg": leopardo.standalone()}
@@ -210,14 +215,14 @@ def main():
     fijas = {n.replace(".svg", ".png"): t for n, t in files.items() if n != "leopardo.svg"} | reactivo.fijas()
     files |= {n: t for n, t in reactivo.todas().items() if not n.startswith("nada-")}
     for name, text in files.items():
-        (OUT / name).write_text(text, encoding="utf-8")
+        (OUT / name).write_bytes(ascii_puro(text))
     with ThreadPoolExecutor(3) as cola:
         list(cola.map(lambda f: still(f[1], OUT / f[0]), fijas.items()))
     for lang, nombre in (("en", "README.md"), ("es", "README.es.md")):
         ruta = OUT.parent.parent / nombre
         antes, _, resto = ruta.read_text(encoding="utf-8").partition("<!-- reactivo -->\n")
         despues = resto.partition("<!-- /reactivo -->")[2]
-        ruta.write_text(f"{antes}<!-- reactivo -->\n{reactivo.bloque(lang)}<!-- /reactivo -->{despues}", encoding="utf-8")
+        ruta.write_bytes(ascii_puro(f"{antes}<!-- reactivo -->\n{reactivo.bloque(lang)}<!-- /reactivo -->{despues}"))
 
 
 if __name__ == "__main__":

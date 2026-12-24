@@ -1,7 +1,7 @@
 """Lo que reacciona dentro del README, sin JavaScript.
 
-GitHub no deja pasar scripts ni el mouse, pero sí <picture> con cualquier consulta
-de medios y <details>. Con eso el navegador elige qué dibujo mostrar según la
+GitHub no deja pasar scripts ni el mouse, pero si <picture> con cualquier consulta
+de medios y <details>. Con eso el navegador elige que dibujo mostrar segun la
 ventana, la pantalla y el puntero, y un clic abre una nota.
 """
 import html
@@ -13,7 +13,7 @@ from lienzo import FONT, PALETTES, words
 
 P = PALETTES["dark"]
 BG, CW, CH = P["bg"], 5, 7
-# Desde qué ancho de ventana se usa cada mirada. Los dos primeros son de celular.
+# Desde que ancho de ventana se usa cada mirada. Los dos primeros son de celular.
 ANCHOS = [0, 390, 600, 740, 860, 980, 1100, 1220, 1340, 1460, 1600, 1800, 2100]
 NOTAS = [("A3", (220.0,)), ("C4", (261.63,)), ("E4", (329.63,)), ("Am", (220.0, 261.63, 329.63))]
 
@@ -23,8 +23,8 @@ COPY = {
                espejo=dict(puntero="POINTER", tema="THEME", nitidez="PIXELS", color="COLOR", forma="WINDOW", ritmo="MOTION"),
                valores=dict(mouse="MOUSE", dedo="TOUCH", dark="DARK", light="LIGHT", wide="WIDE", tall="TALL", si="ON", no="OFF"),
                nada="WON'T TELL"),
-    "es": dict(ojos="Mové el borde de esta ventana.", ojos_movil="Girá el teléfono.",
-               sonido="Acá suena en silencio.", abrir="[ Abrilo con sonido ]",
+    "es": dict(ojos="Mov\xe9 el borde de esta ventana.", ojos_movil="Gir\xe1 el tel\xe9fono.",
+               sonido="Ac\xe1 suena en silencio.", abrir="[ Abrilo con sonido ]",
                espejo=dict(puntero="PUNTERO", tema="TEMA", nitidez="PIXELES", color="COLOR", forma="VENTANA", ritmo="ANIMACION"),
                valores=dict(mouse="MOUSE", dedo="DEDO", dark="OSCURO", light="CLARO", wide="ANCHA", tall="ALTA", si="SI", no="NO"),
                nada="NO TE DICE"),
@@ -86,7 +86,7 @@ def mirada(i, c):
 
 
 def celda(titulo, valor):
-    """Se ve a un tercio del ancho, también en el celular: por eso la letra es grande."""
+    """Se ve a un tercio del ancho, tambien en el celular: por eso la letra es grande."""
     return hoja(300, 120, words(20, 42, titulo, 24, "m", False) + words(20, 92, valor, 42, "a"), f"{titulo}: {valor}")
 
 
@@ -116,7 +116,7 @@ def tecla(nombre, hz):
 
 
 def espectro(cols, filas, cuadros=16):
-    """Cuadros de un analizador: la, do, mi, y el acorde, cada nota con sus armónicos y su caída."""
+    """Cuadros de un analizador: la, do, mi, y el acorde, cada nota con sus armonicos y su caida."""
     eje = np.geomspace(110, 3520, cols)
     out = []
     for q in range(cuadros):
@@ -170,15 +170,15 @@ ALT = {
     "en": dict(ojos="Two leopard eyes in ASCII. They look toward the edge of your window as you resize it.",
                celdas="What your browser says about {}.", nota="Any page can know this. It needs no permission and no script.",
                tecla="Press to see the note {}.", onda="Waveform of {}, drawn in ASCII.", titulo="Click: it plays sound and follows your mouse"),
-    "es": dict(ojos="Dos ojos de leopardo en ASCII. Miran hacia el borde de tu ventana cuando la cambiás de tamaño.",
-               celdas="Lo que tu navegador dice sobre: {}.", nota="Cualquier página puede saber esto. No necesita permiso ni scripts.",
-               tecla="Tocá para ver la nota {}.", onda="Onda de {}, dibujada en ASCII.", titulo="Un clic: suena y sigue a tu mouse"),
+    "es": dict(ojos="Dos ojos de leopardo en ASCII. Miran hacia el borde de tu ventana cuando la cambi\xe1s de tama\xf1o.",
+               celdas="Lo que tu navegador dice sobre: {}.", nota="Cualquier p\xe1gina puede saber esto. No necesita permiso ni scripts.",
+               tecla="Toc\xe1 para ver la nota {}.", onda="Onda de {}, dibujada en ASCII.", titulo="Un clic: suena y sigue a tu mouse"),
 }
 IMG = ".github/assets/"
 
 
 def foto(fuentes, respaldo, alt, ancho, extra=""):
-    """<picture>: con scripts activados, SVG; si no, como en Tor más seguro, el PNG."""
+    """<picture>: con scripts activados, SVG; si no, como en Tor mas seguro, el PNG."""
     s = "".join(f'<source media="{m}" srcset="{IMG}{f}">' for m, f in fuentes)
     return f'<picture>{s}<img src="{IMG}{respaldo}" width="{ancho}" alt="{html.escape(alt)}"{extra}></picture>'
 

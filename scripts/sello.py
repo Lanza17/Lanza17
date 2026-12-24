@@ -1,7 +1,7 @@
-"""Grabado alquímico en ASCII, con la misma rampa y la misma luz que el leopardo.
+"""Grabado alquimico en ASCII, con la misma rampa y la misma luz que el leopardo.
 
-La escena se calcula como un relieve (uróboros, triángulo, sol y luna) y cada
-celda se convierte en un carácter. La luz da la vuelta al anillo por sectores.
+La escena se calcula como un relieve (uroboros, triangulo, sol y luna) y cada
+celda se convierte en un caracter. La luz da la vuelta al anillo por sectores.
 """
 import numpy as np
 
@@ -10,7 +10,7 @@ import leopardo
 COLS, ROWS, CW, CH = 84, 60, 5, 7
 SIZE = ROWS * CH
 SECTORS, TURN = 20, 3.2
-SS = 2  # submuestras por píxel de alto
+SS = 2  # submuestras por pixel de alto
 
 
 def smooth(edge, width):
@@ -115,7 +115,7 @@ def body(fondo="#0b0906"):
 
 
 def css(ink, gold):
-    """El brillo es transparencia, así el mismo dibujo sirve en oscuro y en claro."""
+    """El brillo es transparencia, asi el mismo dibujo sirve en oscuro y en claro."""
     return leopardo.LETRA + (
         f".leo{{fill:{ink}}}.sun,.veil{{fill:{gold}}}"
         f"@keyframes gira{{0%{{opacity:1}}to{{opacity:1;transform:rotate(1turn)}}}}"
