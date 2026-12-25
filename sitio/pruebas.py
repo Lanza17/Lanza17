@@ -129,6 +129,11 @@ class Manchas(unittest.TestCase):
         self.assertEqual(r, dict(repite=True, mayusculas=True, distintos=300, notas=True, hostil="ascriptx", largo=39, ascii=True))
 
 
+    @unittest.skipUnless(shutil.which("node"), "hace falta Node para correr el programa")
+    def test_los_ejemplos_de_la_portada_salen_del_programa(self):
+        self.assertEqual((construir.RAIZ / "manchas.txt").read_text("ascii"), manchas.calcular())
+
+
 class Codigo(unittest.TestCase):
     def test_todo_el_codigo_es_ascii_y_solo_dos_paginas_usan_javascript(self):
         raiz = construir.RAIZ.parent

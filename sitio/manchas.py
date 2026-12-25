@@ -6,6 +6,7 @@ y la politica de seguridad solo deja correr ese texto exacto. No se conecta a ni
 import html
 import json
 import re
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -50,6 +51,26 @@ def programa(textos):
     texto = re.sub(r"^\s*//.*\n", "", (RAIZ / "manchas.js").read_text("ascii"), flags=re.M)
     texto = re.sub(r"\n\s*", "\n", texto).strip()
     return texto.replace("DATOS", json.dumps(datos(textos), separators=(",", ":")).replace("<", "\\u003c"), 1)
+
+
+NOMBRES = ("Lanza17", "octocat", "hubot")  # los ejemplos de la portada
+RETAZO = """;console.log(NOMBRES.map(n => { const m = manchas(n, 440, 214.5); return n + "\\n" + Array.from({length: 14}, (_, y) => Array.from({length: 38},
+(_, x) => RAMPA[Math.round(Math.max(.08, Math.min(1, .16 + .84 * m(x * 4, y * 6.5) + grano(~(y * 110 + x)) * .16)) * 9)]).join("")).join("\\n"); }).join("\\n"));"""
+
+
+def calcular():
+    """Los retazos de la portada, con el mismo programa que corre en la pagina. Necesita Node."""
+    js = programa({})
+    js = js[:js.index("const $ =")] + RETAZO.replace("NOMBRES", json.dumps(NOMBRES))
+    return subprocess.run(["node", "-"], input=js, capture_output=True, text=True, check=True).stdout
+
+
+def retazos():
+    """El pelaje de cada ejemplo, ya calculado en manchas.txt: la portada no usa JavaScript."""
+    f = (RAIZ / "manchas.txt").read_text("ascii").splitlines()
+    return '<div class="retazos">' + "".join(
+        f'<figure><pre aria-hidden="true">{html.escape(chr(10).join(f[i + 1:i + 15]), quote=False)}</pre><figcaption>{f[i]}</figcaption></figure>'
+        for i in range(0, len(f), 15)) + "</div>"
 
 
 def pagina(lang, t, sitio):
@@ -105,3 +126,7 @@ def revisar(texto):
     if len(texto) > LIMITE:
         return f"pesa {len(texto)} bytes y el tope es {LIMITE}"
     return suena.revisar(texto)
+
+
+if __name__ == "__main__":
+    (RAIZ / "manchas.txt").write_bytes(calcular().encode("ascii"))

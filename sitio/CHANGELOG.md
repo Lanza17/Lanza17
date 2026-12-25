@@ -1,9 +1,19 @@
 # Cambios
 
-## 1.8.0, 2026-12-25
+## 1.9.0, 2026-12-25
 
 - `/manchas/` y `/en/manchas/`: escribís un nombre y sale un leopardo con manchas y melodía propias. Se baja en SVG para ponerlo en un README. El mismo nombre da siempre el mismo leopardo.
 - Usa JavaScript, porque el dibujo se calcula a partir de lo que se escribe. No se conecta a ningún lado.
+
+## 1.8.0, 2026-12-25
+
+- La portada lleva a un índice de proyectos: Leopardo, Leopardo vivo, Silicio, Zarpa y Meta Racing. Cada uno tiene su hoja, con ficha técnica y enlace al código.
+- El leopardo de la portada lleva cotas, como un plano: 79 columnas por 60 filas.
+- Los tres circuitos comparten un panel y se abre uno por vez. El enlace a la palabra cifrada sigue funcionando.
+- Nueva hoja para el leopardo que suena, con la partitura que calcula su chip.
+- Una página propia para las direcciones que no existen.
+- Corregido: el programa que arma la imagen para compartir en redes no arrancaba desde la 1.3.0.
+- La página pasa de 17 a 19 KB comprimida. Sigue en un solo archivo y sin JavaScript.
 
 ## 1.7.0, 2026-12-24
 

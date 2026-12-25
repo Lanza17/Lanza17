@@ -11,7 +11,7 @@ Sitio personal de Agustín Lanza. Un leopardo de las nieves hecho de texto, HTML
 |                          |
 | ARCHIVOS    1            |
 | JAVASCRIPT  0            |
-| COMPRIMIDA  17 KB        |
+| COMPRIMIDA  19 KB        |
 |                          |
 +--------------------------+
 ```
@@ -57,7 +57,7 @@ GitHub Actions corre lo mismo en Linux y en Windows. La versión de referencia e
 | `construir.py` | La estructura de la página |
 | `capas.py` | Convierte los retratos en texto corrido, un byte por carácter |
 | `suena.py`, `suena.js`, `suena.css` | El leopardo que suena, en `/vivo/`. Usa JavaScript |
-| `manchas.py`, `manchas.js`, `manchas.css` | Un leopardo distinto para cada nombre, en `/manchas/`. Usa JavaScript, y da lo mismo en cualquier navegador |
+| `manchas.py`, `manchas.js`, `manchas.css`, `manchas.txt` | Un leopardo distinto para cada nombre, en `/manchas/`. Usa JavaScript. `python manchas.py` rehace los tres ejemplos de la portada (`manchas.txt`) y necesita Node |
 | `kilo.py` | Arma la versión del sitio que entra en 1 KB |
 | `pelaje.py` y `chip.py` | Generan las texturas ASCII del fondo |
 | `vivo.py` | Hace funcionar en la página los circuitos de [`silicio/`](../silicio), solo con CSS |
