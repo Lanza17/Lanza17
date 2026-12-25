@@ -1,5 +1,15 @@
 # Cambios
 
+## 1.8.0, 2026-12-25
+
+- La portada lleva a un índice de proyectos: Leopardo, Leopardo vivo, Silicio, Zarpa y Meta Racing. Cada uno tiene su hoja, con ficha técnica y enlace al código.
+- El leopardo de la portada lleva cotas, como un plano: 79 columnas por 60 filas.
+- Los tres circuitos comparten un panel y se abre uno por vez. El enlace a la palabra cifrada sigue funcionando.
+- Nueva hoja para el leopardo que suena, con la partitura que calcula su chip.
+- Una página propia para las direcciones que no existen.
+- Corregido: el programa que arma la imagen para compartir en redes no arrancaba desde la 1.3.0.
+- La página pasa de 17 a 19 KB comprimida. Sigue en un solo archivo y sin JavaScript.
+
 ## 1.7.0, 2026-12-24
 
 - Vuelve el leopardo que se mueve como agua y hace música con el mouse, en `/vivo/`, tal como era en la 1.5.0. Es la única página con JavaScript.
