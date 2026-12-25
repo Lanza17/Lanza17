@@ -32,11 +32,12 @@ python verificar.py
 | --- | --- | --- |
 | `sumador` | 5 | Suma bien, y no se puede con menos |
 | `multiplicador` | 7 | Multiplica dos números de dos bits, y no se puede con menos |
+| `cuatro` | 9 | Cuenta cuántos de cuatro bits están prendidos, y no se puede con menos |
 | `contador` | 11 | Cuenta cinco bits. Con sumadores comunes son 12. No está demostrado que 11 sea el mínimo |
 | `frase-es`, `frase-en` | 10 y 7 | Calculan cada letra de una frase. No está demostrado que sean mínimos |
 | `cifra` | 5 | Cifra una letra con una clave. Sin la clave, el resultado no da ninguna pista |
 
-El mínimo es entre circuitos hechos con piezas de dos entradas, sin contar negaciones aparte. El mínimo del sumador ya era conocido; acá está la demostración para que la revises.
+El mínimo es entre circuitos hechos con piezas de dos entradas, sin contar negaciones aparte. El mínimo del sumador ya era conocido, y no buscamos si el de `cuatro` también; acá están las demostraciones para que las revises. La de `cuatro` tiene 153.839 pasos y pesa 8,7 MB.
 
 ### II · Cómo se escribe
 
@@ -78,4 +79,4 @@ Sale en Verilog, el lenguaje que usan las herramientas de diseño. Con Yosys se 
 
 ### English
 
-Circuits drawn in ASCII, with proofs. `python verificar.py` checks every circuit on every input and replays a step-by-step proof that the adder needs 5 gates and the 2-bit multiplier needs 7. The search tool is not trusted; the checker is small and needs only Python.
+Circuits drawn in ASCII, with proofs. `python verificar.py` checks every circuit on every input and replays step-by-step proofs that the adder needs 5 gates, the 2-bit multiplier 7 and the 4-bit counter 9. The search tool is not trusted; the checker is small and needs only Python.

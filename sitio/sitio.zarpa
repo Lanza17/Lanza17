@@ -102,6 +102,7 @@ pagina es
   silicio_h: Un chip que pod\'es tocar
   silicio_p: Est\'a dibujado en ASCII y funciona. Suma con {piezas} piezas de dos cables. Con {menos} no se puede, y est\'a demostrado.
   suma_p: Prend\'e las entradas y segu\'i los cables. La demostraci\'on tiene {pasos} pasos y cualquiera puede revisarla.
+  cuatro_p: Este cuenta cu\'antas de las cuatro est\'an prendidas. Usa {piezas_c} piezas. Con {menos_c} no se puede: la demostraci\'on tiene {pasos_c} pasos, y se revisa con Python solo.
   frase_t: Una frase que calcula el circuito
   frase_p: El HTML no sabe qu\'e dice esa frase. Tiene 16 lugares vac\'ios, y este circuito de {piezas_f} piezas calcula cada letra. Busc\'ala en el c\'odigo fuente: no est\'a. Pas\'a por una letra para ver qu\'e cables la prenden.
   silicio_link: Ver los circuitos y sus demostraciones
@@ -221,6 +222,7 @@ pagina en
   silicio_h: A chip you can touch
   silicio_p: It is drawn in ASCII and it works. It adds with {piezas} two-input gates. With {menos} it cannot be done, and that is proven.
   suma_p: Switch the inputs on and follow the wires. The proof has {pasos} steps and anyone can check it.
+  cuatro_p: This one counts how many of the four are on. It takes {piezas_c} gates. With {menos_c} it cannot be done: the proof has {pasos_c} steps, and plain Python checks it.
   frase_t: A sentence computed by the circuit
   frase_p: The HTML does not know what that sentence says. It holds 16 empty slots, and this {piezas_f}-gate circuit computes each letter. Look for it in the source code: it is not there. Point at a letter to see which wires light it.
   silicio_link: See the circuits and their proofs

@@ -86,11 +86,18 @@ class Verificador(unittest.TestCase):
             verificar.revisar(cl, "\n".join(lineas[:-1]))
         with self.assertRaises(Error):
             verificar.revisar(cl, lineas[-1])
-        # Romper cualquier paso: sacar la primera pista o inventar una clausula vacia.
-        for i in random.Random(17).sample(range(len(lineas)), 60):
+        # Romper cualquier paso: sacar la primera pista o inventar una clausula vacia. Hay pasos que ya
+        # chocan sin usar lo que agregan: ahi la clausula vacia es verdad, y no cuenta como rotura.
+        sabe = dict(enumerate(cl, 1))
+        for linea in lineas:
+            numeros = [int(x) for x in linea.split()]
+            sabe[numeros[0]] = numeros[1:numeros.index(0, 1)]
+        for i in range(len(lineas)):
             numeros = lineas[i].split()
             corte = numeros.index("0", 1)
-            for roto in (numeros[:corte + 1] + numeros[corte + 2:], [numeros[0], "0", *numeros[corte + 1:]]):
+            usa = {l for p in numeros[corte + 1:-1] for l in sabe[int(p)]} & set(sabe[int(numeros[0])])
+            vacia = [numeros[0], "0", *numeros[corte + 1:]] if usa else numeros
+            for roto in (numeros[:corte + 1] + numeros[corte + 2:], vacia):
                 if roto != numeros and (len(numeros) - corte > 3):
                     with self.assertRaises(Error):
                         verificar.revisar(cl, "\n".join([*lineas[:i], " ".join(roto), *lineas[i + 1:]]))
@@ -104,14 +111,17 @@ class Verificador(unittest.TestCase):
 
 
 def tamanos(hasta):
-    """Por fuerza bruta: la menor cantidad de piezas para cada funcion de 3 bits, y para el sumador."""
+    """Por fuerza bruta: la menor cantidad de piezas para cada funcion de 3 bits, para cada par y para el sumador."""
     base = [0b10101010, 0b11001100, 0b11110000]
-    menor, sumador = {}, None
+    menor, pares, sumador = {}, {}, None
 
     def seguir(cables, r):
         nonlocal sumador
         for f in cables[3:]:
             menor[f] = min(menor.get(f, 99), r)
+            for g in cables[3:]:
+                if f < g:
+                    pares[f, g] = min(pares.get((f, g), 99), r)
         if r and 0b10010110 in cables and 0b11101000 in cables:
             sumador = min(sumador or 99, r)
         if r == hasta:
@@ -124,21 +134,21 @@ def tamanos(hasta):
                         seguir([*cables, f], r + 1)
 
     seguir(base, 0)
-    return menor, sumador
+    return menor, pares, sumador
 
 
 class Matematica(unittest.TestCase):
     """La traduccion a clausulas se compara con la fuerza bruta, que no usa nada de ella."""
 
     def test_el_sumador_no_sale_con_cuatro(self):
-        self.assertIsNone(tamanos(4)[1])
+        self.assertIsNone(tamanos(4)[2])
 
     def test_coincide_con_la_fuerza_bruta(self):
         try:
             from pysat.solvers import Solver
         except ImportError:
             self.skipTest("falta python-sat")
-        menor, _ = tamanos(3)
+        menor, pares, _ = tamanos(3)
         entradas = {0b10101010, 0b11001100, 0b11110000}
         for f in range(2, 256, 2):
             if f in entradas:
@@ -148,6 +158,16 @@ class Matematica(unittest.TestCase):
                     # Con r piezas, todas necesarias, tiene que salir justo cuando r es el minimo.
                     if r <= menor.get(f, 4):
                         self.assertEqual(b.solve(), r == menor.get(f, 4), (f, r))
+        # Con dos salidas entran las reglas que ordenan las entradas: todos los pares simetricos y 400 al azar.
+        buenas = [f for f in range(2, 256, 2) if f not in entradas]
+        todos = [(f, g) for f in buenas for g in buenas if f < g]
+        simetricos = [p for p in todos if any(minimo.iguales(3, p, i) for i in (0, 1))]
+        self.assertGreater(len(simetricos), 100)
+        for p in simetricos + random.Random(17).sample(todos, 400):
+            for r in (1, 2, 3):
+                if r <= pares.get(p, 4):
+                    with Solver("cadical195", bootstrap_with=minimo.clausulas(3, list(p), r)[0]) as b:
+                        self.assertEqual(b.solve(), r == pares.get(p, 4), (p, r))
 
 
 if __name__ == "__main__":

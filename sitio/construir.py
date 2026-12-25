@@ -129,17 +129,22 @@ def lista(pares):
 
 
 def chips(lang):
-    """El sumador y la frase de este idioma: su CSS, sus dibujos y sus cifras."""
+    """Los circuitos de la pagina en este idioma: su CSS, sus dibujos y sus cifras."""
     suma, _, informe = vivo.abrir("sumador")
+    cuatro, _, informe_c = vivo.abrir("cuatro")
+    def pasos(i):
+        return int(re.search(r"(\d+) pasos", i[-1])[1])
+    def llaves(c, letra):
+        return "".join(f'<input type="checkbox" id="{letra}e{i}"{" checked" if i else ""}><label for="{letra}e{i}">{e}</label>' for i, e in enumerate(c.entradas))
     frase, afirma, _ = vivo.abrir(f"frase-{lang}")
     texto, letras = re.fullmatch(r'dice "(.+)" con "(.+)"', afirma[0]).groups()
     dibujos = {n: f'<pre class="plano" aria-hidden="true" style="--c:{ancho}">{dibujo}</pre>'
-               for n, (dibujo, ancho) in (("suma", vivo.plano(suma, "s")), ("frase", vivo.plano(frase, "f")))}
-    return dict(css=vivo.css_suma(suma) + vivo.css_frase(frase, letras) + vivo.css_cifra(MUESTRAS[lang]), **dibujos, lugares="<i></i>" * len(texto),
-                entradas="".join(f'<input type="checkbox" id="e{i}"{" checked" if i else ""}><label for="e{i}">{e}</label>' for i, e in enumerate(suma.entradas)),
-                cuenta=" + ".join(suma.entradas),
+               for n, (dibujo, ancho) in (("suma", vivo.plano(suma, "s")), ("cuatro", vivo.plano(cuatro, "q")), ("frase", vivo.plano(frase, "f")))}
+    return dict(css=vivo.css_banco(suma, "suma", "s", {"s": 1, "c": 2}) + vivo.css_banco(cuatro, "cuatro", "q", {"n0": 1, "n1": 2, "n2": 4}) + vivo.css_frase(frase, letras) + vivo.css_cifra(MUESTRAS[lang]), **dibujos, lugares="<i></i>" * len(texto),
+                entradas=llaves(suma, "s"), entradas_c=llaves(cuatro, "q"),
+                cuenta=" + ".join(suma.entradas), cuenta_c=" + ".join(cuatro.entradas),
                 cifras=dict(piezas=len(suma.piezas), menos=len(suma.piezas) - 1, piezas_f=len(frase.piezas),
-                            pasos=int(re.search(r"(\d+) pasos", informe[-1])[1])))
+                            pasos=pasos(informe), piezas_c=len(cuatro.piezas), menos_c=len(cuatro.piezas) - 1, pasos_c=pasos(informe_c)))
 
 
 def pagina(lang, t, leo, sello, cifras, codigo, chip):
@@ -233,6 +238,7 @@ def pagina(lang, t, leo, sello, cifras, codigo, chip):
 <section id="silicio" class="w">
 {cabecera(t['silicio_h'], f(t['silicio_p']))}
 <div class="m suma"><p class="t">sumador.zarpa</p><i></i><div class="banco"><div class="llaves">{chip['entradas']}<p class="res">{chip['cuenta']} = <span class="total"></span></p><p>{f(t['suma_p'])}</p></div>{chip['suma']}</div><i></i></div>
+<div class="m cuatro"><p class="t">cuatro.zarpa</p><i></i><div class="banco"><div class="llaves">{chip['entradas_c']}<p class="res">{chip['cuenta_c']} = <span class="total"></span></p><p>{f(t['cuatro_p'])}</p></div>{chip['cuatro']}</div><i></i></div>
 <div class="m dice"><p class="t">frase-{lang}.zarpa</p><i></i><p class="frase" role="img" aria-label="{t['frase_t']}">{chip['lugares']}</p>
 <div class="par2">{chip['frase']}<p>{f(t['frase_p'])}</p></div><i></i></div>
 <p class="mas"><a href="{CHIPS}">{t['silicio_link']}</a></p>
