@@ -17,6 +17,7 @@ import capas
 import chip
 import kilo
 import leopardo
+import manchas
 import pelaje
 import suena
 import vivo
@@ -265,7 +266,7 @@ def pagina(lang, t, leo, sello, cifras, codigo, chip):
 </section>
 </main>
 <div class="pads w" aria-hidden="true"></div>
-<footer class="w">azoth gemini orpimentum rubedo antimonium<p><a href="1k/index.html">{t['kilo_link']}</a></p></footer>
+<footer class="w">azoth gemini orpimentum rubedo antimonium<p><a href="1k/index.html">{t['kilo_link']}</a> &#183; <a href="manchas/index.html">{t['manchas_link']}</a></p></footer>
 </body>
 </html>
 """)
@@ -304,6 +305,10 @@ def armar(veneno=False):
         if motivo := suena.revisar(sonora):
             raise zarpa.Error(0, f"la pagina que suena en {lang} {motivo}")
         breves[ruta.replace("index.html", "vivo/index.html")] = sonora.encode("ascii")
+        propia = ascii_puro(manchas.pagina(lang, t, SITIO))
+        if motivo := manchas.revisar(propia):
+            raise zarpa.Error(0, f"la pagina de las manchas en {lang} {motivo}")
+        breves[ruta.replace("index.html", "manchas/index.html")] = propia.encode("ascii")
     if veneno:
         for ruta, datos in paginas.items():
             if "sola" in zarpa.rotas(afirmaciones, datos):

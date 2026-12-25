@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.8.0, 2026-12-25
+
+- `/manchas/` y `/en/manchas/`: escribís un nombre y sale un leopardo con manchas y melodía propias. Se baja en SVG para ponerlo en un README. El mismo nombre da siempre el mismo leopardo.
+- Usa JavaScript, porque el dibujo se calcula a partir de lo que se escribe. No se conecta a ningún lado.
+
 ## 1.7.0, 2026-12-24
 
 - Vuelve el leopardo que se mueve como agua y hace música con el mouse, en `/vivo/`, tal como era en la 1.5.0. Es la única página con JavaScript.

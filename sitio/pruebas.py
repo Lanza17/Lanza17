@@ -1,7 +1,11 @@
 """Ataca al lenguaje: programas que Zarpa tiene que rechazar. Uso: python pruebas.py"""
+import json
+import shutil
+import subprocess
 import unittest
 
 import construir
+import manchas
 import suena
 import zarpa
 
@@ -79,7 +83,7 @@ class Sitio(unittest.TestCase):
 
 
 class Sonora(unittest.TestCase):
-    """La unica pagina con JavaScript tambien tiene promesas, y tambien se atacan."""
+    """La pagina que suena usa JavaScript. Tambien tiene promesas, y tambien se atacan."""
 
     @classmethod
     def setUpClass(cls):
@@ -99,17 +103,43 @@ class Sonora(unittest.TestCase):
         self.assertIn(f"script-src {suena.huella(programa)};", self.pagina)
 
 
+class Manchas(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pagina = (construir.DESTINO / "manchas/index.html").read_text("ascii")
+        cls.programa = cls.pagina[cls.pagina.index("<script>") + 8:cls.pagina.index("</script>")]
+
+    def test_cumple_y_su_huella_es_la_del_programa(self):
+        self.assertIsNone(manchas.revisar(self.pagina))
+        self.assertIn(f"script-src {suena.huella(self.programa)};", self.pagina)
+
+    def test_ataques(self):
+        self.assertIsNotNone(manchas.revisar(self.pagina + "fetch('https://x.test')"))
+        self.assertIsNotNone(manchas.revisar(self.pagina + " " * manchas.LIMITE))
+
+    @unittest.skipUnless(shutil.which("node"), "hace falta Node para correr el programa")
+    def test_mismo_nombre_mismo_leopardo_y_nada_hostil_adentro(self):
+        dibujo = self.programa[:self.programa.index("const $ =")]
+        self.assertNotRegex(dibujo.split("\n", 1)[1], r"Math\.(sin|cos|exp|pow|random|atan2|hypot)|\*\*")
+        prueba = """;const n = Array.from({length: 300}, (_, i) => "nombre" + i);
+        console.log(JSON.stringify({repite: dibujar("Lanza17") === dibujar("Lanza17"), mayusculas: pelar("LANZA17").join() === pelar("lanza17").join(),
+        distintos: new Set(n.map(x => pelar(x).join())).size, notas: n.every(x => melodia(x).length === 16 && melodia(x).every(v => v >= 0 && v <= 5)),
+        hostil: limpiar('@a"><script>\\n&#x'), largo: limpiar("a".repeat(99)).length, ascii: /^[\\x20-\\x7e]+$/.test(dibujar("a-1"))}))"""
+        r = json.loads(subprocess.run(["node", "-"], input=dibujo + prueba, capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(r, dict(repite=True, mayusculas=True, distintos=300, notas=True, hostil="ascriptx", largo=39, ascii=True))
+
+
 class Codigo(unittest.TestCase):
-    def test_todo_el_codigo_es_ascii_y_solo_el_leopardo_usa_javascript(self):
+    def test_todo_el_codigo_es_ascii_y_solo_dos_paginas_usan_javascript(self):
         raiz = construir.RAIZ.parent
         archivos = [f for carpeta in ("sitio", "silicio", ".github/workflows") for f in (raiz / carpeta).rglob("*")
                     if f.suffix in (".py", ".css", ".html", ".zarpa", ".json", ".ps1", ".yml", ".js", ".mjs")]
         self.assertGreater(len(archivos), 20)
         for f in archivos:
             self.assertTrue(f.read_bytes().isascii(), f"{f} tiene letras que no son ASCII")
-            if f.suffix == ".html" and f.parent.name != "vivo":
+            if f.suffix == ".html" and f.parent.name not in ("vivo", "manchas"):
                 self.assertNotRegex(f.read_text("ascii"), r"(?i)<script|javascript:|\son\w+\s*=", f"{f} tiene JavaScript")
-        self.assertEqual([f.name for f in archivos if f.suffix in (".js", ".mjs")], ["suena.js"])
+        self.assertEqual(sorted(f.name for f in archivos if f.suffix in (".js", ".mjs")), ["manchas.js", "suena.js"])
 
 
 if __name__ == "__main__":

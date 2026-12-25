@@ -32,6 +32,21 @@ pagina es
   suena_cancion: Usar una canci\'on m\'ia
   suena_error: No pude leer ese archivo. Prob\'a con un MP3.
   suena_link: Tocalo y suena
+  manchas_titulo: Tu leopardo. Agust\'in Lanza
+  manchas_descripcion: Escrib\'i tu nombre de GitHub y sale un leopardo de texto con manchas y melod\'ia propias, listo para tu README.
+  manchas_h: No hay dos iguales
+  manchas_p: A los leopardos de las nieves se los reconoce por las manchas. Escrib\'i tu usuario y mir\'a cu\'al sos vos.
+  manchas_sin: El dibujo se calcula en tu navegador, y para eso hace falta JavaScript.
+  manchas_campo: Tu usuario de GitHub
+  manchas_sonar: Escucharlo
+  manchas_parar: Parar
+  manchas_bajar: Bajar el SVG
+  manchas_copiar: Copiar la l\'inea para tu README
+  manchas_copiado: Copiada
+  manchas_uso: Sub\'i el SVG a tu repo de perfil, al lado del README, y peg\'a la l\'inea. El mismo nombre da siempre el mismo leopardo. Se calcula ac\'a y no se manda a ning\'un lado.
+  manchas_alt: Leopardo de NOMBRE, en ASCII
+  manchas_ficha: leopardo
+  manchas_link: Tu leopardo
   kilo_p: Despu\'es mido lo que entregan. Agust\'in Lanza, IT en la Patagonia. Esto pesa menos de 1 KB.
   kilo_mas: Sitio completo
   kilo_link: Ver este sitio en 1 KB
@@ -152,6 +167,21 @@ pagina en
   suena_cancion: Use my own song
   suena_error: I could not read that file. Try an MP3.
   suena_link: Touch it and it plays
+  manchas_titulo: Your leopard. Agust\'in Lanza
+  manchas_descripcion: Type your GitHub name and get a leopard made of text, with its own spots and its own tune, ready for your README.
+  manchas_h: No two alike
+  manchas_p: You can tell snow leopards apart by their spots. Type your username and see which one you are.
+  manchas_sin: Your browser draws it, and that takes JavaScript.
+  manchas_campo: Your GitHub username
+  manchas_sonar: Hear it
+  manchas_parar: Stop
+  manchas_bajar: Get the SVG
+  manchas_copiar: Copy the line for your README
+  manchas_copiado: Copied
+  manchas_uso: Put the SVG in your profile repo, next to the README, and paste the line. Same name, same leopard, every time. It is worked out here and sent nowhere.
+  manchas_alt: The leopard of NOMBRE, in ASCII
+  manchas_ficha: leopard
+  manchas_link: Your leopard
   kilo_p: Then I measure what they deliver. Agust\'in Lanza, IT in Patagonia. This page weighs under 1 KB.
   kilo_mas: Full site
   kilo_link: See this site in 1 KB

@@ -2,7 +2,7 @@
 
 **[Ver el sitio](https://lanza17.github.io/Lanza17/)**
 
-Sitio personal de Agustín Lanza. Un leopardo de las nieves hecho de texto, HTML y CSS, sin JavaScript. Aparte, en `/vivo/`, el mismo leopardo suena y responde al mouse.
+Sitio personal de Agustín Lanza. Un leopardo de las nieves hecho de texto, HTML y CSS, sin JavaScript. Aparte, en `/vivo/`, el mismo leopardo suena y responde al mouse, y en `/manchas/` cada nombre tiene su propio leopardo.
 
 *[Read this in English](#english)*
 
@@ -56,7 +56,8 @@ GitHub Actions corre lo mismo en Linux y en Windows. La versión de referencia e
 | `estilo.css` | El diseño |
 | `construir.py` | La estructura de la página |
 | `capas.py` | Convierte los retratos en texto corrido, un byte por carácter |
-| `suena.py`, `suena.js`, `suena.css` | El leopardo que suena, en `/vivo/`. Es la única página con JavaScript |
+| `suena.py`, `suena.js`, `suena.css` | El leopardo que suena, en `/vivo/`. Usa JavaScript |
+| `manchas.py`, `manchas.js`, `manchas.css` | Un leopardo distinto para cada nombre, en `/manchas/`. Usa JavaScript, y da lo mismo en cualquier navegador |
 | `kilo.py` | Arma la versión del sitio que entra en 1 KB |
 | `pelaje.py` y `chip.py` | Generan las texturas ASCII del fondo |
 | `vivo.py` | Hace funcionar en la página los circuitos de [`silicio/`](../silicio), solo con CSS |
@@ -94,7 +95,7 @@ Guarda un respaldo antes de empezar y no borra historia.
 
 ### English
 
-Agustín Lanza's personal site: a snow leopard made of text, HTML and CSS, with no JavaScript. Only `/en/vivo/`, where the leopard plays music, uses it. Run `python construir.py` to build it into `docs/`. The site is written in Zarpa, a small language where a promise without an attack that breaks it does not compile.
+Agustín Lanza's personal site: a snow leopard made of text, HTML and CSS, with no JavaScript. Only two pages use it: `/en/vivo/`, where the leopard plays music, and `/en/manchas/`, where every name gets its own leopard. Run `python construir.py` to build it into `docs/`. The site is written in Zarpa, a small language where a promise without an attack that breaks it does not compile.
 
 ### Licencia
 
