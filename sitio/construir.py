@@ -26,8 +26,7 @@ RAIZ = Path(__file__).resolve().parent
 DESTINO = RAIZ / "docs"
 CORREO = "agus.lanza.tae@gmail.com"
 GITHUB = "https://github.com/Lanza17"
-CODIGO = "https://github.com/Lanza17/Lanza17/blob/main/sitio/capas.py"
-CHIPS = "https://github.com/Lanza17/Lanza17/tree/main/silicio"
+REPO = "https://github.com/Lanza17/Lanza17/"
 X = "https://x.com/Lanza1717"
 MUESTRA = ("nativa", "entera", "cifrada")  # las promesas de sitio.zarpa que se muestran en la pagina
 SITIO = "https://lanza17.github.io/Lanza17/"  # cambiar aca si el sitio va a otro dominio
@@ -48,7 +47,7 @@ PISTA = r"""
    /                         \
  /              :              \
 """
-ROMANOS = ["I", "II", "III", "IV", "V", "VI", "VII"]
+ROMANOS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
 FAVICON = ("data:image/svg+xml," + quote(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#0b0906" d="M0 0h32v32H0z"/>'
     '<text x="16" y="24" text-anchor="middle" font-family="monospace" font-weight="700" font-size="24" fill="#f5a524">L</text></svg>'))
@@ -128,23 +127,38 @@ def lista(pares):
     return "<dl>" + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in pares) + "</dl>"
 
 
+def partitura(contador):
+    """La melodia de /vivo/ sale del circuito: la altura de cada paso es la cantidad de unos del numero."""
+    tablas = [tabla for _, tabla in sorted(contador.salida().items())]
+    unos = [sum((tabla >> n & 1) << i for i, tabla in enumerate(tablas)) for n in range(32)]
+    suena = [u % 2 or n % 4 == 0 for n, u in enumerate(unos)]
+    return "\n".join(" ".join("<b>#</b>" if u == alto and s else "." for u, s in zip(unos, suena)) for alto in range(max(unos), -1, -1))
+
+
 def chips(lang):
     """Los circuitos de la pagina en este idioma: su CSS, sus dibujos y sus cifras."""
     suma, _, informe = vivo.abrir("sumador")
-    cuatro, _, informe_c = vivo.abrir("cuatro")
+    cuatro, _, informe_q = vivo.abrir("cuatro")
+
     def pasos(i):
         return int(re.search(r"(\d+) pasos", i[-1])[1])
+
     def llaves(c, letra):
         return "".join(f'<input type="checkbox" id="{letra}e{i}"{" checked" if i else ""}><label for="{letra}e{i}">{e}</label>' for i, e in enumerate(c.entradas))
+
     frase, afirma, _ = vivo.abrir(f"frase-{lang}")
     texto, letras = re.fullmatch(r'dice "(.+)" con "(.+)"', afirma[0]).groups()
     dibujos = {n: f'<pre class="plano" aria-hidden="true" style="--c:{ancho}">{dibujo}</pre>'
                for n, (dibujo, ancho) in (("suma", vivo.plano(suma, "s")), ("cuatro", vivo.plano(cuatro, "q")), ("frase", vivo.plano(frase, "f")))}
-    return dict(css=vivo.css_banco(suma, "suma", "s", {"s": 1, "c": 2}) + vivo.css_banco(cuatro, "cuatro", "q", {"n0": 1, "n1": 2, "n2": 4}) + vivo.css_frase(frase, letras) + vivo.css_cifra(MUESTRAS[lang]), **dibujos, lugares="<i></i>" * len(texto),
-                entradas=llaves(suma, "s"), entradas_c=llaves(cuatro, "q"),
-                cuenta=" + ".join(suma.entradas), cuenta_c=" + ".join(cuatro.entradas),
+    contador, _, _ = vivo.abrir("contador")
+    return dict(partitura=partitura(contador), css=vivo.css_banco(suma, "suma", "s", {"s": 1, "c": 2}) + vivo.css_banco(cuatro, "cuatro", "q", {"n0": 1, "n1": 2, "n2": 4})
+                + vivo.css_frase(frase, letras) + vivo.css_cifra(MUESTRAS[lang]), **dibujos, lugares="<i></i>" * len(texto),
+                entradas=llaves(suma, "s"), entradas_q=llaves(cuatro, "q"),
+                cuenta=" + ".join(suma.entradas), cuenta_q=" + ".join(cuatro.entradas),
                 cifras=dict(piezas=len(suma.piezas), menos=len(suma.piezas) - 1, piezas_f=len(frase.piezas),
-                            pasos=pasos(informe), piezas_c=len(cuatro.piezas), menos_c=len(cuatro.piezas) - 1, pasos_c=pasos(informe_c)))
+                            piezas_v=len(contador.piezas), piezas_c=vivo.BITS,
+                            piezas_q=len(cuatro.piezas), menos_q=len(cuatro.piezas) - 1,
+                            pasos=pasos(informe), pasos_q=pasos(informe_q)))
 
 
 def pagina(lang, t, leo, sello, cifras, codigo, chip):
@@ -156,15 +170,25 @@ def pagina(lang, t, leo, sello, cifras, codigo, chip):
     def f(texto):
         return texto.format(**{k: numero(v) if isinstance(v, int) else v for k, v in cifras.items()})
 
-    seccion = iter(ROMANOS)
+    numeros = iter(ROMANOS)
 
-    def cabecera(titulo, texto=""):
-        return (f'<div class="cab"><h2><span aria-hidden="true">{next(seccion)}</span>{f(titulo)}</h2>'
-                + (f"<p>{texto}</p>" if texto else "") + "</div>")
+    def seccion(id_, nombre, titulo, texto, cuerpo, ficha="", codigo=""):
+        """Una hoja del catalogo: a la izquierda el nombre y la ficha tecnica, a la derecha la pieza."""
+        ficha = lista((f(a), f(b)) for a, b in t[ficha]) if ficha else ""
+        enlace = f'<p><a href="{REPO}{codigo}" aria-label="{t["ver_codigo"]}: {nombre}">{t["ver_codigo"]}</a></p>' if codigo else ""
+        return (f'<section id="{id_}" class="w hoja"><div class="riel"><p class="num"><span aria-hidden="true">{next(numeros)}</span>{nombre}</p>'
+                f'{ficha}{enlace}</div><div><h2>{titulo}</h2><p class="baja">{f(texto)}</p>{cuerpo}</div></section>')
+
+    def chip_(nombre, que, cuantas, contenido, abierto=""):
+        return (f'<details name="chip"{abierto}><summary><b>{nombre}.zarpa</b><span>{que}</span><small>{f(cuantas)}</small></summary>'
+                f'<div>{contenido}</div></details>')
 
     propia = SITIO if es else SITIO + "en/"
     correo = f"mailto:{CORREO}?subject={quote(html.unescape(t['asunto']))}"
     menu = "".join(f'<a href="#{a}">{b}</a>' for a, b in t["menu"])
+    nombres = [a for a, _, _ in t["obras"]] + [b for a, b in t["menu"] if a != "obra"]
+    obras = "".join(f'<li><span aria-hidden="true">{n}</span><h3><a href="#{a}">{x}</a></h3><p>{y}</p><strong>{f(z)}</strong></li>'
+                    for n, a, (x, y, z) in zip(ROMANOS, ("caso", "vivo", "silicio", "ataque", "juego"), t["obras"]))
     barras = "".join(barra(n, b, numero) for n, b in zip(t["barras"], (GIF, cifras["svg_b"], cifras["leo_b"])))
     decisiones = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in t["decisiones"])
     pasos = "".join(f'<li><span>{i}</span><h3>{a}</h3><p>{b}</p><p><small>{t["recibis"]}</small>{c}</p></li>'
@@ -207,74 +231,80 @@ def pagina(lang, t, leo, sello, cifras, codigo, chip):
 <div>
 <h1>{" ".join(f"<span>{x}</span>" for x in t['h1'])}</h1>
 <p class="intro">{t['intro']}</p>
-<p class="cta"><a class="boton" href="{correo}">{t['cta']}</a><a href="#caso">{t['cta2']}</a></p>
+<p class="cta"><a class="boton" href="{correo}">{t['cta']}</a><a href="#obra">{t['cta2']}</a></p>
 </div>
 <figure>{arte('leo', leo[1], capas.COLUMNAS, t['retrato'])}
+<div class="cota" aria-hidden="true"><span>{cifras['columnas']} {t['columnas']}</span></div><div class="cota alto" aria-hidden="true"><span>{cifras['filas']} {t['filas']}</span></div>
 <figcaption><span>{f(t['pie'])} <a href="vivo/index.html">{t['suena_link']}</a></span><span><input type="checkbox" id="pausa"><label for="pausa">{t['pausa']}</label></span></figcaption></figure>
 </div>
 <div class="pads w" aria-hidden="true"></div>
 
-<section id="caso" class="w">
-{cabecera(t['caso_h'], t['caso_p'])}
-<div class="dos">
-<div class="apuesta">{opciones}
+<section id="obra" class="w">
+<div class="cab"><h2>{t['obra_h']}</h2><p>{t['obra_p']}</p></div>
+<ol class="obras">{obras}</ol>
+</section>
+
+{seccion("caso", nombres[0], t['caso_h'], t['caso_p'], f"""<div class="apuesta">{opciones}
 <div class="rta"><p>{replicas} {f(t['respuesta'])}</p>
 {marco(t['barras_t'], f'<ul class="barras">{barras}</ul>')}
 <p class="nota"><strong>{t['limite_t']}</strong>{f(t['limite_p'])}</p></div></div>
-<div><ul class="dec">{decisiones}</ul><p style="margin-top:2.2rem"><a href="{CODIGO}">{t['caso_link']}</a></p></div>
-</div>
-</section>
+<ul class="dec">{decisiones}</ul>""", "caso_ficha", "blob/main/sitio/capas.py")}
 
-<section id="metodo" class="w">
-{cabecera(t['metodo_h'], t['metodo_p'])}
-{marco(t['metodo_t'], f'<ol class="pasos">{pasos}</ol>')}
-</section>
+{seccion("vivo", nombres[1], t['vivo_h'], t['vivo_p'], f"""{marco(t['vivo_t'], f'<pre class="notas" aria-hidden="true">{chip["partitura"]}</pre><p>{t["vivo_pie"]}</p>')}
+<p class="mas"><a class="boton" href="vivo/index.html">{t['vivo_boton']}</a></p>""", "vivo_ficha", "blob/main/sitio/suena.js")}
 
-<section id="preguntas" class="w">
-{cabecera(t['preguntas_h'], t['preguntas_p'])}
-<ul class="ayuda">{preguntas}</ul>
-</section>
-
-<section id="silicio" class="w">
-{cabecera(t['silicio_h'], f(t['silicio_p']))}
-<div class="m suma"><p class="t">sumador.zarpa</p><i></i><div class="banco"><div class="llaves">{chip['entradas']}<p class="res">{chip['cuenta']} = <span class="total"></span></p><p>{f(t['suma_p'])}</p></div>{chip['suma']}</div><i></i></div>
-<div class="m cuatro"><p class="t">cuatro.zarpa</p><i></i><div class="banco"><div class="llaves">{chip['entradas_c']}<p class="res">{chip['cuenta_c']} = <span class="total"></span></p><p>{f(t['cuatro_p'])}</p></div>{chip['cuatro']}</div><i></i></div>
-<div class="m dice"><p class="t">frase-{lang}.zarpa</p><i></i><p class="frase" role="img" aria-label="{t['frase_t']}">{chip['lugares']}</p>
-<div class="par2">{chip['frase']}<p>{f(t['frase_p'])}</p></div><i></i></div>
-<p class="mas"><a href="{CHIPS}">{t['silicio_link']}</a></p>
-</section>
-
-<section id="cifra" class="w">
-{cabecera(t['cifra_h'], t['cifra_p'])}
-<div class="m caja"><p class="t">cifra.zarpa</p><i></i><div class="cols">{vivo.columnas(t['cifra_letra'])}</div>
+{seccion("silicio", nombres[2], t['silicio_h'], t['silicio_p'], '<div class="m chips"><i></i>' + chip_("sumador", *t['chips'][0], f"""<div class="suma banco"><div class="llaves">{chip['entradas']}<p class="res">{chip['cuenta']} = <span class="total"></span></p><p>{f(t['suma_p'])}</p></div>{chip['suma']}</div>""", " open")
++ chip_("cuatro", *t['chips'][1], f"""<div class="cuatro banco"><div class="llaves">{chip['entradas_q']}<p class="res">{chip['cuenta_q']} = <span class="total"></span></p><p>{f(t['cuatro_p'])}</p></div>{chip['cuatro']}</div>""")
++ chip_(f"frase-{lang}", *t['chips'][2], f"""<div class="dice"><p class="frase" role="img" aria-label="{t['frase_t']}">{chip['lugares']}</p>
+<div class="par2">{chip['frase']}<p>{f(t['frase_p'])}</p></div></div>""")
++ chip_("cifra", *t['chips'][3], f"""<div class="caja" id="cifra"><h3>{t['cifra_h']}</h3><p>{t['cifra_p']}</p><div class="cols">{vivo.columnas(t['cifra_letra'])}</div>
 <div class="claves">{claves}</div>
-<div class="par2"><div><p>{t['cifra_uso']}</p><p>{t['cifra_limite']}</p></div><pre class="plano" aria-hidden="true" style="--c:20">{CIFRA}</pre></div><i></i></div>
-</section>
+<div class="par2"><div><p>{t['cifra_uso']}</p><p>{t['cifra_limite']}</p></div><pre class="plano" aria-hidden="true" style="--c:20">{CIFRA}</pre></div></div>""")
++ '<i></i></div>', "silicio_ficha", "tree/main/silicio")}
 
-<section id="ataque" class="w">
-{cabecera(t['ataque_h'], t['ataque_p'])}
-<div class="dos par">
+{seccion("ataque", nombres[3], t['ataque_h'], t['ataque_p'], f"""<div class="dos">
 {marco('sitio.zarpa', codigo)}
 {marco(t['medida_t'], f"{lista((a, f(b)) for a, b in t['medida'])}<p>{t['medida_p']}</p>")}
-</div>
-<div class="m juego"><p class="t">{t['juego_t']}</p><i></i><div class="ancho"><div><h2>{t['juego_h']}</h2><p>{t['juego_p']}</p></div><pre class="pista" aria-hidden="true">{PISTA}</pre></div><i></i></div>
-</section>
+</div>""", "ataque_ficha", "blob/main/sitio/zarpa.py")}
 
-<section id="contacto" class="w">
-<div class="fin">
-<div><p class="num" aria-hidden="true">{next(seccion)}</p><h2>{t['contacto_h']}</h2><p>{t['contacto_p']}</p>
-<a class="correo" href="{correo}">{CORREO}</a>
+{seccion("juego", nombres[4], t['juego_h'], t['juego_p'], f'<pre class="pista" aria-hidden="true">{PISTA}</pre>', "juego_ficha")}
+
+{seccion("metodo", nombres[5], t['metodo_h'], t['metodo_p'], f'<ol class="pasos">{pasos}</ol>')}
+
+{seccion("preguntas", nombres[6], t['preguntas_h'], t['preguntas_p'], f'<ul class="ayuda">{preguntas}</ul>')}
+
+{seccion("contacto", nombres[7], t['contacto_h'], t['contacto_p'], f"""<p><a class="correo" href="{correo}">{CORREO}</a></p>
 <p class="redes"><a rel="me" href="{GITHUB}">GitHub</a><a rel="me" href="{X}">X</a></p>
-{lista(t['datos'])}</div>
-{arte('sello', sello[1], capas.sello.COLS, t['sello'])}
-</div>
-</section>
+{arte('sello', sello[1], capas.sello.COLS, t['sello'])}""", "datos")}
 </main>
 <div class="pads w" aria-hidden="true"></div>
-<footer class="w">azoth gemini orpimentum rubedo antimonium<p><a href="1k/index.html">{t['kilo_link']}</a></p></footer>
+<footer class="w">azoth gemini orpimentum rubedo antimonium<p><a href="{REPO}tree/main/sitio">{t['licencia']}</a><a href="1k/index.html">{t['kilo_link']}</a></p></footer>
 </body>
 </html>
 """)
+
+
+def perdida(textos):
+    """La pagina de error. Hay una sola para todo el sitio, asi que habla en los dos idiomas y sus enlaces son completos."""
+    bloques = "".join(f'<div lang="{lang}"><h1>{t["perdido_h"]}</h1><p>{t["perdido_p"]}</p><p><a href="{SITIO}{"" if lang == "es" else lang + "/"}">{t["perdido_a"]}</a></p></div>'
+                      for lang, t in textos.items())
+    return ascii_puro(f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404. Agust\u00edn Lanza</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="{FAVICON}">
+<style>:root{{color-scheme:dark}}body{{margin:0;min-height:100vh;display:grid;align-content:center;gap:3rem;padding:2rem max(2rem,12vw);background:#0b0906;color:#efe6d6;font:1rem/1.65 ui-monospace,Consolas,'DejaVu Sans Mono',Menlo,monospace}}
+h1{{margin:0;font-size:clamp(1.8rem,5vw,3.4rem);line-height:1.1;letter-spacing:-.045em;color:#fff9ee}}p{{margin:.8rem 0 0}}a{{color:#f5a524;text-underline-offset:.3em}}</style>
+</head>
+<body>
+{bloques}
+</body>
+</html>
+""").encode("ascii")
 
 
 def armar(veneno=False):
@@ -287,7 +317,7 @@ def armar(veneno=False):
     peso = "".join(leo).encode()
     base = dict(chars=visibles, svg_b=len(svg.encode()), leo_b=len(peso), veces=GIF // len(peso),
                 leo=kb(peso), gif=round(GIF / 1000), svg_gz=kb(comprimir(svg)), leo_gz=kb(comprimir("".join(leo))),
-                ataques=len(ataques))
+                ataques=len(ataques), columnas=capas.COLUMNAS, filas=leopardo.FG.shape[0])
     if base["leo"] >= 50:
         raise zarpa.Error(0, "la apuesta dice que el leopardo pesa menos de 50 KB")
     paginas, medidas, breves = {}, {}, {}
@@ -316,6 +346,7 @@ def armar(veneno=False):
                 raise zarpa.Error(0, f"un texto hostil llega como HTML a {ruta}")
     else:
         zarpa.atacar(afirmaciones, ataques, paginas)
+    breves["404.html"] = perdida(textos)
     return paginas | breves, medidas
 
 

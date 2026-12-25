@@ -11,7 +11,7 @@ Sitio personal de Agustín Lanza. Un leopardo de las nieves hecho de texto, HTML
 |                          |
 | ARCHIVOS    1            |
 | JAVASCRIPT  0            |
-| COMPRIMIDA  17 KB        |
+| COMPRIMIDA  19 KB        |
 |                          |
 +--------------------------+
 ```
