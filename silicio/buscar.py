@@ -156,6 +156,8 @@ CIRCUITOS = {
                 5, ["2*c + s = a + b + k", "minimo"], "Suma tres bits: a, b y lo que viene de la columna anterior."),
     "multiplicador": (("a0", "a1", "b0", "b1"), {f"p{h}": entero((t & 3) * (t >> 2) >> h & 1 for t in range(16)) for h in range(4)},
                       7, ["p0 + 2*p1 + 4*p2 + 8*p3 = a0*b0 + 2*a1*b0 + 2*a0*b1 + 4*a1*b1", "minimo"], "Multiplica dos numeros de dos bits."),
+    "cuatro": (("a", "b", "c", "d"), {f"n{h}": entero(bin(t).count("1") >> h & 1 for t in range(16)) for h in range(3)},
+               9, ["n0 + 2*n1 + 4*n2 = a + b + c + d", "minimo"], "Cuenta cuantos de cuatro bits estan prendidos."),
     "contador": (("a", "b", "c", "d", "e"), {f"n{h}": entero(bin(t).count("1") >> h & 1 for t in range(32)) for h in range(3)},
                  11, ["n0 + 2*n1 + 4*n2 = a + b + c + d + e"],
                  "Cuenta cuantos bits estan prendidos. Con sumadores comunes hacen falta 12 piezas. No demostramos que 11 sea el minimo."),

@@ -185,6 +185,10 @@ dt{color:var(--soft)}dd{color:var(--strong);text-align:right}
 /* Partitura: la melodia de /vivo/, calculada con el mismo chip */
 .notas{margin:0 0 1.4rem;font:min(1.5rem,calc(100cqw/63/.6025))/1.5 Consolas,'DejaVu Sans Mono',Menlo,'Liberation Mono',monospace;color:var(--line)}
 .notas b{color:var(--gold)}
+/* Tres pelajes de ejemplo */
+.retazos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;container-type:inline-size}
+.retazos figure{margin:0}
+.retazos pre{margin:0 0 .6rem;overflow:hidden;font:min(.8rem,calc((100cqw - 4rem)/3/38/.6025))/1.35 Consolas,'DejaVu Sans Mono',Menlo,'Liberation Mono',monospace;color:var(--gold);opacity:.75}
 .m,.hoja>div{container-type:inline-size}
 
 /* Hojas con dibujo al costado */

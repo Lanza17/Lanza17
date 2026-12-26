@@ -12,7 +12,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
 SUMAS = RAIZ / "SHA256SUMS"
-VERSION = "1.8.0"
+VERSION = "1.9.0"
 AFUERA = {".git", "__pycache__", ".venv", "SHA256SUMS"}
 
 
@@ -27,7 +27,7 @@ def nfo():
     for nombre, ruta in (("ESPANOL", "index.html"), ("INGLES", "en/index.html")):
         datos = (RAIZ / "docs" / ruta).read_bytes()
         filas.append((nombre, f"{len(datos):,} bytes".replace(",", ".") + f", {len(gzip.compress(datos, 6, mtime=0)) / 1000:.0f} KB comprimida"))
-    filas += [("ARCHIVOS", "1 por pagina"), ("JAVASCRIPT", "0"), ("FUENTE", "ASCII puro"), None,
+    filas += [("ARCHIVOS", "1 por pagina"), ("JAVASCRIPT", "solo en vivo/ y manchas/"), ("FUENTE", "ASCII puro"), None,
               ("LENGUAJE", "Zarpa, en sitio.zarpa"), ("COMPROBAR", "python construir.py --comprobar"), ("ATACAR", "python pruebas.py"), ("HUELLAS", "python lanzar.py --comprobar"),
               ("VOLVER", "Volver.ps1 -WhatIf")]
     ancho = 60

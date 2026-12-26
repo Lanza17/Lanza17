@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.9.0, 2026-12-26
+
+- `/manchas/` y `/en/manchas/`: escribís un nombre y sale un leopardo con manchas y melodía propias. Se baja en SVG para ponerlo en un README. El mismo nombre da siempre el mismo leopardo.
+- Usa JavaScript, porque el dibujo se calcula a partir de lo que se escribe. No se conecta a ningún lado.
+- Otro chip que se puede tocar: cuenta cuántos de cuatro bits están prendidos, con 9 piezas. Con 8 no se puede, y la demostración está en `silicio/`.
+- Las demostraciones usan reglas nuevas para descartar circuitos repetidos. La del sumador baja de 522 a 180 pasos.
+
 ## 1.8.0, 2026-12-25
 
 - La portada lleva a un índice de proyectos: Leopardo, Leopardo vivo, Silicio, Zarpa y Meta Racing. Cada uno tiene su hoja, con ficha técnica y enlace al código.

@@ -6,6 +6,7 @@ El navegador hace esas cuentas. El HTML solo tiene el dibujo.
 """
 import html
 import sys
+from functools import cache
 from pathlib import Path
 
 SILICIO = Path(__file__).resolve().parent.parent / "silicio"
@@ -16,6 +17,7 @@ import verificar  # noqa: E402
 CUENTA = {"&": "{a}*{b}", "|": "{a} + {b} - {a}*{b}", "^": "{a} + {b} - 2*{a}*{b}", ">": "{a}*(1 - {b})"}
 
 
+@cache
 def abrir(nombre):
     """El circuito, solo si pasa la verificacion completa."""
     ruta = SILICIO / f"{nombre}.zarpa"
@@ -62,10 +64,11 @@ def prende(c, letra):
     return "".join(f".{letra}{i}{{opacity:calc(.38 + .62*var(--{letra}{i}))}}" for i in range(len(c.entradas) + len(c.piezas)))
 
 
-def css_suma(c):
-    entradas = "".join(f".suma:has(#e{i}:checked){{--s{i}:1}}" for i in range(len(c.entradas)))
-    return (variables(c, "s") + f".suma{{{cuentas(c, 's')}}}" + entradas + prende(c, "s")
-            + f".total::before{{counter-reset:n {numero(c, 's', {'s': 1, 'c': 2})};content:counter(n)}}")
+def css_banco(c, clase, letra, pesos):
+    """Un circuito con interruptores (#e0, #e1... seguidos de su letra) y su resultado en numeros."""
+    entradas = "".join(f".{clase}:has(#{letra}e{i}:checked){{--{letra}{i}:1}}" for i in range(len(c.entradas)))
+    return (variables(c, letra) + f".{clase}{{{cuentas(c, letra)}}}" + entradas + prende(c, letra)
+            + f".{clase} .total::before{{counter-reset:n {numero(c, letra, pesos)};content:counter(n)}}")
 
 
 def css_frase(c, letras):
