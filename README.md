@@ -32,6 +32,17 @@
 <!-- /reactivo -->
 
 <div align="center">
+  <a href="https://lanza17.github.io/Lanza17/en/manchas/">
+    <picture>
+      <source media="(scripting: enabled)" srcset=".github/assets/manchas-en.svg">
+      <img src=".github/assets/manchas-en.png" width="920" alt="Leopard of Lanza17, in ASCII, with its own spots and its own tune.">
+    </picture>
+  </a>
+  <br>
+  <b><a href="https://lanza17.github.io/Lanza17/en/manchas/">Type your username and see your spots</a></b>
+</div>
+
+<div align="center">
   <a href="scripts/leopardo.py">
     <picture>
       <source media="(max-width: 640px) and (scripting: enabled)" srcset=".github/assets/peso-en-mobile.svg">

@@ -17,6 +17,7 @@ import capas
 import chip
 import kilo
 import leopardo
+import manchas
 import pelaje
 import suena
 import vivo
@@ -47,7 +48,7 @@ PISTA = r"""
    /                         \
  /              :              \
 """
-ROMANOS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
+ROMANOS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"]
 FAVICON = ("data:image/svg+xml," + quote(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#0b0906" d="M0 0h32v32H0z"/>'
     '<text x="16" y="24" text-anchor="middle" font-family="monospace" font-weight="700" font-size="24" fill="#f5a524">L</text></svg>'))
@@ -188,7 +189,7 @@ def pagina(lang, t, leo, sello, cifras, codigo, chip):
     menu = "".join(f'<a href="#{a}">{b}</a>' for a, b in t["menu"])
     nombres = [a for a, _, _ in t["obras"]] + [b for a, b in t["menu"] if a != "obra"]
     obras = "".join(f'<li><span aria-hidden="true">{n}</span><h3><a href="#{a}">{x}</a></h3><p>{y}</p><strong>{f(z)}</strong></li>'
-                    for n, a, (x, y, z) in zip(ROMANOS, ("caso", "vivo", "silicio", "ataque", "juego"), t["obras"]))
+                    for n, a, (x, y, z) in zip(ROMANOS, ("caso", "vivo", "tuyo", "silicio", "ataque", "juego"), t["obras"]))
     barras = "".join(barra(n, b, numero) for n, b in zip(t["barras"], (GIF, cifras["svg_b"], cifras["leo_b"])))
     decisiones = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in t["decisiones"])
     pasos = "".join(f'<li><span>{i}</span><h3>{a}</h3><p>{b}</p><p><small>{t["recibis"]}</small>{c}</p></li>'
@@ -253,7 +254,10 @@ def pagina(lang, t, leo, sello, cifras, codigo, chip):
 {seccion("vivo", nombres[1], t['vivo_h'], t['vivo_p'], f"""{marco(t['vivo_t'], f'<pre class="notas" aria-hidden="true">{chip["partitura"]}</pre><p>{t["vivo_pie"]}</p>')}
 <p class="mas"><a class="boton" href="vivo/index.html">{t['vivo_boton']}</a></p>""", "vivo_ficha", "blob/main/sitio/suena.js")}
 
-{seccion("silicio", nombres[2], t['silicio_h'], t['silicio_p'], '<div class="m chips"><i></i>' + chip_("sumador", *t['chips'][0], f"""<div class="suma banco"><div class="llaves">{chip['entradas']}<p class="res">{chip['cuenta']} = <span class="total"></span></p><p>{f(t['suma_p'])}</p></div>{chip['suma']}</div>""", " open")
+{seccion("tuyo", nombres[2], t['manchas_h'], t['tuyo_p'], f"""{manchas.retazos()}
+<p class="mas"><a class="boton" href="manchas/index.html">{t['tuyo_boton']}</a></p>""", "tuyo_ficha", "blob/main/sitio/manchas.js")}
+
+{seccion("silicio", nombres[3], t['silicio_h'], t['silicio_p'], '<div class="m chips"><i></i>' + chip_("sumador", *t['chips'][0], f"""<div class="suma banco"><div class="llaves">{chip['entradas']}<p class="res">{chip['cuenta']} = <span class="total"></span></p><p>{f(t['suma_p'])}</p></div>{chip['suma']}</div>""", " open")
 + chip_("cuatro", *t['chips'][1], f"""<div class="cuatro banco"><div class="llaves">{chip['entradas_q']}<p class="res">{chip['cuenta_q']} = <span class="total"></span></p><p>{f(t['cuatro_p'])}</p></div>{chip['cuatro']}</div>""")
 + chip_(f"frase-{lang}", *t['chips'][2], f"""<div class="dice"><p class="frase" role="img" aria-label="{t['frase_t']}">{chip['lugares']}</p>
 <div class="par2">{chip['frase']}<p>{f(t['frase_p'])}</p></div></div>""")
@@ -262,18 +266,18 @@ def pagina(lang, t, leo, sello, cifras, codigo, chip):
 <div class="par2"><div><p>{t['cifra_uso']}</p><p>{t['cifra_limite']}</p></div><pre class="plano" aria-hidden="true" style="--c:20">{CIFRA}</pre></div></div>""")
 + '<i></i></div>', "silicio_ficha", "tree/main/silicio")}
 
-{seccion("ataque", nombres[3], t['ataque_h'], t['ataque_p'], f"""<div class="dos">
+{seccion("ataque", nombres[4], t['ataque_h'], t['ataque_p'], f"""<div class="dos">
 {marco('sitio.zarpa', codigo)}
 {marco(t['medida_t'], f"{lista((a, f(b)) for a, b in t['medida'])}<p>{t['medida_p']}</p>")}
 </div>""", "ataque_ficha", "blob/main/sitio/zarpa.py")}
 
-{seccion("juego", nombres[4], t['juego_h'], t['juego_p'], f'<pre class="pista" aria-hidden="true">{PISTA}</pre>', "juego_ficha")}
+{seccion("juego", nombres[5], t['juego_h'], t['juego_p'], f'<pre class="pista" aria-hidden="true">{PISTA}</pre>', "juego_ficha")}
 
-{seccion("metodo", nombres[5], t['metodo_h'], t['metodo_p'], f'<ol class="pasos">{pasos}</ol>')}
+{seccion("metodo", nombres[6], t['metodo_h'], t['metodo_p'], f'<ol class="pasos">{pasos}</ol>')}
 
-{seccion("preguntas", nombres[6], t['preguntas_h'], t['preguntas_p'], f'<ul class="ayuda">{preguntas}</ul>')}
+{seccion("preguntas", nombres[7], t['preguntas_h'], t['preguntas_p'], f'<ul class="ayuda">{preguntas}</ul>')}
 
-{seccion("contacto", nombres[7], t['contacto_h'], t['contacto_p'], f"""<p><a class="correo" href="{correo}">{CORREO}</a></p>
+{seccion("contacto", nombres[8], t['contacto_h'], t['contacto_p'], f"""<p><a class="correo" href="{correo}">{CORREO}</a></p>
 <p class="redes"><a rel="me" href="{GITHUB}">GitHub</a><a rel="me" href="{X}">X</a></p>
 {arte('sello', sello[1], capas.sello.COLS, t['sello'])}""", "datos")}
 </main>
@@ -340,6 +344,10 @@ def armar(veneno=False):
         if motivo := suena.revisar(sonora):
             raise zarpa.Error(0, f"la pagina que suena en {lang} {motivo}")
         breves[ruta.replace("index.html", "vivo/index.html")] = sonora.encode("ascii")
+        propia = ascii_puro(manchas.pagina(lang, t, SITIO))
+        if motivo := manchas.revisar(propia):
+            raise zarpa.Error(0, f"la pagina de las manchas en {lang} {motivo}")
+        breves[ruta.replace("index.html", "manchas/index.html")] = propia.encode("ascii")
     if veneno:
         for ruta, datos in paginas.items():
             if "sola" in zarpa.rotas(afirmaciones, datos):

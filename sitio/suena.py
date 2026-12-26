@@ -1,4 +1,4 @@
-"""La unica pagina con JavaScript: el leopardo que suena y responde al mouse.
+"""Una pagina con JavaScript: el leopardo que suena y responde al mouse.
 
 Se arma en un solo archivo, sin bibliotecas ni nada que bajar. El programa va adentro y la
 politica de seguridad solo deja correr ese texto exacto: lleva su huella SHA-256. Tampoco la

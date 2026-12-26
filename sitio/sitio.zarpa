@@ -32,6 +32,20 @@ pagina es
   suena_cancion: Usar una canci\'on m\'ia
   suena_error: No pude leer ese archivo. Prob\'a con un MP3.
   suena_link: Tocalo y suena
+  manchas_titulo: Tu leopardo. Agust\'in Lanza
+  manchas_descripcion: Escrib\'i tu nombre de GitHub y sale un leopardo de texto con manchas y melod\'ia propias, listo para tu README.
+  manchas_h: No hay dos iguales
+  manchas_p: A los leopardos de las nieves se los reconoce por las manchas. Escrib\'i tu usuario y mir\'a cu\'al sos vos.
+  manchas_sin: El dibujo se calcula en tu navegador, y para eso hace falta JavaScript.
+  manchas_campo: Tu usuario de GitHub
+  manchas_sonar: Escucharlo
+  manchas_parar: Parar
+  manchas_bajar: Bajar el SVG
+  manchas_copiar: Copiar la l\'inea para tu README
+  manchas_copiado: Copiada
+  manchas_uso: Sub\'i el SVG a tu repo de perfil, al lado del README, y peg\'a la l\'inea. El mismo nombre da siempre el mismo leopardo. Se calcula ac\'a y no se manda a ning\'un lado.
+  manchas_alt: Leopardo de NOMBRE, en ASCII
+  manchas_ficha: leopardo
   kilo_p: Despu\'es mido lo que entregan. Agust\'in Lanza, IT en la Patagonia. Esto pesa menos de 1 KB.
   kilo_mas: Sitio completo
   kilo_link: Ver este sitio en 1 KB
@@ -43,7 +57,8 @@ pagina es
   obras:
     - Leopardo | Un retrato que respira. Es texto, no un video. | {chars} caracteres
     - Leopardo vivo | Le pas\'as el mouse y hace m\'usica. | {piezas_v} piezas
-    - Silicio | Chips dibujados en ASCII que funcionan, con demostraci\'on. | {pasos} pasos
+    - Tu leopardo | Escrib\'is tu usuario y salen tus manchas y tu melod\'ia. | 16 notas
+    - Silicio | Chips dibujados en ASCII que funcionan, con demostraci\'on. | {pasos_q} pasos
     - Zarpa | Un lenguaje que ataca cada promesa antes de publicarla. | {ataques} ataques
     - Meta Racing | Carreras en realidad virtual. | En el taller
   ver_codigo: Ver el c\'odigo
@@ -54,7 +69,11 @@ pagina es
   vivo_ficha:
     - Chip | contador.zarpa
     - Piezas | {piezas_v}
-    - JavaScript | Solo ac\'a
+    - JavaScript | S\'i
+  tuyo_ficha:
+    - Entra | Un usuario
+    - Sale | Un SVG de texto
+    - JavaScript | S\'i
   silicio_ficha:
     - Sumador | {piezas} piezas
     - Con {menos} piezas | Imposible
@@ -141,6 +160,8 @@ pagina es
     - Dirijo agentes de IA.
     - Despu\'es mido
     - lo que entregan.
+  tuyo_p: A los leopardos de las nieves se los reconoce por las manchas. Escrib\'is tu usuario de GitHub y sale el tuyo, con su melod\'ia, listo para tu README.
+  tuyo_boton: Ver el m\'io
   silicio_h: Un chip que pod\'es tocar
   silicio_p: Est\'a dibujado en ASCII y funciona. Suma con {piezas} piezas de dos cables. Con {menos} no se puede, y est\'a demostrado.
   suma_p: Prend\'e las entradas y segu\'i los cables. La demostraci\'on tiene {pasos} pasos y cualquiera puede revisarla.
@@ -194,6 +215,20 @@ pagina en
   suena_cancion: Use my own song
   suena_error: I could not read that file. Try an MP3.
   suena_link: Touch it and it plays
+  manchas_titulo: Your leopard. Agust\'in Lanza
+  manchas_descripcion: Type your GitHub name and get a leopard made of text, with its own spots and its own tune, ready for your README.
+  manchas_h: No two alike
+  manchas_p: You can tell snow leopards apart by their spots. Type your username and see which one you are.
+  manchas_sin: Your browser draws it, and that takes JavaScript.
+  manchas_campo: Your GitHub username
+  manchas_sonar: Hear it
+  manchas_parar: Stop
+  manchas_bajar: Get the SVG
+  manchas_copiar: Copy the line for your README
+  manchas_copiado: Copied
+  manchas_uso: Put the SVG in your profile repo, next to the README, and paste the line. Same name, same leopard, every time. It is worked out here and sent nowhere.
+  manchas_alt: The leopard of NOMBRE, in ASCII
+  manchas_ficha: leopard
   kilo_p: Then I measure what they deliver. Agust\'in Lanza, IT in Patagonia. This page weighs under 1 KB.
   kilo_mas: Full site
   kilo_link: See this site in 1 KB
@@ -205,7 +240,8 @@ pagina en
   obras:
     - Leopard | A portrait that breathes. It is text, not a video. | {chars} characters
     - Live leopard | Move the mouse over it and it makes music. | {piezas_v} gates
-    - Silicon | Working chips drawn in ASCII, with proofs. | {pasos} steps
+    - Your leopard | Type your username and get your own spots and tune. | 16 notes
+    - Silicon | Working chips drawn in ASCII, with proofs. | {pasos_q} steps
     - Zarpa | A language that attacks every promise before it ships. | {ataques} attacks
     - Meta Racing | Racing in virtual reality. | In the shop
   ver_codigo: See the code
@@ -216,7 +252,11 @@ pagina en
   vivo_ficha:
     - Chip | contador.zarpa
     - Gates | {piezas_v}
-    - JavaScript | Only here
+    - JavaScript | Yes
+  tuyo_ficha:
+    - In | A username
+    - Out | An SVG made of text
+    - JavaScript | Yes
   silicio_ficha:
     - Adder | {piezas} gates
     - With {menos} gates | Impossible
@@ -302,6 +342,8 @@ pagina en
     - I direct AI agents.
     - Then I measure
     - what they ship.
+  tuyo_p: You can tell snow leopards apart by their spots. Type your GitHub username and get your own, with its tune, ready for your README.
+  tuyo_boton: See mine
   silicio_h: A chip you can touch
   silicio_p: It is drawn in ASCII and it works. It adds with {piezas} two-input gates. With {menos} it cannot be done, and that is proven.
   suma_p: Switch the inputs on and follow the wires. The proof has {pasos} steps and anyone can check it.
@@ -372,5 +414,5 @@ ataca muda cambia "</main>" por "no entiendo nada</main>"
 ataca muda cambia "</main>" por "tormenta</main>"
 
 afirma completa no quedan datos sin completar
-  prohibe-texto "{peso" "{leo}" "{gif}" "{veces}" "{ataques}" "{pasos}" "{piezas" "{chars}" "{columnas}" "{filas}" "{menos}"
+  prohibe-texto "{peso" "{leo}" "{gif}" "{veces}" "{ataques}" "{pasos" "{piezas" "{chars}" "{columnas}" "{filas}" "{menos"
 ataca completa cambia "</main>" por "{peso} KB</main>"

@@ -17,6 +17,7 @@ import numpy as np
 from PIL import Image
 
 import leopardo
+import manchas
 import reactivo
 import secciones
 import sello
@@ -211,7 +212,7 @@ def main():
     for lang, c in COPY.items():
         files[f"hero-{lang}.svg"] = hero(c)
         files[f"hero-{lang}-mobile.svg"] = hero_mobile(c)
-    files |= secciones.todas() | victory.todas()
+    files |= secciones.todas() | victory.todas() | manchas.todas()
     fijas = {n.replace(".svg", ".png"): t for n, t in files.items() if n != "leopardo.svg"} | reactivo.fijas()
     files |= {n: t for n, t in reactivo.todas().items() if not n.startswith("nada-")}
     for name, text in files.items():
